@@ -2,29 +2,15 @@ package kama_chat_server
 
 import (
 	"fmt"
-	"kama-chat-server/internal/model"
 	"testing"
-	"time"
-
-	"gorm.io/gorm"
 )
 
+type car struct {
+	lunzi string
+	engin int
+}
+
 func TestTmp(t *testing.T) {
-	info := model.UserInfo{
-		Id:        0,
-		Uuid:      "",
-		Nickname:  "",
-		Telephone: "",
-		Email:     "",
-		Avatar:    "",
-		Gender:    0,
-		Signature: "",
-		Password:  "",
-		Birthday:  "",
-		CreatedAt: time.Time{},
-		DeletedAt: gorm.DeletedAt{},
-		IsAdmin:   0,
-		Status:    0,
-	}
-	fmt.Println(info.CreatedAt)
+	c := &car{}
+	fmt.Println(c.)
 }

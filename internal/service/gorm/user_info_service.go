@@ -17,11 +17,14 @@ type UserInfoService struct {
 	userInfoDao dao.UserInfoDaoInterface
 }
 
-func NewUserInfoService() *UserInfoService {
-	return &UserInfoService{}
+func NewUserInfoService(u dao.UserInfoDaoInterface) *UserInfoService {
+	return &UserInfoService{
+		userInfoDao: u,
+	}
 }
 
 func (u *UserInfoService) Login(loginReq *request.LoginRequest) (string, *respond.LoginRespond, int) {
+
 	msg, user, ret := u.userInfoDao.GetUserInfoByTelephone(loginReq)
 	if ret != 0 {
 		return msg, nil, ret

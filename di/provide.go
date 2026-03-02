@@ -1,6 +1,7 @@
 package di
 
 import (
+	"kama-chat-server/internal/dao"
 	"kama-chat-server/internal/service/gorm"
 
 	"go.uber.org/fx"
@@ -17,7 +18,9 @@ var ServiceModule = fx.Module("ServiceModule",
 )
 
 var DaoModule = fx.Module("DaoModule",
-	fx.Provide(),
+	fx.Provide(dao.NewGormDB,
+		fx.Annotate(dao.NewUserInfoDao, fx.As(new(dao.UserInfoDaoInterface))),
+	),
 )
 
 var FxModule = fx.Options(
