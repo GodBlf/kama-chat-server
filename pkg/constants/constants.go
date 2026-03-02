@@ -6,3 +6,9 @@ const (
 	FILE_MAX_SIZE = 50000          // 文件最大大小
 	REDIS_TIMEOUT = 1              // redis timeout
 )
+
+const (
+	JsonBackRetSuccess    = 0
+	JsonBackRetBadRequest = -2
+	JsonBackRetFailure    = -1
+)

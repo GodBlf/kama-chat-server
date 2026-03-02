@@ -17,8 +17,8 @@ type UserInfoController struct {
 	userInfoService gorm.UserInfoServiceInterface
 }
 
-func NewUserInfoController() *UserInfoController {
-
+func NewUserInfoController(u gorm.UserInfoServiceInterface) *UserInfoController {
+	return &UserInfoController{userInfoService: u}
 }
 
 func (u *UserInfoController) Login(c *gin.Context) {
@@ -34,6 +34,6 @@ func (u *UserInfoController) Login(c *gin.Context) {
 		)
 		return
 	}
-	//todo:service
-
+	massage, userInfo, ret := u.userInfoService.Login(loginRequest)
+	JsonBack(c, massage, ret, userInfo)
 }
