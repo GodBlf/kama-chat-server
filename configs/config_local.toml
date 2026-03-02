@@ -1,0 +1,9 @@
+[mysqlConfig]
+password = ""
+
+[redisConfig]
+password = ""
+
+[authCodeConfig]
+accessKeyID = ""
+accessKeySecret = ""
