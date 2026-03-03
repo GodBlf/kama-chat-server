@@ -1,14 +1,18 @@
 package di
 
 import (
+	v1 "kama-chat-server/api/v1"
 	"kama-chat-server/internal/dao"
+	"kama-chat-server/internal/https_server"
 	"kama-chat-server/internal/service/gorm"
 
 	"go.uber.org/fx"
 )
 
 var ControllerModule = fx.Module("ControllerModule",
-	fx.Provide(),
+	fx.Provide(
+		fx.Annotate(v1.NewUserInfoController, fx.As(new(v1.UserInfoControllerInterface))),
+	),
 )
 
 var ServiceModule = fx.Module("ServiceModule",
@@ -23,8 +27,13 @@ var DaoModule = fx.Module("DaoModule",
 	),
 )
 
+var HttpServerModule = fx.Module("HttpServerModule",
+	fx.Provide(https_server.NewApp),
+)
+
 var FxModule = fx.Options(
 	ControllerModule,
 	ServiceModule,
 	DaoModule,
+	HttpServerModule,
 )

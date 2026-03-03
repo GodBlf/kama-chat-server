@@ -1,14 +1,14 @@
 package config
 
 import (
-	"errors"
-	"fmt"
-	"os"
+	"log"
 	"path/filepath"
+	"runtime"
+	"strings"
 	"sync"
 	"time"
 
-	"github.com/BurntSushi/toml"
+	"github.com/spf13/viper"
 )
 
 type MainConfig struct {
@@ -68,69 +68,53 @@ type Config struct {
 	StaticSrcConfig `toml:"staticSrcConfig"`
 }
 
+var config *Config
 var (
-	cfg        *Config
-	cfgLoadErr error
-	cfgOnce    sync.Once
+	ProjectRootPath string = filepath.Clean(filepath.Join(getCurrentPath(), "..", ".."))
 )
 
-// LoadConfig reads configuration from config files.
-//
-// Loading order:
-// 1. KAMA_CHAT_CONFIG (if set) - only this file will be loaded.
-// 2. ./configs/config.toml
-// 3. ./configs/config_local.toml (overrides previous values)
+func getCurrentPath() string {
+	_, file, _, _ := runtime.Caller(0) //返回第0级(偏移量为0)调用堆栈信息
+	return filepath.Dir(file)          //返回路径的目录部分
+}
+
+func configFilePath() string {
+	return filepath.Join(ProjectRootPath, "configs", "config.toml")
+}
+
 func LoadConfig() error {
-	next := new(Config)
-
-	if envPath := os.Getenv("KAMA_CHAT_CONFIG"); envPath != "" {
-		if _, err := toml.DecodeFile(envPath, next); err != nil {
-			return fmt.Errorf("decode config file %q: %w", envPath, err)
-		}
-		cfg = next
-		return nil
+	if config == nil {
+		config = new(Config)
 	}
 
-	loadedAny := false
-	for _, path := range []string{"configs/config.toml", "configs/config_local.toml"} {
-		exists, err := fileExists(path)
-		if err != nil {
-			return err
-		}
-		if !exists {
-			continue
-		}
-		if _, err = toml.DecodeFile(path, next); err != nil {
-			return fmt.Errorf("decode config file %q: %w", path, err)
-		}
-		loadedAny = true
-	}
-	if !loadedAny {
-		return errors.New("no config file found: expected configs/config.toml or configs/config_local.toml")
+	v := viper.New()
+	v.SetConfigFile(configFilePath())
+	v.SetConfigType("toml")
+	v.AutomaticEnv()
+	v.SetEnvKeyReplacer(strings.NewReplacer(".", "_"))
+
+	if err := v.ReadInConfig(); err != nil {
+		config = nil
+		return err
 	}
 
-	cfg = next
+	if err := v.Unmarshal(config); err != nil {
+		config = nil
+		return err
+	}
+
 	return nil
 }
 
-func GetConfig() *Config {
-	cfgOnce.Do(func() {
-		cfgLoadErr = LoadConfig()
-	})
-	if cfgLoadErr != nil {
-		panic(cfgLoadErr)
-	}
-	return cfg
-}
+var (
+	confOnce = sync.Once{}
+)
 
-func fileExists(path string) (bool, error) {
-	abs := filepath.Clean(path)
-	info, err := os.Stat(abs)
-	if err != nil {
-		if errors.Is(err, os.ErrNotExist) {
-			return false, nil
+func GetConfig() *Config {
+	if config == nil {
+		if err := LoadConfig(); err != nil {
+			log.Fatal(err.Error())
 		}
-		return false, fmt.Errorf("stat config file %q: %w", path, err)
 	}
-	return !info.IsDir(), nil
+	return config
 }

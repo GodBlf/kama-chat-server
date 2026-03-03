@@ -1,7 +1,6 @@
 package kama_chat_server
 
 import (
-	"fmt"
 	"testing"
 )
 
@@ -10,7 +9,12 @@ type car struct {
 	engin int
 }
 
+type human struct {
+	head  string
+	body  string
+	hands string
+	feet  string
+}
+
 func TestTmp(t *testing.T) {
-	c := &car{}
-	fmt.Println(c.)
 }
