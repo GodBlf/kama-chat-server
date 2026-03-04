@@ -4,6 +4,7 @@ import (
 	"kama-chat-server/internal/dto/request"
 	"kama-chat-server/internal/service/gorm"
 	"kama-chat-server/pkg/constants"
+	"kama-chat-server/pkg/zlog"
 	"net/http"
 
 	"github.com/gin-gonic/gin"
@@ -12,6 +13,9 @@ import (
 
 type UserInfoControllerInterface interface {
 	Login(c *gin.Context)
+	Register(c *gin.Context)
+	SendSmsCode(c *gin.Context)
+	UpdateUserInfo(c *gin.Context)
 }
 type UserInfoController struct {
 	userInfoService gorm.UserInfoServiceInterface
@@ -36,4 +40,48 @@ func (u *UserInfoController) Login(c *gin.Context) {
 	}
 	massage, userInfo, ret := u.userInfoService.Login(loginRequest)
 	JsonBack(c, massage, ret, userInfo)
+}
+
+func (u *UserInfoController) Register(c *gin.Context) {
+	req := &request.RegisterRequest{}
+	err := c.BindJSON(req)
+	if err != nil {
+		zlog.Error(err.Error())
+		c.JSON(http.StatusOK, gin.H{
+			"code":    500,
+			"message": constants.SYSTEM_ERROR,
+		})
+		return
+	}
+	//todo:注册
+
+}
+
+func (u *UserInfoController) SendSmsCode(c *gin.Context) {
+	send := &request.SendSmsCodeRequest{}
+	err := c.BindJSON(send)
+	if err != nil {
+		zlog.Error(err.Error())
+		c.JSON(http.StatusOK, gin.H{
+			"code":    500,
+			"message": constants.SYSTEM_ERROR,
+		},
+		)
+	}
+
+}
+
+func (u *UserInfoController) UpdateUserInfo(c *gin.Context) {
+	req := &request.UpdateUserInfoRequest{}
+	err := c.BindJSON(req)
+	if err != nil {
+		zlog.Error(err.Error())
+		c.JSON(http.StatusOK, gin.H{
+			"code":    500,
+			"message": constants.SYSTEM_ERROR,
+		})
+		return
+	}
+	info, code := u.userInfoService.UpdateUserInfo(req)
+	JsonBack(c, info, code, nil)
 }

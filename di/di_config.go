@@ -37,3 +37,12 @@ var FxModule = fx.Options(
 	DaoModule,
 	HttpServerModule,
 )
+
+func FxHook(app *https_server.App) {
+	app.Run()
+}
+
+var FxConfig = fx.Options(
+	FxModule,
+	fx.Invoke(FxHook),
+)

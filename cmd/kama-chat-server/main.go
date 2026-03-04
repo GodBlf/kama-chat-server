@@ -11,11 +11,7 @@ import (
 
 func main() {
 	conf := config.GetConfig()
-	fxConfig := fx.Options(
-		di.FxModule,
-		fx.Invoke(di.FxHook),
-	)
-	app := fx.New(fxConfig)
+	app := fx.New(di.FxConfig)
 	app.Run()
 	fmt.Printf("%s listening on %s:%d\n", conf.MainConfig.AppName, conf.MainConfig.Host, conf.MainConfig.Port)
 }

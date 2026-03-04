@@ -7,10 +7,15 @@ import (
 	"kama-chat-server/internal/dto/respond"
 	"kama-chat-server/pkg/constants"
 	"kama-chat-server/pkg/zlog"
+
+	"github.com/gin-gonic/gin"
 )
 
 type UserInfoServiceInterface interface {
 	Login(loginReq *request.LoginRequest) (string, *respond.LoginRespond, int)
+	Register(req *request.RegisterRequest, ctx *gin.Context) (string, *respond.RegisterRespond, int)
+	SendSmsCode(telephone string) (string int)
+	UpdateUserInfo(req *request.UpdateUserInfoRequest) (string, int)
 }
 
 type UserInfoService struct {
@@ -21,6 +26,18 @@ func NewUserInfoService(u dao.UserInfoDaoInterface) *UserInfoService {
 	return &UserInfoService{
 		userInfoDao: u,
 	}
+}
+
+func (u *UserInfoService) Register(req *request.RegisterRequest, ctx *gin.Context) (string, *respond.RegisterRespond, int) {
+	key := "auth_code_" + req.Telephone
+	code, err := u.userInfoDao.GetRedisKey(ctx, key)
+	if err != nil {
+		zlog.Error(err.Error())
+		return constants.SYSTEM_ERROR, nil, -1
+	}
+	zlog.Info(code)
+	//todo:sms
+	panic(code)
 }
 
 func (u *UserInfoService) Login(loginReq *request.LoginRequest) (string, *respond.LoginRespond, int) {
@@ -49,4 +66,14 @@ func (u *UserInfoService) Login(loginReq *request.LoginRequest) (string, *respon
 	res.CreatedAt = fmt.Sprintf("%d.%d.%d", year, month, day)
 	return "登录成功", res, constants.JsonBackRetSuccess
 
+}
+
+func (u *UserInfoService) SendSmsCode(telephone string) (string int) {
+	//todo:生成验证码
+	panic("todo:发送验证码")
+}
+
+func (u *UserInfoService) UpdateUserInfo(req *request.UpdateUserInfoRequest) (string, int) {
+	info, code := u.userInfoDao.UpdateUserInfo(req)
+	return info, code
 }

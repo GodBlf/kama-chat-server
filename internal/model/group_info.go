@@ -7,6 +7,9 @@ import (
 	"gorm.io/gorm"
 )
 
+type Obj struct {
+	id int64
+}
 type GroupInfo struct {
 	Id        int64           `gorm:"column:id;primaryKey;comment:自增id"`
 	Uuid      string          `gorm:"column:uuid;uniqueIndex;type:char(20);not null;comment:群组唯一id"`
@@ -20,4 +23,14 @@ type GroupInfo struct {
 	Status    int8            `gorm:"column:status;default:0;comment:状态，0.正常，1.禁用，2.解散"`
 	CreatedAt time.Time       `gorm:"column:created_at;index;type:datetime;not null;comment:创建时间"`
 	DeletedAt gorm.DeletedAt  `gorm:"column:deleted_at;index;comment:删除时间"`
+}
+
+type Group struct {
+}
+type Engine struct {
+}
+
+type Car struct {
+	fadongji Engine
+	name     string
 }
