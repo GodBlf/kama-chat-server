@@ -11,6 +11,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+//go:generate mockgen -source=user_info_service.go -destination=../mock/user_info_service_mock.go -package=mock
 type UserInfoServiceInterface interface {
 	Login(loginReq *request.LoginRequest) (string, *respond.LoginRespond, int)
 	Register(req *request.RegisterRequest, ctx *gin.Context) (string, *respond.RegisterRespond, int)

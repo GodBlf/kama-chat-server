@@ -11,7 +11,7 @@ all: true
 outpkg: mocks
 
 # 是否在生成的 mock 中包含包名路径（保持目录结构）
-keeptree: true
+keeptree: false
 
 # 每次生成前是否清空旧的 mock 文件
-# remove-orphans: true
+#remove-orphans: true

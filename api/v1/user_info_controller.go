@@ -11,6 +11,7 @@ import (
 	"go.uber.org/zap"
 )
 
+//go:generate mockgen -source=user_info_controller.go -destination=../mock/user_info_controller_mock.go -package=mock
 type UserInfoControllerInterface interface {
 	Login(c *gin.Context)
 	Register(c *gin.Context)

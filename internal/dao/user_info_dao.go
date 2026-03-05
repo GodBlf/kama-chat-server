@@ -14,6 +14,7 @@ import (
 	"gorm.io/gorm"
 )
 
+//go:generate mockgen -source=user_info_dao.go -destination=../mock/user_info_dao_mock.go -package=mock
 type UserInfoDaoInterface interface {
 	GetUserInfoByTelephone(req *request.LoginRequest) (string, *model.UserInfo, int)
 	GetRedisKey(ctx *gin.Context, key string) (string, error)

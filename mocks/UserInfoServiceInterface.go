@@ -16,6 +16,79 @@ type UserInfoServiceInterface struct {
 	mock.Mock
 }
 
+type UserInfoServiceInterface_Expecter struct {
+	mock *mock.Mock
+}
+
+func (_m *UserInfoServiceInterface) EXPECT() *UserInfoServiceInterface_Expecter {
+	return &UserInfoServiceInterface_Expecter{mock: &_m.Mock}
+}
+
+// GetUserInfo provides a mock function with given fields: uuid
+func (_m *UserInfoServiceInterface) GetUserInfo(uuid string) (string, *respond.GetUserInfoRespond, int) {
+	ret := _m.Called(uuid)
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetUserInfo")
+	}
+
+	var r0 string
+	var r1 *respond.GetUserInfoRespond
+	var r2 int
+	if rf, ok := ret.Get(0).(func(string) (string, *respond.GetUserInfoRespond, int)); ok {
+		return rf(uuid)
+	}
+	if rf, ok := ret.Get(0).(func(string) string); ok {
+		r0 = rf(uuid)
+	} else {
+		r0 = ret.Get(0).(string)
+	}
+
+	if rf, ok := ret.Get(1).(func(string) *respond.GetUserInfoRespond); ok {
+		r1 = rf(uuid)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*respond.GetUserInfoRespond)
+		}
+	}
+
+	if rf, ok := ret.Get(2).(func(string) int); ok {
+		r2 = rf(uuid)
+	} else {
+		r2 = ret.Get(2).(int)
+	}
+
+	return r0, r1, r2
+}
+
+// UserInfoServiceInterface_GetUserInfo_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetUserInfo'
+type UserInfoServiceInterface_GetUserInfo_Call struct {
+	*mock.Call
+}
+
+// GetUserInfo is a helper method to define mock.On call
+//   - uuid string
+func (_e *UserInfoServiceInterface_Expecter) GetUserInfo(uuid interface{}) *UserInfoServiceInterface_GetUserInfo_Call {
+	return &UserInfoServiceInterface_GetUserInfo_Call{Call: _e.mock.On("GetUserInfo", uuid)}
+}
+
+func (_c *UserInfoServiceInterface_GetUserInfo_Call) Run(run func(uuid string)) *UserInfoServiceInterface_GetUserInfo_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(string))
+	})
+	return _c
+}
+
+func (_c *UserInfoServiceInterface_GetUserInfo_Call) Return(_a0 string, _a1 *respond.GetUserInfoRespond, _a2 int) *UserInfoServiceInterface_GetUserInfo_Call {
+	_c.Call.Return(_a0, _a1, _a2)
+	return _c
+}
+
+func (_c *UserInfoServiceInterface_GetUserInfo_Call) RunAndReturn(run func(string) (string, *respond.GetUserInfoRespond, int)) *UserInfoServiceInterface_GetUserInfo_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // Login provides a mock function with given fields: loginReq
 func (_m *UserInfoServiceInterface) Login(loginReq *request.LoginRequest) (string, *respond.LoginRespond, int) {
 	ret := _m.Called(loginReq)
@@ -51,6 +124,34 @@ func (_m *UserInfoServiceInterface) Login(loginReq *request.LoginRequest) (strin
 	}
 
 	return r0, r1, r2
+}
+
+// UserInfoServiceInterface_Login_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'Login'
+type UserInfoServiceInterface_Login_Call struct {
+	*mock.Call
+}
+
+// Login is a helper method to define mock.On call
+//   - loginReq *request.LoginRequest
+func (_e *UserInfoServiceInterface_Expecter) Login(loginReq interface{}) *UserInfoServiceInterface_Login_Call {
+	return &UserInfoServiceInterface_Login_Call{Call: _e.mock.On("Login", loginReq)}
+}
+
+func (_c *UserInfoServiceInterface_Login_Call) Run(run func(loginReq *request.LoginRequest)) *UserInfoServiceInterface_Login_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*request.LoginRequest))
+	})
+	return _c
+}
+
+func (_c *UserInfoServiceInterface_Login_Call) Return(_a0 string, _a1 *respond.LoginRespond, _a2 int) *UserInfoServiceInterface_Login_Call {
+	_c.Call.Return(_a0, _a1, _a2)
+	return _c
+}
+
+func (_c *UserInfoServiceInterface_Login_Call) RunAndReturn(run func(*request.LoginRequest) (string, *respond.LoginRespond, int)) *UserInfoServiceInterface_Login_Call {
+	_c.Call.Return(run)
+	return _c
 }
 
 // Register provides a mock function with given fields: req, ctx
@@ -90,6 +191,35 @@ func (_m *UserInfoServiceInterface) Register(req *request.RegisterRequest, ctx *
 	return r0, r1, r2
 }
 
+// UserInfoServiceInterface_Register_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'Register'
+type UserInfoServiceInterface_Register_Call struct {
+	*mock.Call
+}
+
+// Register is a helper method to define mock.On call
+//   - req *request.RegisterRequest
+//   - ctx *gin.Context
+func (_e *UserInfoServiceInterface_Expecter) Register(req interface{}, ctx interface{}) *UserInfoServiceInterface_Register_Call {
+	return &UserInfoServiceInterface_Register_Call{Call: _e.mock.On("Register", req, ctx)}
+}
+
+func (_c *UserInfoServiceInterface_Register_Call) Run(run func(req *request.RegisterRequest, ctx *gin.Context)) *UserInfoServiceInterface_Register_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*request.RegisterRequest), args[1].(*gin.Context))
+	})
+	return _c
+}
+
+func (_c *UserInfoServiceInterface_Register_Call) Return(_a0 string, _a1 *respond.RegisterRespond, _a2 int) *UserInfoServiceInterface_Register_Call {
+	_c.Call.Return(_a0, _a1, _a2)
+	return _c
+}
+
+func (_c *UserInfoServiceInterface_Register_Call) RunAndReturn(run func(*request.RegisterRequest, *gin.Context) (string, *respond.RegisterRespond, int)) *UserInfoServiceInterface_Register_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // SendSmsCode provides a mock function with given fields: telephone
 func (_m *UserInfoServiceInterface) SendSmsCode(telephone string) int {
 	ret := _m.Called(telephone)
@@ -106,6 +236,34 @@ func (_m *UserInfoServiceInterface) SendSmsCode(telephone string) int {
 	}
 
 	return r0
+}
+
+// UserInfoServiceInterface_SendSmsCode_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SendSmsCode'
+type UserInfoServiceInterface_SendSmsCode_Call struct {
+	*mock.Call
+}
+
+// SendSmsCode is a helper method to define mock.On call
+//   - telephone string
+func (_e *UserInfoServiceInterface_Expecter) SendSmsCode(telephone interface{}) *UserInfoServiceInterface_SendSmsCode_Call {
+	return &UserInfoServiceInterface_SendSmsCode_Call{Call: _e.mock.On("SendSmsCode", telephone)}
+}
+
+func (_c *UserInfoServiceInterface_SendSmsCode_Call) Run(run func(telephone string)) *UserInfoServiceInterface_SendSmsCode_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(string))
+	})
+	return _c
+}
+
+func (_c *UserInfoServiceInterface_SendSmsCode_Call) Return(string int) *UserInfoServiceInterface_SendSmsCode_Call {
+	_c.Call.Return(string)
+	return _c
+}
+
+func (_c *UserInfoServiceInterface_SendSmsCode_Call) RunAndReturn(run func(string) int) *UserInfoServiceInterface_SendSmsCode_Call {
+	_c.Call.Return(run)
+	return _c
 }
 
 // UpdateUserInfo provides a mock function with given fields: req
@@ -134,6 +292,34 @@ func (_m *UserInfoServiceInterface) UpdateUserInfo(req *request.UpdateUserInfoRe
 	}
 
 	return r0, r1
+}
+
+// UserInfoServiceInterface_UpdateUserInfo_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'UpdateUserInfo'
+type UserInfoServiceInterface_UpdateUserInfo_Call struct {
+	*mock.Call
+}
+
+// UpdateUserInfo is a helper method to define mock.On call
+//   - req *request.UpdateUserInfoRequest
+func (_e *UserInfoServiceInterface_Expecter) UpdateUserInfo(req interface{}) *UserInfoServiceInterface_UpdateUserInfo_Call {
+	return &UserInfoServiceInterface_UpdateUserInfo_Call{Call: _e.mock.On("UpdateUserInfo", req)}
+}
+
+func (_c *UserInfoServiceInterface_UpdateUserInfo_Call) Run(run func(req *request.UpdateUserInfoRequest)) *UserInfoServiceInterface_UpdateUserInfo_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*request.UpdateUserInfoRequest))
+	})
+	return _c
+}
+
+func (_c *UserInfoServiceInterface_UpdateUserInfo_Call) Return(_a0 string, _a1 int) *UserInfoServiceInterface_UpdateUserInfo_Call {
+	_c.Call.Return(_a0, _a1)
+	return _c
+}
+
+func (_c *UserInfoServiceInterface_UpdateUserInfo_Call) RunAndReturn(run func(*request.UpdateUserInfoRequest) (string, int)) *UserInfoServiceInterface_UpdateUserInfo_Call {
+	_c.Call.Return(run)
+	return _c
 }
 
 // NewUserInfoServiceInterface creates a new instance of UserInfoServiceInterface. It also registers a testing interface on the mock and a cleanup function to assert the mocks expectations.
