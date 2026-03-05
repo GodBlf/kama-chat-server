@@ -3,6 +3,8 @@
 package mocks
 
 import (
+	gin "github.com/gin-gonic/gin"
+
 	request "kama-chat-server/internal/dto/request"
 	respond "kama-chat-server/internal/dto/respond"
 
@@ -49,6 +51,89 @@ func (_m *UserInfoServiceInterface) Login(loginReq *request.LoginRequest) (strin
 	}
 
 	return r0, r1, r2
+}
+
+// Register provides a mock function with given fields: req, ctx
+func (_m *UserInfoServiceInterface) Register(req *request.RegisterRequest, ctx *gin.Context) (string, *respond.RegisterRespond, int) {
+	ret := _m.Called(req, ctx)
+
+	if len(ret) == 0 {
+		panic("no return value specified for Register")
+	}
+
+	var r0 string
+	var r1 *respond.RegisterRespond
+	var r2 int
+	if rf, ok := ret.Get(0).(func(*request.RegisterRequest, *gin.Context) (string, *respond.RegisterRespond, int)); ok {
+		return rf(req, ctx)
+	}
+	if rf, ok := ret.Get(0).(func(*request.RegisterRequest, *gin.Context) string); ok {
+		r0 = rf(req, ctx)
+	} else {
+		r0 = ret.Get(0).(string)
+	}
+
+	if rf, ok := ret.Get(1).(func(*request.RegisterRequest, *gin.Context) *respond.RegisterRespond); ok {
+		r1 = rf(req, ctx)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*respond.RegisterRespond)
+		}
+	}
+
+	if rf, ok := ret.Get(2).(func(*request.RegisterRequest, *gin.Context) int); ok {
+		r2 = rf(req, ctx)
+	} else {
+		r2 = ret.Get(2).(int)
+	}
+
+	return r0, r1, r2
+}
+
+// SendSmsCode provides a mock function with given fields: telephone
+func (_m *UserInfoServiceInterface) SendSmsCode(telephone string) int {
+	ret := _m.Called(telephone)
+
+	if len(ret) == 0 {
+		panic("no return value specified for SendSmsCode")
+	}
+
+	var r0 int
+	if rf, ok := ret.Get(0).(func(string) int); ok {
+		r0 = rf(telephone)
+	} else {
+		r0 = ret.Get(0).(int)
+	}
+
+	return r0
+}
+
+// UpdateUserInfo provides a mock function with given fields: req
+func (_m *UserInfoServiceInterface) UpdateUserInfo(req *request.UpdateUserInfoRequest) (string, int) {
+	ret := _m.Called(req)
+
+	if len(ret) == 0 {
+		panic("no return value specified for UpdateUserInfo")
+	}
+
+	var r0 string
+	var r1 int
+	if rf, ok := ret.Get(0).(func(*request.UpdateUserInfoRequest) (string, int)); ok {
+		return rf(req)
+	}
+	if rf, ok := ret.Get(0).(func(*request.UpdateUserInfoRequest) string); ok {
+		r0 = rf(req)
+	} else {
+		r0 = ret.Get(0).(string)
+	}
+
+	if rf, ok := ret.Get(1).(func(*request.UpdateUserInfoRequest) int); ok {
+		r1 = rf(req)
+	} else {
+		r1 = ret.Get(1).(int)
+	}
+
+	return r0, r1
 }
 
 // NewUserInfoServiceInterface creates a new instance of UserInfoServiceInterface. It also registers a testing interface on the mock and a cleanup function to assert the mocks expectations.

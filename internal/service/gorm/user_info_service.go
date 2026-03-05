@@ -16,6 +16,7 @@ type UserInfoServiceInterface interface {
 	Register(req *request.RegisterRequest, ctx *gin.Context) (string, *respond.RegisterRespond, int)
 	SendSmsCode(telephone string) (string int)
 	UpdateUserInfo(req *request.UpdateUserInfoRequest) (string, int)
+	GetUserInfo(uuid string) (string, *respond.GetUserInfoRespond, int)
 }
 
 type UserInfoService struct {
@@ -76,4 +77,7 @@ func (u *UserInfoService) SendSmsCode(telephone string) (string int) {
 func (u *UserInfoService) UpdateUserInfo(req *request.UpdateUserInfoRequest) (string, int) {
 	info, code := u.userInfoDao.UpdateUserInfo(req)
 	return info, code
+}
+func (u *UserInfoService) GetUserInfo(uuid string) (string, *respond.GetUserInfoRespond, int) {
+	return u.userInfoDao.GetUserInfoByUuid(uuid)
 }

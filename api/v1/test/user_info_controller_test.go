@@ -23,6 +23,11 @@ type loginControllerResp struct {
 	Data    *respond.LoginRespond `json:"data,omitempty"`
 }
 
+type baseControllerResp struct {
+	Code    int    `json:"code"`
+	Message string `json:"message"`
+}
+
 func newLoginContext(body string) (*gin.Context, *httptest.ResponseRecorder) {
 	recorder := httptest.NewRecorder()
 	ctx, _ := gin.CreateTestContext(recorder)
@@ -35,6 +40,23 @@ func newLoginContext(body string) (*gin.Context, *httptest.ResponseRecorder) {
 func decodeLoginResp(t *testing.T, body []byte) *loginControllerResp {
 	t.Helper()
 	resp := &loginControllerResp{}
+	err := json.Unmarshal(body, resp)
+	assert.NoError(t, err)
+	return resp
+}
+
+func newUpdateUserInfoContext(body string) (*gin.Context, *httptest.ResponseRecorder) {
+	recorder := httptest.NewRecorder()
+	ctx, _ := gin.CreateTestContext(recorder)
+	req := httptest.NewRequest(http.MethodPost, "/api/v1/user/updateUserInfo", strings.NewReader(body))
+	req.Header.Set("Content-Type", "application/json")
+	ctx.Request = req
+	return ctx, recorder
+}
+
+func decodeBaseResp(t *testing.T, body []byte) *baseControllerResp {
+	t.Helper()
+	resp := &baseControllerResp{}
 	err := json.Unmarshal(body, resp)
 	assert.NoError(t, err)
 	return resp
@@ -125,4 +147,85 @@ func TestUserInfoController_Login_Failure(t *testing.T) {
 	assert.Equal(t, 500, resp.Code)
 	assert.Equal(t, "db failure", resp.Message)
 	assert.Nil(t, resp.Data)
+}
+
+func TestUserInfoController_UpdateUserInfo_BindJSONError(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	ui := mocks.NewUserInfoServiceInterface(t)
+	controller := v1.NewUserInfoController(ui)
+
+	ctx, recorder := newUpdateUserInfoContext("{")
+	controller.UpdateUserInfo(ctx)
+
+	assert.Equal(t, http.StatusBadRequest, recorder.Code)
+	resp := decodeBaseResp(t, recorder.Body.Bytes())
+	assert.Equal(t, 500, resp.Code)
+	assert.Equal(t, constants.SYSTEM_ERROR, resp.Message)
+	ui.AssertNotCalled(t, "UpdateUserInfo", mock.Anything)
+}
+
+func TestUserInfoController_UpdateUserInfo_Success(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	ui := mocks.NewUserInfoServiceInterface(t)
+	controller := v1.NewUserInfoController(ui)
+
+	ui.On(
+		"UpdateUserInfo",
+		mock.MatchedBy(func(req *request.UpdateUserInfoRequest) bool {
+			return req != nil &&
+				req.Uuid == "u-1" &&
+				req.Nickname == "new-name" &&
+				req.Email == "new@example.com"
+		}),
+	).Return("修改用户信息成功", constants.JsonBackRetSuccess).Once()
+
+	ctx, recorder := newUpdateUserInfoContext(`{"uuid":"u-1","nickname":"new-name","email":"new@example.com"}`)
+	controller.UpdateUserInfo(ctx)
+
+	assert.Equal(t, http.StatusOK, recorder.Code)
+	resp := decodeBaseResp(t, recorder.Body.Bytes())
+	assert.Equal(t, 200, resp.Code)
+	assert.Equal(t, "修改用户信息成功", resp.Message)
+}
+
+func TestUserInfoController_UpdateUserInfo_BadRequest(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	ui := mocks.NewUserInfoServiceInterface(t)
+	controller := v1.NewUserInfoController(ui)
+
+	ui.On(
+		"UpdateUserInfo",
+		mock.MatchedBy(func(req *request.UpdateUserInfoRequest) bool {
+			return req != nil && req.Uuid == "u-1" && req.Email == "bad-email"
+		}),
+	).Return("参数错误", constants.JsonBackRetBadRequest).Once()
+
+	ctx, recorder := newUpdateUserInfoContext(`{"uuid":"u-1","email":"bad-email"}`)
+	controller.UpdateUserInfo(ctx)
+
+	assert.Equal(t, http.StatusOK, recorder.Code)
+	resp := decodeBaseResp(t, recorder.Body.Bytes())
+	assert.Equal(t, 400, resp.Code)
+	assert.Equal(t, "参数错误", resp.Message)
+}
+
+func TestUserInfoController_UpdateUserInfo_Failure(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	ui := mocks.NewUserInfoServiceInterface(t)
+	controller := v1.NewUserInfoController(ui)
+
+	ui.On(
+		"UpdateUserInfo",
+		mock.MatchedBy(func(req *request.UpdateUserInfoRequest) bool {
+			return req != nil && req.Uuid == "u-1" && req.Signature == "boom"
+		}),
+	).Return(constants.SYSTEM_ERROR, constants.JsonBackRetFailure).Once()
+
+	ctx, recorder := newUpdateUserInfoContext(`{"uuid":"u-1","signature":"boom"}`)
+	controller.UpdateUserInfo(ctx)
+
+	assert.Equal(t, http.StatusOK, recorder.Code)
+	resp := decodeBaseResp(t, recorder.Body.Bytes())
+	assert.Equal(t, 500, resp.Code)
+	assert.Equal(t, constants.SYSTEM_ERROR, resp.Message)
 }

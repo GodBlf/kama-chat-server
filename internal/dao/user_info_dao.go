@@ -3,6 +3,7 @@ package dao
 import (
 	"errors"
 	"kama-chat-server/internal/dto/request"
+	"kama-chat-server/internal/dto/respond"
 	"kama-chat-server/internal/model"
 	"kama-chat-server/pkg/constants"
 	"kama-chat-server/pkg/zlog"
@@ -18,6 +19,7 @@ type UserInfoDaoInterface interface {
 	GetRedisKey(ctx *gin.Context, key string) (string, error)
 	CheckTelephoneExist(telephone string) (string, int)
 	UpdateUserInfo(req *request.UpdateUserInfoRequest) (string, int)
+	GetUserInfoByUuid(uuid string) (string, *respond.GetUserInfoRespond, int)
 }
 
 type UserInfoDao struct {
@@ -102,4 +104,27 @@ func (u *UserInfoDao) UpdateUserInfo(req *request.UpdateUserInfoRequest) (string
 		return constants.SYSTEM_ERROR, -1
 	}
 	return "修改用户信息成功", 0
+}
+
+func (u *UserInfoDao) GetUserInfoByUuid(uuid string) (string, *respond.GetUserInfoRespond, int) {
+	user := &model.UserInfo{}
+	err := u.gormDB.Where("uuid = ?", uuid).First(user).Error
+	if err != nil {
+		zlog.Error(err.Error())
+		return constants.SYSTEM_ERROR, nil, -1
+	}
+	res := &respond.GetUserInfoRespond{
+		Uuid:      user.Uuid,
+		Telephone: user.Telephone,
+		Nickname:  user.Nickname,
+		Avatar:    user.Avatar,
+		Birthday:  user.Birthday,
+		Email:     user.Email,
+		Gender:    user.Gender,
+		Signature: user.Signature,
+		CreatedAt: user.CreatedAt.Format("2006-01-02 15:04:05"),
+		IsAdmin:   user.IsAdmin,
+		Status:    user.Status,
+	}
+	return "获取用户信息成功", res, 0
 }

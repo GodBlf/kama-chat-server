@@ -111,3 +111,46 @@ func TestUserInfoService_Login_Success(t *testing.T) {
 	assert.Equal(t, userInfo.Status, res.Status)
 	assert.Equal(t, "2026.3.2", res.CreatedAt)
 }
+
+func TestUserInfoService_UpdateUserInfo_Success(t *testing.T) {
+	uiDao := mocks.NewUserInfoDaoInterface(t)
+	service := gorm.NewUserInfoService(uiDao)
+	req := &request.UpdateUserInfoRequest{
+		Uuid:      "u-1",
+		Nickname:  "new-name",
+		Signature: "new-signature",
+	}
+
+	uiDao.On(
+		"UpdateUserInfo",
+		mock.MatchedBy(func(input *request.UpdateUserInfoRequest) bool {
+			return input != nil &&
+				input.Uuid == req.Uuid &&
+				input.Nickname == req.Nickname &&
+				input.Signature == req.Signature
+		}),
+	).Return("修改用户信息成功", 0).Once()
+
+	msg, ret := service.UpdateUserInfo(req)
+	assert.Equal(t, "修改用户信息成功", msg)
+	assert.Equal(t, 0, ret)
+}
+
+func TestUserInfoService_UpdateUserInfo_Failure(t *testing.T) {
+	uiDao := mocks.NewUserInfoDaoInterface(t)
+	service := gorm.NewUserInfoService(uiDao)
+	req := &request.UpdateUserInfoRequest{
+		Uuid: "not-exist",
+	}
+
+	uiDao.On(
+		"UpdateUserInfo",
+		mock.MatchedBy(func(input *request.UpdateUserInfoRequest) bool {
+			return input != nil && input.Uuid == req.Uuid
+		}),
+	).Return(constants.SYSTEM_ERROR, -1).Once()
+
+	msg, ret := service.UpdateUserInfo(req)
+	assert.Equal(t, constants.SYSTEM_ERROR, msg)
+	assert.Equal(t, -1, ret)
+}

@@ -16,6 +16,7 @@ type UserInfoControllerInterface interface {
 	Register(c *gin.Context)
 	SendSmsCode(c *gin.Context)
 	UpdateUserInfo(c *gin.Context)
+	GetUserInfo(c *gin.Context)
 }
 type UserInfoController struct {
 	userInfoService gorm.UserInfoServiceInterface
@@ -84,4 +85,20 @@ func (u *UserInfoController) UpdateUserInfo(c *gin.Context) {
 	}
 	info, code := u.userInfoService.UpdateUserInfo(req)
 	JsonBack(c, info, code, nil)
+}
+
+func (u *UserInfoController) GetUserInfo(c *gin.Context) {
+	req := &request.GetUserInfoRequest{}
+	err := c.BindJSON(req)
+	if err != nil {
+		zlog.Error(err.Error())
+		c.JSON(http.StatusOK, gin.H{
+			"code":    500,
+			"message": constants.SYSTEM_ERROR,
+		})
+		return
+	}
+	info, respond, code := u.userInfoService.GetUserInfo(req.Uuid)
+	JsonBack(c, info, code, respond)
+
 }

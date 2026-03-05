@@ -5,6 +5,8 @@ import (
 	v1 "kama-chat-server/api/v1"
 	"kama-chat-server/internal/config"
 
+	"github.com/gin-contrib/cors"
+
 	"github.com/gin-gonic/gin"
 )
 
@@ -21,6 +23,11 @@ func NewApp(userInfoContoller v1.UserInfoControllerInterface) *App {
 }
 
 func (a *App) Run() {
+	corsConfig := cors.DefaultConfig()
+	corsConfig.AllowOrigins = []string{"*"}
+	corsConfig.AllowMethods = []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"}
+	corsConfig.AllowHeaders = []string{"Origin", "Content-Type", "Authorization"}
+	a.router.Use(cors.New(corsConfig))
 	a.router.Static("static/avatars", config.GetConfig().StaticAvatarPath)
 	a.router.Static("/static/files", config.GetConfig().StaticFilePath)
 	a.router.POST("/login", a.userInfoContoller.Login)

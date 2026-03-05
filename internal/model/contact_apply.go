@@ -1,9 +1,8 @@
 package model
 
 import (
-	"time"
-
 	"gorm.io/gorm"
+	"time"
 )
 
 type ContactApply struct {
@@ -16,4 +15,8 @@ type ContactApply struct {
 	Message     string         `gorm:"column:message;type:varchar(100);comment:申请信息"`
 	LastApplyAt time.Time      `gorm:"column:last_apply_at;type:datetime;not null;comment:最后申请时间"`
 	DeletedAt   gorm.DeletedAt `gorm:"column:deleted_at;index;type:datetime;comment:删除时间"`
+}
+
+func (ContactApply) TableName() string {
+	return "contact_apply"
 }
