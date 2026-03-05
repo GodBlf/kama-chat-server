@@ -1,0 +1,17 @@
+# 是否开启 Type-safe 的 Expecter 调用方式（强烈建议开启）
+with-expecter: true
+
+# 是否递归查找子目录
+recursive: true
+
+# 自动扫描并为项目中发现的所有 interface 生成 mock
+all: true
+
+# Mock 文件存放的根目录
+outpkg: mocks
+
+# 是否在生成的 mock 中包含包名路径（保持目录结构）
+keeptree: true
+
+# 每次生成前是否清空旧的 mock 文件
+# remove-orphans: true
