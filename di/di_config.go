@@ -5,6 +5,7 @@ import (
 	"kama-chat-server/internal/dao"
 	"kama-chat-server/internal/https_server"
 	"kama-chat-server/internal/service/gorm"
+	"kama-chat-server/internal/service/kafka"
 
 	"go.uber.org/fx"
 )
@@ -24,6 +25,7 @@ var ServiceModule = fx.Module("ServiceModule",
 var DaoModule = fx.Module("DaoModule",
 	fx.Provide(dao.NewGormDB,
 		fx.Annotate(dao.NewUserInfoDao, fx.As(new(dao.UserInfoDaoInterface))),
+		kafka.NewKafkaService,
 	),
 )
 

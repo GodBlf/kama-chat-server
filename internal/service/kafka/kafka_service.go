@@ -2,6 +2,7 @@ package kafka
 
 import (
 	"kama-chat-server/internal/config"
+	"kama-chat-server/pkg/zlog"
 	"time"
 
 	"github.com/segmentio/kafka-go"
@@ -31,8 +32,42 @@ func NewKafkaService() *KafkaService {
 		GroupID:        "chat",
 		StartOffset:    kafka.LastOffset,
 	})
+	dial, err := kafka.Dial("tcp", kafkaConfig.HostPort)
+	if err != nil {
+		zlog.Error(err.Error())
+		panic(err)
+	}
+
 	return &KafkaService{
 		ChatWriter: ChatWriter,
 		ChatReader: ChatReader,
+		KafkaConn:  dial,
+	}
+}
+
+func (k *KafkaService) CreateTopic() {
+	kafkaConfig := config.GetConfig().KafkaConfig
+	chatTopic := kafkaConfig.ChatTopic
+	topicConfigs := []kafka.TopicConfig{
+		{
+			Topic:             chatTopic,
+			NumPartitions:     kafkaConfig.Partition,
+			ReplicationFactor: 1,
+		},
+	}
+	err := k.KafkaConn.CreateTopics(topicConfigs...)
+	if err != nil {
+		zlog.Error(err.Error())
+	}
+}
+
+func (k *KafkaService) KafkaClose() {
+	err := k.ChatWriter.Close()
+	if err != nil {
+		zlog.Error(err.Error())
+	}
+	err = k.ChatReader.Close()
+	if err != nil {
+		zlog.Error(err.Error())
 	}
 }
