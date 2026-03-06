@@ -54,6 +54,7 @@ func (u *UserInfoController) SendSmsCode(c *gin.Context) {
 			"message": constants.SYSTEM_ERROR,
 		},
 		)
+		return
 	}
 	info, code := u.userInfoService.SendSmsCode(send.Telephone)
 	JsonBack(c, info, code, nil)

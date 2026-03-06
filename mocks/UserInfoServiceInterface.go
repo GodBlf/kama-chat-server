@@ -221,21 +221,31 @@ func (_c *UserInfoServiceInterface_Register_Call) RunAndReturn(run func(*request
 }
 
 // SendSmsCode provides a mock function with given fields: telephone
-func (_m *UserInfoServiceInterface) SendSmsCode(telephone string) int {
+func (_m *UserInfoServiceInterface) SendSmsCode(telephone string) (string, int) {
 	ret := _m.Called(telephone)
 
 	if len(ret) == 0 {
 		panic("no return value specified for SendSmsCode")
 	}
 
-	var r0 int
-	if rf, ok := ret.Get(0).(func(string) int); ok {
+	var r0 string
+	var r1 int
+	if rf, ok := ret.Get(0).(func(string) (string, int)); ok {
+		return rf(telephone)
+	}
+	if rf, ok := ret.Get(0).(func(string) string); ok {
 		r0 = rf(telephone)
 	} else {
-		r0 = ret.Get(0).(int)
+		r0 = ret.Get(0).(string)
 	}
 
-	return r0
+	if rf, ok := ret.Get(1).(func(string) int); ok {
+		r1 = rf(telephone)
+	} else {
+		r1 = ret.Get(1).(int)
+	}
+
+	return r0, r1
 }
 
 // UserInfoServiceInterface_SendSmsCode_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SendSmsCode'
@@ -256,12 +266,12 @@ func (_c *UserInfoServiceInterface_SendSmsCode_Call) Run(run func(telephone stri
 	return _c
 }
 
-func (_c *UserInfoServiceInterface_SendSmsCode_Call) Return(string int) *UserInfoServiceInterface_SendSmsCode_Call {
-	_c.Call.Return(string)
+func (_c *UserInfoServiceInterface_SendSmsCode_Call) Return(_a0 string, _a1 int) *UserInfoServiceInterface_SendSmsCode_Call {
+	_c.Call.Return(_a0, _a1)
 	return _c
 }
 
-func (_c *UserInfoServiceInterface_SendSmsCode_Call) RunAndReturn(run func(string) int) *UserInfoServiceInterface_SendSmsCode_Call {
+func (_c *UserInfoServiceInterface_SendSmsCode_Call) RunAndReturn(run func(string) (string, int)) *UserInfoServiceInterface_SendSmsCode_Call {
 	_c.Call.Return(run)
 	return _c
 }

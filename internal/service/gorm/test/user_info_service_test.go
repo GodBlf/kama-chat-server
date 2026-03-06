@@ -2,6 +2,7 @@ package test
 
 import (
 	"kama-chat-server/internal/dto/request"
+	"kama-chat-server/internal/dto/respond"
 	"kama-chat-server/internal/model"
 	"kama-chat-server/internal/service/gorm"
 	"kama-chat-server/mocks"
@@ -110,6 +111,72 @@ func TestUserInfoService_Login_Success(t *testing.T) {
 	assert.Equal(t, userInfo.IsAdmin, res.IsAdmin)
 	assert.Equal(t, userInfo.Status, res.Status)
 	assert.Equal(t, "2026.3.2", res.CreatedAt)
+}
+
+func TestUserInfoService_Register_TelephoneExists(t *testing.T) {
+	uiDao := mocks.NewUserInfoDaoInterface(t)
+	service := gorm.NewUserInfoService(uiDao)
+	req := &request.RegisterRequest{
+		Telephone: "13800000000",
+		Password:  "123456",
+		Nickname:  "tester",
+		SmsCode:   "888888",
+	}
+
+	uiDao.On("CheckTelephoneExist", req.Telephone).
+		Return("该电话已存在,注册失败", constants.JsonBackRetBadRequest).
+		Once()
+
+	msg, res, ret := service.Register(req, nil)
+	assert.Equal(t, "该电话已存在,注册失败", msg)
+	assert.Nil(t, res)
+	assert.Equal(t, constants.JsonBackRetBadRequest, ret)
+	uiDao.AssertNotCalled(t, "CreateUser", mock.Anything)
+}
+
+func TestUserInfoService_Register_Success(t *testing.T) {
+	uiDao := mocks.NewUserInfoDaoInterface(t)
+	service := gorm.NewUserInfoService(uiDao)
+	req := &request.RegisterRequest{
+		Telephone: "13800000000",
+		Password:  "123456",
+		Nickname:  "tester",
+		SmsCode:   "888888",
+	}
+	registerResp := &respond.RegisterRespond{
+		Uuid:      "u-1",
+		Telephone: req.Telephone,
+		Nickname:  req.Nickname,
+		Avatar:    "avatar.png",
+		CreatedAt: "2026.3.6",
+	}
+
+	uiDao.On("CheckTelephoneExist", req.Telephone).
+		Return("", constants.JsonBackRetSuccess).
+		Once()
+	uiDao.On(
+		"CreateUser",
+		mock.MatchedBy(func(input *request.RegisterRequest) bool {
+			return input != nil &&
+				input.Telephone == req.Telephone &&
+				input.Password == req.Password &&
+				input.Nickname == req.Nickname &&
+				input.SmsCode == req.SmsCode
+		}),
+	).Return("注册成功", registerResp, constants.JsonBackRetSuccess).Once()
+
+	msg, res, ret := service.Register(req, nil)
+	assert.Equal(t, "注册成功", msg)
+	assert.Equal(t, constants.JsonBackRetSuccess, ret)
+	assert.Equal(t, registerResp, res)
+}
+
+func TestUserInfoService_SendSmsCode_Disabled(t *testing.T) {
+	service := gorm.NewUserInfoService(nil)
+
+	msg, ret := service.SendSmsCode("13800000000")
+	assert.Equal(t, "当前环境未启用短信服务，请使用密码注册/登录", msg)
+	assert.Equal(t, constants.JsonBackRetBadRequest, ret)
 }
 
 func TestUserInfoService_UpdateUserInfo_Success(t *testing.T) {

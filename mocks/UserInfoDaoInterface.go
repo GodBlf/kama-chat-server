@@ -6,6 +6,7 @@ import (
 	request "kama-chat-server/internal/dto/request"
 	respond "kama-chat-server/internal/dto/respond"
 	model "kama-chat-server/internal/model"
+	time "time"
 
 	gin "github.com/gin-gonic/gin"
 	mock "github.com/stretchr/testify/mock"
@@ -319,6 +320,120 @@ func (_c *UserInfoDaoInterface_UpdateUserInfo_Call) Return(_a0 string, _a1 int) 
 }
 
 func (_c *UserInfoDaoInterface_UpdateUserInfo_Call) RunAndReturn(run func(*request.UpdateUserInfoRequest) (string, int)) *UserInfoDaoInterface_UpdateUserInfo_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SetKeyEx provides a mock function with given fields: ctx, key, value, expiration
+func (_m *UserInfoDaoInterface) SetKeyEx(ctx *gin.Context, key string, value interface{}, expiration time.Duration) error {
+	ret := _m.Called(ctx, key, value, expiration)
+
+	if len(ret) == 0 {
+		panic("no return value specified for SetKeyEx")
+	}
+
+	var r0 error
+	if rf, ok := ret.Get(0).(func(*gin.Context, string, interface{}, time.Duration) error); ok {
+		r0 = rf(ctx, key, value, expiration)
+	} else {
+		r0 = ret.Error(0)
+	}
+
+	return r0
+}
+
+// UserInfoDaoInterface_SetKeyEx_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SetKeyEx'
+type UserInfoDaoInterface_SetKeyEx_Call struct {
+	*mock.Call
+}
+
+// SetKeyEx is a helper method to define mock.On call
+//   - ctx *gin.Context
+//   - key string
+//   - value interface{}
+//   - expiration time.Duration
+func (_e *UserInfoDaoInterface_Expecter) SetKeyEx(ctx interface{}, key interface{}, value interface{}, expiration interface{}) *UserInfoDaoInterface_SetKeyEx_Call {
+	return &UserInfoDaoInterface_SetKeyEx_Call{Call: _e.mock.On("SetKeyEx", ctx, key, value, expiration)}
+}
+
+func (_c *UserInfoDaoInterface_SetKeyEx_Call) Run(run func(ctx *gin.Context, key string, value interface{}, expiration time.Duration)) *UserInfoDaoInterface_SetKeyEx_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*gin.Context), args[1].(string), args[2], args[3].(time.Duration))
+	})
+	return _c
+}
+
+func (_c *UserInfoDaoInterface_SetKeyEx_Call) Return(_a0 error) *UserInfoDaoInterface_SetKeyEx_Call {
+	_c.Call.Return(_a0)
+	return _c
+}
+
+func (_c *UserInfoDaoInterface_SetKeyEx_Call) RunAndReturn(run func(*gin.Context, string, interface{}, time.Duration) error) *UserInfoDaoInterface_SetKeyEx_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// CreateUser provides a mock function with given fields: req
+func (_m *UserInfoDaoInterface) CreateUser(req *request.RegisterRequest) (string, *respond.RegisterRespond, int) {
+	ret := _m.Called(req)
+
+	if len(ret) == 0 {
+		panic("no return value specified for CreateUser")
+	}
+
+	var r0 string
+	var r1 *respond.RegisterRespond
+	var r2 int
+	if rf, ok := ret.Get(0).(func(*request.RegisterRequest) (string, *respond.RegisterRespond, int)); ok {
+		return rf(req)
+	}
+	if rf, ok := ret.Get(0).(func(*request.RegisterRequest) string); ok {
+		r0 = rf(req)
+	} else {
+		r0 = ret.Get(0).(string)
+	}
+
+	if rf, ok := ret.Get(1).(func(*request.RegisterRequest) *respond.RegisterRespond); ok {
+		r1 = rf(req)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*respond.RegisterRespond)
+		}
+	}
+
+	if rf, ok := ret.Get(2).(func(*request.RegisterRequest) int); ok {
+		r2 = rf(req)
+	} else {
+		r2 = ret.Get(2).(int)
+	}
+
+	return r0, r1, r2
+}
+
+// UserInfoDaoInterface_CreateUser_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CreateUser'
+type UserInfoDaoInterface_CreateUser_Call struct {
+	*mock.Call
+}
+
+// CreateUser is a helper method to define mock.On call
+//   - req *request.RegisterRequest
+func (_e *UserInfoDaoInterface_Expecter) CreateUser(req interface{}) *UserInfoDaoInterface_CreateUser_Call {
+	return &UserInfoDaoInterface_CreateUser_Call{Call: _e.mock.On("CreateUser", req)}
+}
+
+func (_c *UserInfoDaoInterface_CreateUser_Call) Run(run func(req *request.RegisterRequest)) *UserInfoDaoInterface_CreateUser_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*request.RegisterRequest))
+	})
+	return _c
+}
+
+func (_c *UserInfoDaoInterface_CreateUser_Call) Return(_a0 string, _a1 *respond.RegisterRespond, _a2 int) *UserInfoDaoInterface_CreateUser_Call {
+	_c.Call.Return(_a0, _a1, _a2)
+	return _c
+}
+
+func (_c *UserInfoDaoInterface_CreateUser_Call) RunAndReturn(run func(*request.RegisterRequest) (string, *respond.RegisterRespond, int)) *UserInfoDaoInterface_CreateUser_Call {
 	_c.Call.Return(run)
 	return _c
 }

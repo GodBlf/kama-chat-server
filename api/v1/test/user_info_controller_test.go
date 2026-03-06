@@ -23,6 +23,12 @@ type loginControllerResp struct {
 	Data    *respond.LoginRespond `json:"data,omitempty"`
 }
 
+type registerControllerResp struct {
+	Code    int                      `json:"code"`
+	Message string                   `json:"message"`
+	Data    *respond.RegisterRespond `json:"data,omitempty"`
+}
+
 type baseControllerResp struct {
 	Code    int    `json:"code"`
 	Message string `json:"message"`
@@ -37,9 +43,35 @@ func newLoginContext(body string) (*gin.Context, *httptest.ResponseRecorder) {
 	return ctx, recorder
 }
 
+func newRegisterContext(body string) (*gin.Context, *httptest.ResponseRecorder) {
+	recorder := httptest.NewRecorder()
+	ctx, _ := gin.CreateTestContext(recorder)
+	req := httptest.NewRequest(http.MethodPost, "/api/v1/user/register", strings.NewReader(body))
+	req.Header.Set("Content-Type", "application/json")
+	ctx.Request = req
+	return ctx, recorder
+}
+
+func newSendSmsCodeContext(body string) (*gin.Context, *httptest.ResponseRecorder) {
+	recorder := httptest.NewRecorder()
+	ctx, _ := gin.CreateTestContext(recorder)
+	req := httptest.NewRequest(http.MethodPost, "/api/v1/user/sendSmsCode", strings.NewReader(body))
+	req.Header.Set("Content-Type", "application/json")
+	ctx.Request = req
+	return ctx, recorder
+}
+
 func decodeLoginResp(t *testing.T, body []byte) *loginControllerResp {
 	t.Helper()
 	resp := &loginControllerResp{}
+	err := json.Unmarshal(body, resp)
+	assert.NoError(t, err)
+	return resp
+}
+
+func decodeRegisterResp(t *testing.T, body []byte) *registerControllerResp {
+	t.Helper()
+	resp := &registerControllerResp{}
 	err := json.Unmarshal(body, resp)
 	assert.NoError(t, err)
 	return resp
@@ -147,6 +179,71 @@ func TestUserInfoController_Login_Failure(t *testing.T) {
 	assert.Equal(t, 500, resp.Code)
 	assert.Equal(t, "db failure", resp.Message)
 	assert.Nil(t, resp.Data)
+}
+
+func TestUserInfoController_Register_Success(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	ui := mocks.NewUserInfoServiceInterface(t)
+	controller := v1.NewUserInfoController(ui)
+
+	registerResp := &respond.RegisterRespond{
+		Uuid:      "u-1",
+		Telephone: "13800000000",
+		Nickname:  "tester",
+	}
+	ui.On(
+		"Register",
+		mock.MatchedBy(func(req *request.RegisterRequest) bool {
+			return req != nil &&
+				req.Telephone == "13800000000" &&
+				req.Password == "123456" &&
+				req.Nickname == "tester" &&
+				req.SmsCode == "888888"
+		}),
+		mock.Anything,
+	).Return("注册成功", registerResp, constants.JsonBackRetSuccess).Once()
+
+	ctx, recorder := newRegisterContext(`{"telephone":"13800000000","password":"123456","nickname":"tester","sms_code":"888888"}`)
+	controller.Register(ctx)
+
+	assert.Equal(t, http.StatusOK, recorder.Code)
+	resp := decodeRegisterResp(t, recorder.Body.Bytes())
+	assert.Equal(t, 200, resp.Code)
+	assert.Equal(t, "注册成功", resp.Message)
+	assert.Equal(t, registerResp, resp.Data)
+}
+
+func TestUserInfoController_SendSmsCode_BindJSONError(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	ui := mocks.NewUserInfoServiceInterface(t)
+	controller := v1.NewUserInfoController(ui)
+
+	ctx, recorder := newSendSmsCodeContext("{")
+	controller.SendSmsCode(ctx)
+
+	assert.Equal(t, http.StatusBadRequest, recorder.Code)
+	resp := decodeBaseResp(t, recorder.Body.Bytes())
+	assert.Equal(t, 500, resp.Code)
+	assert.Equal(t, constants.SYSTEM_ERROR, resp.Message)
+	ui.AssertNotCalled(t, "SendSmsCode", mock.Anything)
+}
+
+func TestUserInfoController_SendSmsCode_Disabled(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	ui := mocks.NewUserInfoServiceInterface(t)
+	controller := v1.NewUserInfoController(ui)
+
+	ui.On("SendSmsCode", "13800000000").
+		Return("当前环境未启用短信服务，请使用密码注册/登录", constants.JsonBackRetBadRequest).
+		Once()
+
+	ctx, recorder := newSendSmsCodeContext(`{"telephone":"13800000000"}`)
+	controller.SendSmsCode(ctx)
+
+	assert.Equal(t, http.StatusOK, recorder.Code)
+	resp := decodeBaseResp(t, recorder.Body.Bytes())
+	assert.Equal(t, 400, resp.Code)
+	assert.Equal(t, "当前环境未启用短信服务，请使用密码注册/登录", resp.Message)
 }
 
 func TestUserInfoController_UpdateUserInfo_BindJSONError(t *testing.T) {
