@@ -1,11 +1,15 @@
 package dao
 
 import (
+	"database/sql"
 	"errors"
+	"fmt"
 	"kama-chat-server/internal/dto/request"
 	"kama-chat-server/internal/dto/respond"
 	"kama-chat-server/internal/model"
 	"kama-chat-server/pkg/constants"
+	"kama-chat-server/pkg/enum/user_info/user_status_enum"
+	"kama-chat-server/pkg/util/random"
 	"kama-chat-server/pkg/zlog"
 	"time"
 
@@ -23,6 +27,7 @@ type UserInfoDaoInterface interface {
 	UpdateUserInfo(req *request.UpdateUserInfoRequest) (string, int)
 	GetUserInfoByUuid(uuid string) (string, *respond.GetUserInfoRespond, int)
 	SetKeyEx(ctx *gin.Context, key string, value interface{}, expiration time.Duration) error
+	CreateUser(req *request.RegisterRequest) (string, *respond.RegisterRespond, int)
 }
 
 type UserInfoDao struct {
@@ -140,4 +145,42 @@ func (u *UserInfoDao) GetUserInfoByUuid(uuid string) (string, *respond.GetUserIn
 		Status:    user.Status,
 	}
 	return "获取用户信息成功", res, 0
+}
+
+func (u *UserInfoDao) CreateUser(req *request.RegisterRequest) (string, *respond.RegisterRespond, int) {
+	user := &model.UserInfo{}
+	user.Uuid = "U" + random.GetNowAndLenRandomString(11)
+	user.Telephone = req.Telephone
+	user.Password = req.Password
+	user.Nickname = req.Nickname
+	user.Avatar = "https://kama-chat-server.oss-cn-beijing.aliyuncs.com/default_avatar.png"
+	user.CreatedAt = time.Now()
+	user.IsAdmin = u.checkIsAdmin(user)
+	user.Status = user_status_enum.NORMAL
+	err := u.gormDB.Create(user).Error
+	if err != nil {
+		zlog.Error(err.Error())
+		return constants.SYSTEM_ERROR, nil, -1
+	}
+	res := &respond.RegisterRespond{
+		Uuid:      user.Uuid,
+		Nickname:  user.Nickname,
+		Telephone: user.Telephone,
+		Avatar:    user.Avatar,
+		Email:     user.Email,
+		Gender:    user.Gender,
+		Birthday:  user.Birthday,
+		Signature: user.Signature,
+		IsAdmin:   user.IsAdmin,
+		Status:    user.Status,
+	}
+	//fixme:lastonlineat应该在登录时更新，这里先设置为当前时间，后续优化
+	user.LastOnlineAt = sql.NullTime{Time: time.Now(), Valid: true}
+	year, month, day := user.CreatedAt.Date()
+	res.CreatedAt = fmt.Sprintf("%d.%d.%d", year, month, day)
+	return "注册成功", res, 0
+}
+
+func (u *UserInfoDao) checkIsAdmin(user *model.UserInfo) int8 {
+	return user.IsAdmin
 }

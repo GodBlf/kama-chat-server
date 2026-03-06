@@ -44,21 +44,6 @@ func (u *UserInfoController) Login(c *gin.Context) {
 	JsonBack(c, massage, ret, userInfo)
 }
 
-func (u *UserInfoController) Register(c *gin.Context) {
-	req := &request.RegisterRequest{}
-	err := c.BindJSON(req)
-	if err != nil {
-		zlog.Error(err.Error())
-		c.JSON(http.StatusOK, gin.H{
-			"code":    500,
-			"message": constants.SYSTEM_ERROR,
-		})
-		return
-	}
-	//todo:注册
-
-}
-
 func (u *UserInfoController) SendSmsCode(c *gin.Context) {
 	send := &request.SendSmsCodeRequest{}
 	err := c.BindJSON(send)
@@ -73,6 +58,22 @@ func (u *UserInfoController) SendSmsCode(c *gin.Context) {
 	info, code := u.userInfoService.SendSmsCode(send.Telephone)
 	JsonBack(c, info, code, nil)
 
+}
+
+func (u *UserInfoController) Register(c *gin.Context) {
+	req := &request.RegisterRequest{}
+	err := c.BindJSON(req)
+	if err != nil {
+		zlog.Error(err.Error())
+		c.JSON(http.StatusOK, gin.H{
+			"code":    500,
+			"message": constants.SYSTEM_ERROR,
+		})
+		return
+	}
+	zlog.Debug("注册请求参数", zap.Any("request", req))
+	register, respond, i := u.userInfoService.Register(req, c)
+	JsonBack(c, register, i, respond)
 }
 
 func (u *UserInfoController) UpdateUserInfo(c *gin.Context) {
