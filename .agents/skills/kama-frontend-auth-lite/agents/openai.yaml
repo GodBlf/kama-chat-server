@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kama Frontend Auth Lite"
+  short_description: "将 Kama Chat 前端从短信鉴权改为密码注册登录，并同步路由与表单。"
+  default_prompt: "Use $kama-frontend-auth-lite to update the Kama Chat frontend from SMS auth to password-only register and login."
