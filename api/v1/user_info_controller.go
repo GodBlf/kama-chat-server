@@ -70,6 +70,8 @@ func (u *UserInfoController) SendSmsCode(c *gin.Context) {
 		},
 		)
 	}
+	info, code := u.userInfoService.SendSmsCode(send.Telephone)
+	JsonBack(c, info, code, nil)
 
 }
 

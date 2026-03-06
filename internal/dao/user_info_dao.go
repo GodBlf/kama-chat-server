@@ -7,6 +7,7 @@ import (
 	"kama-chat-server/internal/model"
 	"kama-chat-server/pkg/constants"
 	"kama-chat-server/pkg/zlog"
+	"time"
 
 	"github.com/gin-gonic/gin"
 	"github.com/go-redis/redis/v8"
@@ -21,6 +22,7 @@ type UserInfoDaoInterface interface {
 	CheckTelephoneExist(telephone string) (string, int)
 	UpdateUserInfo(req *request.UpdateUserInfoRequest) (string, int)
 	GetUserInfoByUuid(uuid string) (string, *respond.GetUserInfoRespond, int)
+	SetKeyEx(ctx *gin.Context, key string, value interface{}, expiration time.Duration) error
 }
 
 type UserInfoDao struct {
@@ -46,6 +48,16 @@ func (u *UserInfoDao) GetRedisKey(ctx *gin.Context, key string) (string, error) 
 	}
 	return result, nil
 }
+
+func (u *UserInfoDao) SetKeyEx(ctx *gin.Context, key string, value interface{}, expiration time.Duration) error {
+	err := u.redisDB.Set(ctx, key, value, expiration).Err()
+	if err != nil {
+		zlog.Error("设置redis key失败, err: %s", zap.Error(err))
+		return err
+	}
+	return nil
+}
+
 func (u *UserInfoDao) GetUserInfoByTelephone(req *request.LoginRequest) (string, *model.UserInfo, int) {
 	user := &model.UserInfo{}
 	err := u.gormDB.First(user, "telephone = ?", req.Telephone).Error
