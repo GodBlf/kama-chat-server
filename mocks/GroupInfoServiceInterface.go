@@ -22,6 +22,69 @@ func (_m *GroupInfoServiceInterface) EXPECT() *GroupInfoServiceInterface_Expecte
 	return &GroupInfoServiceInterface_Expecter{mock: &_m.Mock}
 }
 
+// CheckGroupAddMode provides a mock function with given fields: req
+func (_m *GroupInfoServiceInterface) CheckGroupAddMode(req *request.CheckGroupAddModeRequest) (string, int8, int) {
+	ret := _m.Called(req)
+
+	if len(ret) == 0 {
+		panic("no return value specified for CheckGroupAddMode")
+	}
+
+	var r0 string
+	var r1 int8
+	var r2 int
+	if rf, ok := ret.Get(0).(func(*request.CheckGroupAddModeRequest) (string, int8, int)); ok {
+		return rf(req)
+	}
+	if rf, ok := ret.Get(0).(func(*request.CheckGroupAddModeRequest) string); ok {
+		r0 = rf(req)
+	} else {
+		r0 = ret.Get(0).(string)
+	}
+
+	if rf, ok := ret.Get(1).(func(*request.CheckGroupAddModeRequest) int8); ok {
+		r1 = rf(req)
+	} else {
+		r1 = ret.Get(1).(int8)
+	}
+
+	if rf, ok := ret.Get(2).(func(*request.CheckGroupAddModeRequest) int); ok {
+		r2 = rf(req)
+	} else {
+		r2 = ret.Get(2).(int)
+	}
+
+	return r0, r1, r2
+}
+
+// GroupInfoServiceInterface_CheckGroupAddMode_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CheckGroupAddMode'
+type GroupInfoServiceInterface_CheckGroupAddMode_Call struct {
+	*mock.Call
+}
+
+// CheckGroupAddMode is a helper method to define mock.On call
+//   - req *request.CheckGroupAddModeRequest
+func (_e *GroupInfoServiceInterface_Expecter) CheckGroupAddMode(req interface{}) *GroupInfoServiceInterface_CheckGroupAddMode_Call {
+	return &GroupInfoServiceInterface_CheckGroupAddMode_Call{Call: _e.mock.On("CheckGroupAddMode", req)}
+}
+
+func (_c *GroupInfoServiceInterface_CheckGroupAddMode_Call) Run(run func(req *request.CheckGroupAddModeRequest)) *GroupInfoServiceInterface_CheckGroupAddMode_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*request.CheckGroupAddModeRequest))
+	})
+	return _c
+}
+
+func (_c *GroupInfoServiceInterface_CheckGroupAddMode_Call) Return(_a0 string, _a1 int8, _a2 int) *GroupInfoServiceInterface_CheckGroupAddMode_Call {
+	_c.Call.Return(_a0, _a1, _a2)
+	return _c
+}
+
+func (_c *GroupInfoServiceInterface_CheckGroupAddMode_Call) RunAndReturn(run func(*request.CheckGroupAddModeRequest) (string, int8, int)) *GroupInfoServiceInterface_CheckGroupAddMode_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // CreateGroup provides a mock function with given fields: req
 func (_m *GroupInfoServiceInterface) CreateGroup(req *request.CreateGroupRequest) (string, int) {
 	ret := _m.Called(req)

@@ -22,6 +22,69 @@ func (_m *GroupInfoDaoInterface) EXPECT() *GroupInfoDaoInterface_Expecter {
 	return &GroupInfoDaoInterface_Expecter{mock: &_m.Mock}
 }
 
+// CheckGroupAddMode provides a mock function with given fields: groupId
+func (_m *GroupInfoDaoInterface) CheckGroupAddMode(groupId string) (string, int8, int) {
+	ret := _m.Called(groupId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for CheckGroupAddMode")
+	}
+
+	var r0 string
+	var r1 int8
+	var r2 int
+	if rf, ok := ret.Get(0).(func(string) (string, int8, int)); ok {
+		return rf(groupId)
+	}
+	if rf, ok := ret.Get(0).(func(string) string); ok {
+		r0 = rf(groupId)
+	} else {
+		r0 = ret.Get(0).(string)
+	}
+
+	if rf, ok := ret.Get(1).(func(string) int8); ok {
+		r1 = rf(groupId)
+	} else {
+		r1 = ret.Get(1).(int8)
+	}
+
+	if rf, ok := ret.Get(2).(func(string) int); ok {
+		r2 = rf(groupId)
+	} else {
+		r2 = ret.Get(2).(int)
+	}
+
+	return r0, r1, r2
+}
+
+// GroupInfoDaoInterface_CheckGroupAddMode_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CheckGroupAddMode'
+type GroupInfoDaoInterface_CheckGroupAddMode_Call struct {
+	*mock.Call
+}
+
+// CheckGroupAddMode is a helper method to define mock.On call
+//   - groupId string
+func (_e *GroupInfoDaoInterface_Expecter) CheckGroupAddMode(groupId interface{}) *GroupInfoDaoInterface_CheckGroupAddMode_Call {
+	return &GroupInfoDaoInterface_CheckGroupAddMode_Call{Call: _e.mock.On("CheckGroupAddMode", groupId)}
+}
+
+func (_c *GroupInfoDaoInterface_CheckGroupAddMode_Call) Run(run func(groupId string)) *GroupInfoDaoInterface_CheckGroupAddMode_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(string))
+	})
+	return _c
+}
+
+func (_c *GroupInfoDaoInterface_CheckGroupAddMode_Call) Return(_a0 string, _a1 int8, _a2 int) *GroupInfoDaoInterface_CheckGroupAddMode_Call {
+	_c.Call.Return(_a0, _a1, _a2)
+	return _c
+}
+
+func (_c *GroupInfoDaoInterface_CheckGroupAddMode_Call) RunAndReturn(run func(string) (string, int8, int)) *GroupInfoDaoInterface_CheckGroupAddMode_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // CreateGroup provides a mock function with given fields: req
 func (_m *GroupInfoDaoInterface) CreateGroup(req *request.CreateGroupRequest) (string, int) {
 	ret := _m.Called(req)

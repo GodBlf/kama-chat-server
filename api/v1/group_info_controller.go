@@ -12,12 +12,21 @@ import (
 
 type GroupInfoControllerInterface interface {
 	CreateGroup(c *gin.Context)
+	LoadMyGroup(c *gin.Context)
+	CheckGroupAddMode(c *gin.Context)
+	EnterGroupDirectory(c *gin.Context)
+	LeaveGroup(c *gin.Context)
 }
 
 type GroupInfoController struct {
 	groupInfoService gorm.GroupInfoServiceInterface
 }
 
+func NewGroupInfoController(groupInfoService gorm.GroupInfoServiceInterface) *GroupInfoController {
+	return &GroupInfoController{
+		groupInfoService: groupInfoService,
+	}
+}
 func (g *GroupInfoController) CreateGroup(c *gin.Context) {
 	req := &request.CreateGroupRequest{}
 	err := c.BindJSON(req)
@@ -43,4 +52,75 @@ func (g *GroupInfoController) LoadMyGroup(c *gin.Context) {
 	}
 	msg, groupList, code := g.groupInfoService.LoadMyGroup(req.OwnerId)
 	JsonBack(c, msg, code, groupList)
+}
+
+func (g *GroupInfoController) CheckGroupAddMode(c *gin.Context) {
+	req := &request.CheckGroupAddModeRequest{}
+	err := c.BindJSON(req)
+	if err != nil {
+		zlog.Error(err.Error())
+		return
+	}
+	msg, addMode, code := g.groupInfoService.CheckGroupAddMode(req)
+	JsonBack(c, msg, code, addMode)
+}
+
+func (g *GroupInfoController) EnterGroupDirectory(c *gin.Context) {
+	req := &request.EnterGroupDirectlyRequest{}
+	err := c.BindJSON(req)
+	if err != nil {
+		zlog.Error(err.Error())
+		c.JSON(http.StatusOK, gin.H{
+			"code":    500,
+			"message": constants.SYSTEM_ERROR,
+		})
+		return
+	}
+	msg, code := g.groupInfoService.EnterGroupDirectly(req)
+	JsonBack(c, msg, code, nil)
+}
+
+func (g *GroupInfoController) LeaveGroup(c *gin.Context) {
+	req := &request.LeaveGroupRequest{}
+	err := c.BindJSON(req)
+	if err != nil {
+		zlog.Error(err.Error())
+		c.JSON(http.StatusOK, gin.H{
+			"code":    500,
+			"message": constants.SYSTEM_ERROR,
+		})
+		return
+	}
+	msg, code := g.groupInfoService.LeaveGroup(req)
+	JsonBack(c, msg, code, nil)
+}
+
+func (g *GroupInfoController) DismissGroup(c *gin.Context) {
+	req := &request.DismissGroupRequest{}
+	err := c.BindJSON(req)
+	if err != nil {
+		zlog.Error(err.Error())
+		c.JSON(http.StatusOK, gin.H{
+			"code":    500,
+			"message": constants.SYSTEM_ERROR,
+		})
+		return
+	}
+	msg, code := g.groupInfoService.DismissGroup(req)
+	JsonBack(c, msg, code, nil)
+}
+
+func (g *GroupInfoController) GetGroupInfo(c *gin.Context) {
+	req := &request.GetGroupInfoRequest{}
+	err := c.BindJSON(req)
+	if err != nil {
+		zlog.Error(err.Error())
+		c.JSON(http.StatusOK, gin.H{
+			"code":    500,
+			"message": constants.SYSTEM_ERROR,
+		})
+		return
+	}
+	msg, groupInfo, code := g.groupInfoService.GetGroupInfo(req)
+	JsonBack(c, msg, code, groupInfo)
 }
