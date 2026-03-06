@@ -141,6 +141,239 @@ func (_c *GroupInfoServiceInterface_CreateGroup_Call) RunAndReturn(run func(*req
 	return _c
 }
 
+// DismissGroup provides a mock function with given fields: req
+func (_m *GroupInfoServiceInterface) DismissGroup(req *request.DismissGroupRequest) (string, int) {
+	ret := _m.Called(req)
+
+	if len(ret) == 0 {
+		panic("no return value specified for DismissGroup")
+	}
+
+	var r0 string
+	var r1 int
+	if rf, ok := ret.Get(0).(func(*request.DismissGroupRequest) (string, int)); ok {
+		return rf(req)
+	}
+	if rf, ok := ret.Get(0).(func(*request.DismissGroupRequest) string); ok {
+		r0 = rf(req)
+	} else {
+		r0 = ret.Get(0).(string)
+	}
+
+	if rf, ok := ret.Get(1).(func(*request.DismissGroupRequest) int); ok {
+		r1 = rf(req)
+	} else {
+		r1 = ret.Get(1).(int)
+	}
+
+	return r0, r1
+}
+
+// GroupInfoServiceInterface_DismissGroup_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DismissGroup'
+type GroupInfoServiceInterface_DismissGroup_Call struct {
+	*mock.Call
+}
+
+// DismissGroup is a helper method to define mock.On call
+//   - req *request.DismissGroupRequest
+func (_e *GroupInfoServiceInterface_Expecter) DismissGroup(req interface{}) *GroupInfoServiceInterface_DismissGroup_Call {
+	return &GroupInfoServiceInterface_DismissGroup_Call{Call: _e.mock.On("DismissGroup", req)}
+}
+
+func (_c *GroupInfoServiceInterface_DismissGroup_Call) Run(run func(req *request.DismissGroupRequest)) *GroupInfoServiceInterface_DismissGroup_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*request.DismissGroupRequest))
+	})
+	return _c
+}
+
+func (_c *GroupInfoServiceInterface_DismissGroup_Call) Return(_a0 string, _a1 int) *GroupInfoServiceInterface_DismissGroup_Call {
+	_c.Call.Return(_a0, _a1)
+	return _c
+}
+
+func (_c *GroupInfoServiceInterface_DismissGroup_Call) RunAndReturn(run func(*request.DismissGroupRequest) (string, int)) *GroupInfoServiceInterface_DismissGroup_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// EnterGroupDirectly provides a mock function with given fields: req
+func (_m *GroupInfoServiceInterface) EnterGroupDirectly(req *request.EnterGroupDirectlyRequest) (string, int) {
+	ret := _m.Called(req)
+
+	if len(ret) == 0 {
+		panic("no return value specified for EnterGroupDirectly")
+	}
+
+	var r0 string
+	var r1 int
+	if rf, ok := ret.Get(0).(func(*request.EnterGroupDirectlyRequest) (string, int)); ok {
+		return rf(req)
+	}
+	if rf, ok := ret.Get(0).(func(*request.EnterGroupDirectlyRequest) string); ok {
+		r0 = rf(req)
+	} else {
+		r0 = ret.Get(0).(string)
+	}
+
+	if rf, ok := ret.Get(1).(func(*request.EnterGroupDirectlyRequest) int); ok {
+		r1 = rf(req)
+	} else {
+		r1 = ret.Get(1).(int)
+	}
+
+	return r0, r1
+}
+
+// GroupInfoServiceInterface_EnterGroupDirectly_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'EnterGroupDirectly'
+type GroupInfoServiceInterface_EnterGroupDirectly_Call struct {
+	*mock.Call
+}
+
+// EnterGroupDirectly is a helper method to define mock.On call
+//   - req *request.EnterGroupDirectlyRequest
+func (_e *GroupInfoServiceInterface_Expecter) EnterGroupDirectly(req interface{}) *GroupInfoServiceInterface_EnterGroupDirectly_Call {
+	return &GroupInfoServiceInterface_EnterGroupDirectly_Call{Call: _e.mock.On("EnterGroupDirectly", req)}
+}
+
+func (_c *GroupInfoServiceInterface_EnterGroupDirectly_Call) Run(run func(req *request.EnterGroupDirectlyRequest)) *GroupInfoServiceInterface_EnterGroupDirectly_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*request.EnterGroupDirectlyRequest))
+	})
+	return _c
+}
+
+func (_c *GroupInfoServiceInterface_EnterGroupDirectly_Call) Return(_a0 string, _a1 int) *GroupInfoServiceInterface_EnterGroupDirectly_Call {
+	_c.Call.Return(_a0, _a1)
+	return _c
+}
+
+func (_c *GroupInfoServiceInterface_EnterGroupDirectly_Call) RunAndReturn(run func(*request.EnterGroupDirectlyRequest) (string, int)) *GroupInfoServiceInterface_EnterGroupDirectly_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetGroupInfo provides a mock function with given fields: req
+func (_m *GroupInfoServiceInterface) GetGroupInfo(req *request.GetGroupInfoRequest) (string, *respond.GetGroupInfoRespond, int) {
+	ret := _m.Called(req)
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetGroupInfo")
+	}
+
+	var r0 string
+	var r1 *respond.GetGroupInfoRespond
+	var r2 int
+	if rf, ok := ret.Get(0).(func(*request.GetGroupInfoRequest) (string, *respond.GetGroupInfoRespond, int)); ok {
+		return rf(req)
+	}
+	if rf, ok := ret.Get(0).(func(*request.GetGroupInfoRequest) string); ok {
+		r0 = rf(req)
+	} else {
+		r0 = ret.Get(0).(string)
+	}
+
+	if rf, ok := ret.Get(1).(func(*request.GetGroupInfoRequest) *respond.GetGroupInfoRespond); ok {
+		r1 = rf(req)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*respond.GetGroupInfoRespond)
+		}
+	}
+
+	if rf, ok := ret.Get(2).(func(*request.GetGroupInfoRequest) int); ok {
+		r2 = rf(req)
+	} else {
+		r2 = ret.Get(2).(int)
+	}
+
+	return r0, r1, r2
+}
+
+// GroupInfoServiceInterface_GetGroupInfo_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetGroupInfo'
+type GroupInfoServiceInterface_GetGroupInfo_Call struct {
+	*mock.Call
+}
+
+// GetGroupInfo is a helper method to define mock.On call
+//   - req *request.GetGroupInfoRequest
+func (_e *GroupInfoServiceInterface_Expecter) GetGroupInfo(req interface{}) *GroupInfoServiceInterface_GetGroupInfo_Call {
+	return &GroupInfoServiceInterface_GetGroupInfo_Call{Call: _e.mock.On("GetGroupInfo", req)}
+}
+
+func (_c *GroupInfoServiceInterface_GetGroupInfo_Call) Run(run func(req *request.GetGroupInfoRequest)) *GroupInfoServiceInterface_GetGroupInfo_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*request.GetGroupInfoRequest))
+	})
+	return _c
+}
+
+func (_c *GroupInfoServiceInterface_GetGroupInfo_Call) Return(_a0 string, _a1 *respond.GetGroupInfoRespond, _a2 int) *GroupInfoServiceInterface_GetGroupInfo_Call {
+	_c.Call.Return(_a0, _a1, _a2)
+	return _c
+}
+
+func (_c *GroupInfoServiceInterface_GetGroupInfo_Call) RunAndReturn(run func(*request.GetGroupInfoRequest) (string, *respond.GetGroupInfoRespond, int)) *GroupInfoServiceInterface_GetGroupInfo_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// LeaveGroup provides a mock function with given fields: req
+func (_m *GroupInfoServiceInterface) LeaveGroup(req *request.LeaveGroupRequest) (string, int) {
+	ret := _m.Called(req)
+
+	if len(ret) == 0 {
+		panic("no return value specified for LeaveGroup")
+	}
+
+	var r0 string
+	var r1 int
+	if rf, ok := ret.Get(0).(func(*request.LeaveGroupRequest) (string, int)); ok {
+		return rf(req)
+	}
+	if rf, ok := ret.Get(0).(func(*request.LeaveGroupRequest) string); ok {
+		r0 = rf(req)
+	} else {
+		r0 = ret.Get(0).(string)
+	}
+
+	if rf, ok := ret.Get(1).(func(*request.LeaveGroupRequest) int); ok {
+		r1 = rf(req)
+	} else {
+		r1 = ret.Get(1).(int)
+	}
+
+	return r0, r1
+}
+
+// GroupInfoServiceInterface_LeaveGroup_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'LeaveGroup'
+type GroupInfoServiceInterface_LeaveGroup_Call struct {
+	*mock.Call
+}
+
+// LeaveGroup is a helper method to define mock.On call
+//   - req *request.LeaveGroupRequest
+func (_e *GroupInfoServiceInterface_Expecter) LeaveGroup(req interface{}) *GroupInfoServiceInterface_LeaveGroup_Call {
+	return &GroupInfoServiceInterface_LeaveGroup_Call{Call: _e.mock.On("LeaveGroup", req)}
+}
+
+func (_c *GroupInfoServiceInterface_LeaveGroup_Call) Run(run func(req *request.LeaveGroupRequest)) *GroupInfoServiceInterface_LeaveGroup_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*request.LeaveGroupRequest))
+	})
+	return _c
+}
+
+func (_c *GroupInfoServiceInterface_LeaveGroup_Call) Return(_a0 string, _a1 int) *GroupInfoServiceInterface_LeaveGroup_Call {
+	_c.Call.Return(_a0, _a1)
+	return _c
+}
+
+func (_c *GroupInfoServiceInterface_LeaveGroup_Call) RunAndReturn(run func(*request.LeaveGroupRequest) (string, int)) *GroupInfoServiceInterface_LeaveGroup_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // LoadMyGroup provides a mock function with given fields: ownerId
 func (_m *GroupInfoServiceInterface) LoadMyGroup(ownerId string) (string, []respond.LoadMyGroupRespond, int) {
 	ret := _m.Called(ownerId)

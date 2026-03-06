@@ -20,6 +20,39 @@ func (_m *GroupInfoControllerInterface) EXPECT() *GroupInfoControllerInterface_E
 	return &GroupInfoControllerInterface_Expecter{mock: &_m.Mock}
 }
 
+// CheckGroupAddMode provides a mock function with given fields: c
+func (_m *GroupInfoControllerInterface) CheckGroupAddMode(c *gin.Context) {
+	_m.Called(c)
+}
+
+// GroupInfoControllerInterface_CheckGroupAddMode_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CheckGroupAddMode'
+type GroupInfoControllerInterface_CheckGroupAddMode_Call struct {
+	*mock.Call
+}
+
+// CheckGroupAddMode is a helper method to define mock.On call
+//   - c *gin.Context
+func (_e *GroupInfoControllerInterface_Expecter) CheckGroupAddMode(c interface{}) *GroupInfoControllerInterface_CheckGroupAddMode_Call {
+	return &GroupInfoControllerInterface_CheckGroupAddMode_Call{Call: _e.mock.On("CheckGroupAddMode", c)}
+}
+
+func (_c *GroupInfoControllerInterface_CheckGroupAddMode_Call) Run(run func(c *gin.Context)) *GroupInfoControllerInterface_CheckGroupAddMode_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*gin.Context))
+	})
+	return _c
+}
+
+func (_c *GroupInfoControllerInterface_CheckGroupAddMode_Call) Return() *GroupInfoControllerInterface_CheckGroupAddMode_Call {
+	_c.Call.Return()
+	return _c
+}
+
+func (_c *GroupInfoControllerInterface_CheckGroupAddMode_Call) RunAndReturn(run func(*gin.Context)) *GroupInfoControllerInterface_CheckGroupAddMode_Call {
+	_c.Run(run)
+	return _c
+}
+
 // CreateGroup provides a mock function with given fields: c
 func (_m *GroupInfoControllerInterface) CreateGroup(c *gin.Context) {
 	_m.Called(c)
@@ -49,6 +82,105 @@ func (_c *GroupInfoControllerInterface_CreateGroup_Call) Return() *GroupInfoCont
 }
 
 func (_c *GroupInfoControllerInterface_CreateGroup_Call) RunAndReturn(run func(*gin.Context)) *GroupInfoControllerInterface_CreateGroup_Call {
+	_c.Run(run)
+	return _c
+}
+
+// EnterGroupDirectory provides a mock function with given fields: c
+func (_m *GroupInfoControllerInterface) EnterGroupDirectory(c *gin.Context) {
+	_m.Called(c)
+}
+
+// GroupInfoControllerInterface_EnterGroupDirectory_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'EnterGroupDirectory'
+type GroupInfoControllerInterface_EnterGroupDirectory_Call struct {
+	*mock.Call
+}
+
+// EnterGroupDirectory is a helper method to define mock.On call
+//   - c *gin.Context
+func (_e *GroupInfoControllerInterface_Expecter) EnterGroupDirectory(c interface{}) *GroupInfoControllerInterface_EnterGroupDirectory_Call {
+	return &GroupInfoControllerInterface_EnterGroupDirectory_Call{Call: _e.mock.On("EnterGroupDirectory", c)}
+}
+
+func (_c *GroupInfoControllerInterface_EnterGroupDirectory_Call) Run(run func(c *gin.Context)) *GroupInfoControllerInterface_EnterGroupDirectory_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*gin.Context))
+	})
+	return _c
+}
+
+func (_c *GroupInfoControllerInterface_EnterGroupDirectory_Call) Return() *GroupInfoControllerInterface_EnterGroupDirectory_Call {
+	_c.Call.Return()
+	return _c
+}
+
+func (_c *GroupInfoControllerInterface_EnterGroupDirectory_Call) RunAndReturn(run func(*gin.Context)) *GroupInfoControllerInterface_EnterGroupDirectory_Call {
+	_c.Run(run)
+	return _c
+}
+
+// LeaveGroup provides a mock function with given fields: c
+func (_m *GroupInfoControllerInterface) LeaveGroup(c *gin.Context) {
+	_m.Called(c)
+}
+
+// GroupInfoControllerInterface_LeaveGroup_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'LeaveGroup'
+type GroupInfoControllerInterface_LeaveGroup_Call struct {
+	*mock.Call
+}
+
+// LeaveGroup is a helper method to define mock.On call
+//   - c *gin.Context
+func (_e *GroupInfoControllerInterface_Expecter) LeaveGroup(c interface{}) *GroupInfoControllerInterface_LeaveGroup_Call {
+	return &GroupInfoControllerInterface_LeaveGroup_Call{Call: _e.mock.On("LeaveGroup", c)}
+}
+
+func (_c *GroupInfoControllerInterface_LeaveGroup_Call) Run(run func(c *gin.Context)) *GroupInfoControllerInterface_LeaveGroup_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*gin.Context))
+	})
+	return _c
+}
+
+func (_c *GroupInfoControllerInterface_LeaveGroup_Call) Return() *GroupInfoControllerInterface_LeaveGroup_Call {
+	_c.Call.Return()
+	return _c
+}
+
+func (_c *GroupInfoControllerInterface_LeaveGroup_Call) RunAndReturn(run func(*gin.Context)) *GroupInfoControllerInterface_LeaveGroup_Call {
+	_c.Run(run)
+	return _c
+}
+
+// LoadMyGroup provides a mock function with given fields: c
+func (_m *GroupInfoControllerInterface) LoadMyGroup(c *gin.Context) {
+	_m.Called(c)
+}
+
+// GroupInfoControllerInterface_LoadMyGroup_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'LoadMyGroup'
+type GroupInfoControllerInterface_LoadMyGroup_Call struct {
+	*mock.Call
+}
+
+// LoadMyGroup is a helper method to define mock.On call
+//   - c *gin.Context
+func (_e *GroupInfoControllerInterface_Expecter) LoadMyGroup(c interface{}) *GroupInfoControllerInterface_LoadMyGroup_Call {
+	return &GroupInfoControllerInterface_LoadMyGroup_Call{Call: _e.mock.On("LoadMyGroup", c)}
+}
+
+func (_c *GroupInfoControllerInterface_LoadMyGroup_Call) Run(run func(c *gin.Context)) *GroupInfoControllerInterface_LoadMyGroup_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*gin.Context))
+	})
+	return _c
+}
+
+func (_c *GroupInfoControllerInterface_LoadMyGroup_Call) Return() *GroupInfoControllerInterface_LoadMyGroup_Call {
+	_c.Call.Return()
+	return _c
+}
+
+func (_c *GroupInfoControllerInterface_LoadMyGroup_Call) RunAndReturn(run func(*gin.Context)) *GroupInfoControllerInterface_LoadMyGroup_Call {
 	_c.Run(run)
 	return _c
 }

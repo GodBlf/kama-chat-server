@@ -141,6 +141,239 @@ func (_c *GroupInfoDaoInterface_CreateGroup_Call) RunAndReturn(run func(*request
 	return _c
 }
 
+// DismissGroup provides a mock function with given fields: req
+func (_m *GroupInfoDaoInterface) DismissGroup(req *request.DismissGroupRequest) (string, int) {
+	ret := _m.Called(req)
+
+	if len(ret) == 0 {
+		panic("no return value specified for DismissGroup")
+	}
+
+	var r0 string
+	var r1 int
+	if rf, ok := ret.Get(0).(func(*request.DismissGroupRequest) (string, int)); ok {
+		return rf(req)
+	}
+	if rf, ok := ret.Get(0).(func(*request.DismissGroupRequest) string); ok {
+		r0 = rf(req)
+	} else {
+		r0 = ret.Get(0).(string)
+	}
+
+	if rf, ok := ret.Get(1).(func(*request.DismissGroupRequest) int); ok {
+		r1 = rf(req)
+	} else {
+		r1 = ret.Get(1).(int)
+	}
+
+	return r0, r1
+}
+
+// GroupInfoDaoInterface_DismissGroup_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DismissGroup'
+type GroupInfoDaoInterface_DismissGroup_Call struct {
+	*mock.Call
+}
+
+// DismissGroup is a helper method to define mock.On call
+//   - req *request.DismissGroupRequest
+func (_e *GroupInfoDaoInterface_Expecter) DismissGroup(req interface{}) *GroupInfoDaoInterface_DismissGroup_Call {
+	return &GroupInfoDaoInterface_DismissGroup_Call{Call: _e.mock.On("DismissGroup", req)}
+}
+
+func (_c *GroupInfoDaoInterface_DismissGroup_Call) Run(run func(req *request.DismissGroupRequest)) *GroupInfoDaoInterface_DismissGroup_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*request.DismissGroupRequest))
+	})
+	return _c
+}
+
+func (_c *GroupInfoDaoInterface_DismissGroup_Call) Return(_a0 string, _a1 int) *GroupInfoDaoInterface_DismissGroup_Call {
+	_c.Call.Return(_a0, _a1)
+	return _c
+}
+
+func (_c *GroupInfoDaoInterface_DismissGroup_Call) RunAndReturn(run func(*request.DismissGroupRequest) (string, int)) *GroupInfoDaoInterface_DismissGroup_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// EnterGroupDirectly provides a mock function with given fields: req
+func (_m *GroupInfoDaoInterface) EnterGroupDirectly(req *request.EnterGroupDirectlyRequest) (string, int) {
+	ret := _m.Called(req)
+
+	if len(ret) == 0 {
+		panic("no return value specified for EnterGroupDirectly")
+	}
+
+	var r0 string
+	var r1 int
+	if rf, ok := ret.Get(0).(func(*request.EnterGroupDirectlyRequest) (string, int)); ok {
+		return rf(req)
+	}
+	if rf, ok := ret.Get(0).(func(*request.EnterGroupDirectlyRequest) string); ok {
+		r0 = rf(req)
+	} else {
+		r0 = ret.Get(0).(string)
+	}
+
+	if rf, ok := ret.Get(1).(func(*request.EnterGroupDirectlyRequest) int); ok {
+		r1 = rf(req)
+	} else {
+		r1 = ret.Get(1).(int)
+	}
+
+	return r0, r1
+}
+
+// GroupInfoDaoInterface_EnterGroupDirectly_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'EnterGroupDirectly'
+type GroupInfoDaoInterface_EnterGroupDirectly_Call struct {
+	*mock.Call
+}
+
+// EnterGroupDirectly is a helper method to define mock.On call
+//   - req *request.EnterGroupDirectlyRequest
+func (_e *GroupInfoDaoInterface_Expecter) EnterGroupDirectly(req interface{}) *GroupInfoDaoInterface_EnterGroupDirectly_Call {
+	return &GroupInfoDaoInterface_EnterGroupDirectly_Call{Call: _e.mock.On("EnterGroupDirectly", req)}
+}
+
+func (_c *GroupInfoDaoInterface_EnterGroupDirectly_Call) Run(run func(req *request.EnterGroupDirectlyRequest)) *GroupInfoDaoInterface_EnterGroupDirectly_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*request.EnterGroupDirectlyRequest))
+	})
+	return _c
+}
+
+func (_c *GroupInfoDaoInterface_EnterGroupDirectly_Call) Return(_a0 string, _a1 int) *GroupInfoDaoInterface_EnterGroupDirectly_Call {
+	_c.Call.Return(_a0, _a1)
+	return _c
+}
+
+func (_c *GroupInfoDaoInterface_EnterGroupDirectly_Call) RunAndReturn(run func(*request.EnterGroupDirectlyRequest) (string, int)) *GroupInfoDaoInterface_EnterGroupDirectly_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetGroupInfo provides a mock function with given fields: gid
+func (_m *GroupInfoDaoInterface) GetGroupInfo(gid string) (string, *respond.GetGroupInfoRespond, int) {
+	ret := _m.Called(gid)
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetGroupInfo")
+	}
+
+	var r0 string
+	var r1 *respond.GetGroupInfoRespond
+	var r2 int
+	if rf, ok := ret.Get(0).(func(string) (string, *respond.GetGroupInfoRespond, int)); ok {
+		return rf(gid)
+	}
+	if rf, ok := ret.Get(0).(func(string) string); ok {
+		r0 = rf(gid)
+	} else {
+		r0 = ret.Get(0).(string)
+	}
+
+	if rf, ok := ret.Get(1).(func(string) *respond.GetGroupInfoRespond); ok {
+		r1 = rf(gid)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*respond.GetGroupInfoRespond)
+		}
+	}
+
+	if rf, ok := ret.Get(2).(func(string) int); ok {
+		r2 = rf(gid)
+	} else {
+		r2 = ret.Get(2).(int)
+	}
+
+	return r0, r1, r2
+}
+
+// GroupInfoDaoInterface_GetGroupInfo_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetGroupInfo'
+type GroupInfoDaoInterface_GetGroupInfo_Call struct {
+	*mock.Call
+}
+
+// GetGroupInfo is a helper method to define mock.On call
+//   - gid string
+func (_e *GroupInfoDaoInterface_Expecter) GetGroupInfo(gid interface{}) *GroupInfoDaoInterface_GetGroupInfo_Call {
+	return &GroupInfoDaoInterface_GetGroupInfo_Call{Call: _e.mock.On("GetGroupInfo", gid)}
+}
+
+func (_c *GroupInfoDaoInterface_GetGroupInfo_Call) Run(run func(gid string)) *GroupInfoDaoInterface_GetGroupInfo_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(string))
+	})
+	return _c
+}
+
+func (_c *GroupInfoDaoInterface_GetGroupInfo_Call) Return(_a0 string, _a1 *respond.GetGroupInfoRespond, _a2 int) *GroupInfoDaoInterface_GetGroupInfo_Call {
+	_c.Call.Return(_a0, _a1, _a2)
+	return _c
+}
+
+func (_c *GroupInfoDaoInterface_GetGroupInfo_Call) RunAndReturn(run func(string) (string, *respond.GetGroupInfoRespond, int)) *GroupInfoDaoInterface_GetGroupInfo_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// LeaveGroup provides a mock function with given fields: req
+func (_m *GroupInfoDaoInterface) LeaveGroup(req *request.LeaveGroupRequest) (string, int) {
+	ret := _m.Called(req)
+
+	if len(ret) == 0 {
+		panic("no return value specified for LeaveGroup")
+	}
+
+	var r0 string
+	var r1 int
+	if rf, ok := ret.Get(0).(func(*request.LeaveGroupRequest) (string, int)); ok {
+		return rf(req)
+	}
+	if rf, ok := ret.Get(0).(func(*request.LeaveGroupRequest) string); ok {
+		r0 = rf(req)
+	} else {
+		r0 = ret.Get(0).(string)
+	}
+
+	if rf, ok := ret.Get(1).(func(*request.LeaveGroupRequest) int); ok {
+		r1 = rf(req)
+	} else {
+		r1 = ret.Get(1).(int)
+	}
+
+	return r0, r1
+}
+
+// GroupInfoDaoInterface_LeaveGroup_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'LeaveGroup'
+type GroupInfoDaoInterface_LeaveGroup_Call struct {
+	*mock.Call
+}
+
+// LeaveGroup is a helper method to define mock.On call
+//   - req *request.LeaveGroupRequest
+func (_e *GroupInfoDaoInterface_Expecter) LeaveGroup(req interface{}) *GroupInfoDaoInterface_LeaveGroup_Call {
+	return &GroupInfoDaoInterface_LeaveGroup_Call{Call: _e.mock.On("LeaveGroup", req)}
+}
+
+func (_c *GroupInfoDaoInterface_LeaveGroup_Call) Run(run func(req *request.LeaveGroupRequest)) *GroupInfoDaoInterface_LeaveGroup_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*request.LeaveGroupRequest))
+	})
+	return _c
+}
+
+func (_c *GroupInfoDaoInterface_LeaveGroup_Call) Return(_a0 string, _a1 int) *GroupInfoDaoInterface_LeaveGroup_Call {
+	_c.Call.Return(_a0, _a1)
+	return _c
+}
+
+func (_c *GroupInfoDaoInterface_LeaveGroup_Call) RunAndReturn(run func(*request.LeaveGroupRequest) (string, int)) *GroupInfoDaoInterface_LeaveGroup_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // LoadMyGroup provides a mock function with given fields: ownerId
 func (_m *GroupInfoDaoInterface) LoadMyGroup(ownerId string) (string, []respond.LoadMyGroupRespond, int) {
 	ret := _m.Called(ownerId)
