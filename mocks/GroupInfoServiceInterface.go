@@ -532,6 +532,34 @@ func (_m *GroupInfoServiceInterface) RemoveGroupMembers(req *request.RemoveGroup
 	return r0, r1
 }
 
+// GroupInfoServiceInterface_RemoveGroupMembers_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'RemoveGroupMembers'
+type GroupInfoServiceInterface_RemoveGroupMembers_Call struct {
+	*mock.Call
+}
+
+// RemoveGroupMembers is a helper method to define mock.On call
+//   - req *request.RemoveGroupMembersRequest
+func (_e *GroupInfoServiceInterface_Expecter) RemoveGroupMembers(req interface{}) *GroupInfoServiceInterface_RemoveGroupMembers_Call {
+	return &GroupInfoServiceInterface_RemoveGroupMembers_Call{Call: _e.mock.On("RemoveGroupMembers", req)}
+}
+
+func (_c *GroupInfoServiceInterface_RemoveGroupMembers_Call) Run(run func(req *request.RemoveGroupMembersRequest)) *GroupInfoServiceInterface_RemoveGroupMembers_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*request.RemoveGroupMembersRequest))
+	})
+	return _c
+}
+
+func (_c *GroupInfoServiceInterface_RemoveGroupMembers_Call) Return(_a0 string, _a1 int) *GroupInfoServiceInterface_RemoveGroupMembers_Call {
+	_c.Call.Return(_a0, _a1)
+	return _c
+}
+
+func (_c *GroupInfoServiceInterface_RemoveGroupMembers_Call) RunAndReturn(run func(*request.RemoveGroupMembersRequest) (string, int)) *GroupInfoServiceInterface_RemoveGroupMembers_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // UpdateGroupInfo provides a mock function with given fields: req
 func (_m *GroupInfoServiceInterface) UpdateGroupInfo(req *request.UpdateGroupInfoRequest) (string, int) {
 	ret := _m.Called(req)
