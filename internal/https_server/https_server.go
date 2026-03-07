@@ -11,14 +11,18 @@ import (
 )
 
 type App struct {
-	router            *gin.Engine
-	userInfoContoller v1.UserInfoControllerInterface
+	router              *gin.Engine
+	userInfoContoller   v1.UserInfoControllerInterface
+	groupInfoController v1.GroupInfoControllerInterface
+	messageController   v1.MessageControllerInterface
 }
 
-func NewApp(userInfoContoller v1.UserInfoControllerInterface) *App {
+func NewApp(msg v1.MessageControllerInterface, userInfoContoller v1.UserInfoControllerInterface, groupInfoController v1.GroupInfoControllerInterface) *App {
 	return &App{
-		router:            gin.Default(),
-		userInfoContoller: userInfoContoller,
+		router:              gin.Default(),
+		userInfoContoller:   userInfoContoller,
+		groupInfoController: groupInfoController,
+		messageController:   msg,
 	}
 }
 
@@ -30,8 +34,26 @@ func (a *App) Run() {
 	a.router.Use(cors.New(corsConfig))
 	a.router.Static("static/avatars", config.GetConfig().StaticAvatarPath)
 	a.router.Static("/static/files", config.GetConfig().StaticFilePath)
+	a.registerRoutes()
+	a.router.Run(fmt.Sprintf(":%d", config.GetConfig().MainConfig.Port))
+}
+
+func (a *App) registerRoutes() {
 	a.router.POST("/login", a.userInfoContoller.Login)
 	a.router.POST("/register", a.userInfoContoller.Register)
 	a.router.POST("/sendSmsCode", a.userInfoContoller.SendSmsCode)
-	a.router.Run(fmt.Sprintf(":%d", config.GetConfig().MainConfig.Port))
+	a.router.POST("/user/updateUserInfo", a.userInfoContoller.UpdateUserInfo)
+	a.router.POST("/user/getUserInfo", a.userInfoContoller.GetUserInfo)
+	a.router.POST("/user/sendSmsCode", a.userInfoContoller.SendSmsCode)
+
+	a.router.POST("/group/createGroup", a.groupInfoController.CreateGroup)
+	a.router.POST("/group/loadMyGroup", a.groupInfoController.LoadMyGroup)
+	a.router.POST("/group/checkGroupAddMode", a.groupInfoController.CheckGroupAddMode)
+	a.router.POST("/group/enterGroupDirectly", a.groupInfoController.EnterGroupDirectory)
+	a.router.POST("/group/leaveGroup", a.groupInfoController.LeaveGroup)
+	a.router.POST("/group/dismissGroup", a.groupInfoController.DismissGroup)
+	a.router.POST("/group/getGroupInfo", a.groupInfoController.GetGroupInfo)
+	a.router.POST("/group/updateGroupInfo", a.groupInfoController.UpdateGroupInfo)
+	a.router.POST("/group/getGroupMemberList", a.groupInfoController.GetGroupMemberList)
+	a.router.POST("/group/removeGroupMembers", a.groupInfoController.RemoveGroupMembers)
 }

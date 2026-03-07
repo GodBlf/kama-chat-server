@@ -13,19 +13,26 @@ import (
 var ControllerModule = fx.Module("ControllerModule",
 	fx.Provide(
 		fx.Annotate(v1.NewUserInfoController, fx.As(new(v1.UserInfoControllerInterface))),
+		fx.Annotate(v1.NewMessageController, fx.As(new(v1.MessageControllerInterface))),
+		fx.Annotate(v1.NewGroupInfoController, fx.As(new(v1.GroupInfoControllerInterface))),
 	),
 )
 
 var ServiceModule = fx.Module("ServiceModule",
 	fx.Provide(
 		fx.Annotate(gorm.NewUserInfoService, fx.As(new(gorm.UserInfoServiceInterface))),
+		fx.Annotate(gorm.NewMessageService, fx.As(new(gorm.MessageServiceInterface))),
+		fx.Annotate(gorm.NewGroupInfoService, fx.As(new(gorm.GroupInfoServiceInterface))),
 	),
 )
 
 var DaoModule = fx.Module("DaoModule",
-	fx.Provide(dao.NewGormDB,
+	fx.Provide(
+		dao.NewGormDB,
 		fx.Annotate(dao.NewUserInfoDao, fx.As(new(dao.UserInfoDaoInterface))),
+		fx.Annotate(dao.NewMessageDao, fx.As(new(dao.MessageDaoInterface))),
 		kafka.NewKafkaService,
+		fx.Annotate(dao.NewGroupInfoDao, fx.As(new(dao.GroupInfoDaoInterface))),
 	),
 )
 

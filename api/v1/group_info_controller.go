@@ -19,6 +19,8 @@ type GroupInfoControllerInterface interface {
 	DismissGroup(c *gin.Context)
 	GetGroupInfo(c *gin.Context)
 	UpdateGroupInfo(c *gin.Context)
+	GetGroupMemberList(c *gin.Context)
+	RemoveGroupMembers(c *gin.Context)
 }
 
 type GroupInfoController struct {
