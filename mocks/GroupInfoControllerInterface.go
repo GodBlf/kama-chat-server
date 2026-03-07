@@ -86,6 +86,39 @@ func (_c *GroupInfoControllerInterface_CreateGroup_Call) RunAndReturn(run func(*
 	return _c
 }
 
+// DismissGroup provides a mock function with given fields: c
+func (_m *GroupInfoControllerInterface) DismissGroup(c *gin.Context) {
+	_m.Called(c)
+}
+
+// GroupInfoControllerInterface_DismissGroup_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DismissGroup'
+type GroupInfoControllerInterface_DismissGroup_Call struct {
+	*mock.Call
+}
+
+// DismissGroup is a helper method to define mock.On call
+//   - c *gin.Context
+func (_e *GroupInfoControllerInterface_Expecter) DismissGroup(c interface{}) *GroupInfoControllerInterface_DismissGroup_Call {
+	return &GroupInfoControllerInterface_DismissGroup_Call{Call: _e.mock.On("DismissGroup", c)}
+}
+
+func (_c *GroupInfoControllerInterface_DismissGroup_Call) Run(run func(c *gin.Context)) *GroupInfoControllerInterface_DismissGroup_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*gin.Context))
+	})
+	return _c
+}
+
+func (_c *GroupInfoControllerInterface_DismissGroup_Call) Return() *GroupInfoControllerInterface_DismissGroup_Call {
+	_c.Call.Return()
+	return _c
+}
+
+func (_c *GroupInfoControllerInterface_DismissGroup_Call) RunAndReturn(run func(*gin.Context)) *GroupInfoControllerInterface_DismissGroup_Call {
+	_c.Run(run)
+	return _c
+}
+
 // EnterGroupDirectory provides a mock function with given fields: c
 func (_m *GroupInfoControllerInterface) EnterGroupDirectory(c *gin.Context) {
 	_m.Called(c)
@@ -115,6 +148,39 @@ func (_c *GroupInfoControllerInterface_EnterGroupDirectory_Call) Return() *Group
 }
 
 func (_c *GroupInfoControllerInterface_EnterGroupDirectory_Call) RunAndReturn(run func(*gin.Context)) *GroupInfoControllerInterface_EnterGroupDirectory_Call {
+	_c.Run(run)
+	return _c
+}
+
+// GetGroupInfo provides a mock function with given fields: c
+func (_m *GroupInfoControllerInterface) GetGroupInfo(c *gin.Context) {
+	_m.Called(c)
+}
+
+// GroupInfoControllerInterface_GetGroupInfo_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetGroupInfo'
+type GroupInfoControllerInterface_GetGroupInfo_Call struct {
+	*mock.Call
+}
+
+// GetGroupInfo is a helper method to define mock.On call
+//   - c *gin.Context
+func (_e *GroupInfoControllerInterface_Expecter) GetGroupInfo(c interface{}) *GroupInfoControllerInterface_GetGroupInfo_Call {
+	return &GroupInfoControllerInterface_GetGroupInfo_Call{Call: _e.mock.On("GetGroupInfo", c)}
+}
+
+func (_c *GroupInfoControllerInterface_GetGroupInfo_Call) Run(run func(c *gin.Context)) *GroupInfoControllerInterface_GetGroupInfo_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*gin.Context))
+	})
+	return _c
+}
+
+func (_c *GroupInfoControllerInterface_GetGroupInfo_Call) Return() *GroupInfoControllerInterface_GetGroupInfo_Call {
+	_c.Call.Return()
+	return _c
+}
+
+func (_c *GroupInfoControllerInterface_GetGroupInfo_Call) RunAndReturn(run func(*gin.Context)) *GroupInfoControllerInterface_GetGroupInfo_Call {
 	_c.Run(run)
 	return _c
 }
@@ -181,6 +247,39 @@ func (_c *GroupInfoControllerInterface_LoadMyGroup_Call) Return() *GroupInfoCont
 }
 
 func (_c *GroupInfoControllerInterface_LoadMyGroup_Call) RunAndReturn(run func(*gin.Context)) *GroupInfoControllerInterface_LoadMyGroup_Call {
+	_c.Run(run)
+	return _c
+}
+
+// UpdateGroupInfo provides a mock function with given fields: c
+func (_m *GroupInfoControllerInterface) UpdateGroupInfo(c *gin.Context) {
+	_m.Called(c)
+}
+
+// GroupInfoControllerInterface_UpdateGroupInfo_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'UpdateGroupInfo'
+type GroupInfoControllerInterface_UpdateGroupInfo_Call struct {
+	*mock.Call
+}
+
+// UpdateGroupInfo is a helper method to define mock.On call
+//   - c *gin.Context
+func (_e *GroupInfoControllerInterface_Expecter) UpdateGroupInfo(c interface{}) *GroupInfoControllerInterface_UpdateGroupInfo_Call {
+	return &GroupInfoControllerInterface_UpdateGroupInfo_Call{Call: _e.mock.On("UpdateGroupInfo", c)}
+}
+
+func (_c *GroupInfoControllerInterface_UpdateGroupInfo_Call) Run(run func(c *gin.Context)) *GroupInfoControllerInterface_UpdateGroupInfo_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*gin.Context))
+	})
+	return _c
+}
+
+func (_c *GroupInfoControllerInterface_UpdateGroupInfo_Call) Return() *GroupInfoControllerInterface_UpdateGroupInfo_Call {
+	_c.Call.Return()
+	return _c
+}
+
+func (_c *GroupInfoControllerInterface_UpdateGroupInfo_Call) RunAndReturn(run func(*gin.Context)) *GroupInfoControllerInterface_UpdateGroupInfo_Call {
 	_c.Run(run)
 	return _c
 }

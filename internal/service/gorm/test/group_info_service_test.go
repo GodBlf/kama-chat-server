@@ -82,3 +82,36 @@ func TestGroupInfoService_CheckGroupAddMode_UsesGroupIDFromRequest(t *testing.T)
 	assert.Equal(t, int8(2), addMode)
 	assert.Equal(t, constants.JsonBackRetSuccess, ret)
 }
+
+func TestGroupInfoService_GetGroupMemberList_UsesRequest(t *testing.T) {
+	gidDao := mocks.NewGroupInfoDaoInterface(t)
+	service := gorm.NewGroupInfoService(gidDao)
+	req := &request.GetGroupMemberListRequest{
+		GroupId: "g-1",
+	}
+	expected := []*respond.GetGroupMemberListRespond{
+		{
+			UserId:   "u-1",
+			Nickname: "张三",
+			Avatar:   "avatar-1.png",
+		},
+		{
+			UserId:   "u-2",
+			Nickname: "李四",
+			Avatar:   "avatar-2.png",
+		},
+	}
+
+	gidDao.On(
+		"GetGroupMemberList",
+		mock.MatchedBy(func(input *request.GetGroupMemberListRequest) bool {
+			return input != nil && input.GroupId == req.GroupId
+		}),
+	).Return("获取成功", expected, constants.JsonBackRetSuccess).Once()
+
+	msg, members, ret := service.GetGroupMemberList(req)
+
+	assert.Equal(t, "获取成功", msg)
+	assert.Equal(t, expected, members)
+	assert.Equal(t, constants.JsonBackRetSuccess, ret)
+}

@@ -3,6 +3,7 @@ package dao
 import (
 	"encoding/json"
 	"fmt"
+	"github.com/samber/lo"
 	"kama-chat-server/internal/dto/request"
 	"kama-chat-server/internal/dto/respond"
 	"kama-chat-server/internal/model"
@@ -15,6 +16,7 @@ import (
 	"slices"
 	"time"
 
+	"go.uber.org/zap"
 	"gorm.io/gorm"
 )
 
@@ -26,6 +28,8 @@ type GroupInfoDaoInterface interface {
 	LeaveGroup(req *request.LeaveGroupRequest) (string, int)
 	DismissGroup(req *request.DismissGroupRequest) (string, int)
 	GetGroupInfo(gid string) (string, *respond.GetGroupInfoRespond, int)
+	UpdateGroupInfo(req *request.UpdateGroupInfoRequest) (string, int)
+	GetGroupMemberList(req *request.GetGroupMemberListRequest) (string, []*respond.GetGroupMemberListRespond, int)
 }
 
 type GroupInfoDao struct {
@@ -243,4 +247,135 @@ func (g *GroupInfoDao) GetGroupInfo(gid string) (string, *respond.GetGroupInfoRe
 		res.IsDeleted = false
 	}
 	return "获取成功", res, 0
+}
+
+func (g *GroupInfoDao) UpdateGroupInfo(req *request.UpdateGroupInfoRequest) (string, int) {
+	group := &model.GroupInfo{}
+	err := g.gormDB.Where("uuid = ?", req.Uuid).First(group).Error
+	if err != nil {
+		zlog.Error(err.Error())
+		return constants.SYSTEM_ERROR, -1
+	}
+	if req.Name != "" {
+		group.Name = req.Name
+	}
+	if req.Notice != "" {
+		group.Notice = req.Notice
+	}
+	if req.Avatar != "" {
+		group.Avatar = req.Avatar
+	}
+	if req.AddMode != -1 {
+		group.AddMode = req.AddMode
+	}
+	err = g.gormDB.Save(group).Error
+	if err != nil {
+		zlog.Error(err.Error())
+		return constants.SYSTEM_ERROR, -1
+	}
+
+	sessions := make([]model.Session, 0)
+	err = g.gormDB.Where("receive_id = ?", req.Uuid).Find(&sessions).Error
+	if err != nil {
+		zlog.Error(err.Error())
+		return constants.SYSTEM_ERROR, -1
+	}
+	for _, session := range sessions {
+		session.ReceiveName = group.Name
+		session.Avatar = group.Avatar
+		zlog.Info("updatee session", zap.Any("session", session))
+		err = g.gormDB.Save(&session).Error
+		if err != nil {
+			zlog.Error(err.Error())
+			return constants.SYSTEM_ERROR, -1
+		}
+	}
+	return "更新成功", 0
+}
+
+func (g *GroupInfoDao) GetGroupMemberList(req *request.GetGroupMemberListRequest) (string, []*respond.GetGroupMemberListRespond, int) {
+	group := &model.GroupInfo{}
+	if err := g.gormDB.Where("uuid = ?", req.GroupId).First(group).Error; err != nil {
+		zlog.Error(err.Error())
+		return constants.SYSTEM_ERROR, nil, -1
+	}
+	responds := make([]*respond.GetGroupMemberListRespond, 0)
+	members := make([]string, 0)
+	if err := json.Unmarshal(group.Members, &members); err != nil {
+		zlog.Error(err.Error())
+		return constants.SYSTEM_ERROR, nil, -1
+	}
+	for _, member := range members {
+		user := &model.UserInfo{}
+		err := g.gormDB.Where("uuid= ?", member).First(user).Error
+		if err != nil {
+			zlog.Error(err.Error())
+			return constants.SYSTEM_ERROR, nil, -1
+		}
+		memberres := &respond.GetGroupMemberListRespond{
+			UserId:   user.Uuid,
+			Nickname: user.Nickname,
+			Avatar:   user.Avatar,
+		}
+		responds = append(responds, memberres)
+
+	}
+	return "获取成功", responds, 0
+
+}
+func (g *GroupInfoDao) RemoveGroupMembers(req *request.RemoveGroupMembersRequest) (string, int) {
+	//fixme:数据库批量删除+事务
+	group := &model.GroupInfo{}
+	err := g.gormDB.Where("uuid = ?", req.GroupId).First(group).Error
+	if err != nil {
+		zlog.Error(err.Error())
+		return constants.SYSTEM_ERROR, -1
+	}
+	mbs := make([]string, 0)
+	if err = json.Unmarshal(group.Members, &mbs); err != nil {
+		zlog.Error(err.Error())
+		return constants.SYSTEM_ERROR, -1
+	}
+	//delete
+	deletedAt := &gorm.DeletedAt{
+		Time:  time.Now(),
+		Valid: true,
+	}
+	if lo.Contains(req.UuidList, req.OwnerId) {
+		return "无法移除群主", -2
+	}
+	newMembers := lo.Filter(mbs, func(item string, index int) bool {
+		return !lo.Contains(req.UuidList, item)
+	})
+	removeCount := len(mbs) - len(newMembers)
+	group.MemberCnt -= removeCount
+	mbs = newMembers
+	group.Members, err = json.Marshal(mbs)
+	if err != nil {
+		zlog.Error(err.Error())
+		return constants.SYSTEM_ERROR, -1
+	}
+	err = g.gormDB.Save(group).Error
+	if err != nil {
+		zlog.Error(err.Error())
+		return constants.SYSTEM_ERROR, -1
+	}
+	for _, uuid := range req.UuidList {
+		// 删除会话
+		if res := g.gormDB.Model(&model.Session{}).Where("send_id = ? AND receive_id = ?", uuid, req.GroupId).Update("deleted_at", deletedAt); res.Error != nil {
+			zlog.Error(res.Error.Error())
+			return constants.SYSTEM_ERROR, -1
+		}
+		// 删除联系人
+		if res := g.gormDB.Model(&model.UserContact{}).Where("user_id = ? AND contact_id = ?", uuid, req.GroupId).Update("deleted_at", deletedAt); res.Error != nil {
+			zlog.Error(res.Error.Error())
+			return constants.SYSTEM_ERROR, -1
+		}
+		// 删除申请记录
+		if res := g.gormDB.Model(&model.ContactApply{}).Where("user_id = ? AND contact_id = ?", uuid, req.GroupId).Update("deleted_at", deletedAt); res.Error != nil {
+			zlog.Error(res.Error.Error())
+			return constants.SYSTEM_ERROR, -1
+		}
+	}
+	return "移除成功", 0
 }
