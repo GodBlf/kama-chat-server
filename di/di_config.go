@@ -29,6 +29,7 @@ var ServiceModule = fx.Module("ServiceModule",
 var DaoModule = fx.Module("DaoModule",
 	fx.Provide(
 		dao.NewGormDB,
+		dao.NewRedisClient,
 		fx.Annotate(dao.NewUserInfoDao, fx.As(new(dao.UserInfoDaoInterface))),
 		fx.Annotate(dao.NewMessageDao, fx.As(new(dao.MessageDaoInterface))),
 		kafka.NewKafkaService,
