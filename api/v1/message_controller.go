@@ -12,6 +12,8 @@ import (
 type MessageControllerInterface interface {
 	GetMessageList(c *gin.Context)
 	GetGroupMessageList(c *gin.Context)
+	UploadAvatar(c *gin.Context)
+	UploadFile(c *gin.Context)
 }
 type MessageController struct {
 	messageService gorm.MessageServiceInterface
@@ -57,5 +59,11 @@ func (m *MessageController) GetGroupMessageList(c *gin.Context) {
 
 // 文件上传功能
 func (m *MessageController) UploadAvatar(c *gin.Context) {
+	message, ret := m.messageService.UploadAvatar(c)
+	JsonBack(c, message, ret, nil)
+}
 
+func (m *MessageController) UploadFile(c *gin.Context) {
+	file, code := m.messageService.UploadFile(c)
+	JsonBack(c, file, code, nil)
 }
