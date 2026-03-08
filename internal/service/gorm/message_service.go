@@ -8,6 +8,7 @@ import (
 
 type MessageServiceInterface interface {
 	GetMessageList(req *request.GetMessageListRequest) (string, []*respond.GetMessageListRespond, int)
+	GetGroupMessageList(req *request.GetGroupMessageListRequest) (string, []*respond.GetGroupMessageListRespond, int)
 }
 
 type MessageService struct {
@@ -20,4 +21,8 @@ func NewMessageService(messageDao dao.MessageDaoInterface) *MessageService {
 
 func (m *MessageService) GetMessageList(req *request.GetMessageListRequest) (string, []*respond.GetMessageListRespond, int) {
 	return m.MessageDao.GetMessageList(req)
+}
+
+func (m *MessageService) GetGroupMessageList(req *request.GetGroupMessageListRequest) (string, []*respond.GetGroupMessageListRespond, int) {
+	return m.MessageDao.GetGroupMessageList(req.GroupId)
 }

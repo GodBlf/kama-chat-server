@@ -11,6 +11,7 @@ import (
 
 type MessageControllerInterface interface {
 	GetMessageList(c *gin.Context)
+	GetGroupMessageList(c *gin.Context)
 }
 type MessageController struct {
 	messageService gorm.MessageServiceInterface
@@ -36,4 +37,25 @@ func (m *MessageController) GetMessageList(c *gin.Context) {
 	}
 	message, messageList, ret := m.messageService.GetMessageList(req)
 	JsonBack(c, message, ret, messageList)
+}
+
+func (m *MessageController) GetGroupMessageList(c *gin.Context) {
+	req := &request.GetGroupMessageListRequest{}
+	err := c.BindJSON(req)
+	if err != nil {
+		zlog.Error(err.Error())
+		c.JSON(200,
+			gin.H{
+				"code":    500,
+				"message": constants.SYSTEM_ERROR,
+			},
+		)
+	}
+	message, messageList, ret := m.messageService.GetGroupMessageList(req)
+	JsonBack(c, message, ret, messageList)
+}
+
+// 文件上传功能
+func (m *MessageController) UploadAvatar(c *gin.Context) {
+
 }
