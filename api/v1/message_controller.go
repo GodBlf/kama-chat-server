@@ -36,6 +36,7 @@ func (m *MessageController) GetMessageList(c *gin.Context) {
 				"message": constants.SYSTEM_ERROR,
 			},
 		)
+		return
 	}
 	message, messageList, ret := m.messageService.GetMessageList(req)
 	JsonBack(c, message, ret, messageList)
@@ -52,6 +53,7 @@ func (m *MessageController) GetGroupMessageList(c *gin.Context) {
 				"message": constants.SYSTEM_ERROR,
 			},
 		)
+		return
 	}
 	message, messageList, ret := m.messageService.GetGroupMessageList(req)
 	JsonBack(c, message, ret, messageList)
