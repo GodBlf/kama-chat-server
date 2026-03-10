@@ -28,6 +28,7 @@ type UserInfoDaoInterface interface {
 	GetUserInfoByUuid(uuid string) (string, *respond.GetUserInfoRespond, int)
 	SetKeyEx(ctx *gin.Context, key string, value interface{}, expiration time.Duration) error
 	CreateUser(req *request.RegisterRequest) (string, *respond.RegisterRespond, int)
+	GetUserInfoList(req *request.GetUserInfoListRequest) (string, []*respond.GetUserListRespond, int)
 }
 
 type UserInfoDao struct {
@@ -40,6 +41,8 @@ func NewUserInfoDao(g *gorm.DB, r *redis.Client) *UserInfoDao {
 		redisDB: r,
 	}
 }
+
+// redis
 func (u *UserInfoDao) GetRedisKey(ctx *gin.Context, key string) (string, error) {
 	result, err := u.redisDB.Get(ctx, key).Result()
 	if err != nil {
@@ -61,6 +64,10 @@ func (u *UserInfoDao) SetKeyEx(ctx *gin.Context, key string, value interface{}, 
 		return err
 	}
 	return nil
+}
+
+func (u *UserInfoDao) name() {
+
 }
 
 func (u *UserInfoDao) GetUserInfoByTelephone(req *request.LoginRequest) (string, *model.UserInfo, int) {
@@ -183,4 +190,56 @@ func (u *UserInfoDao) CreateUser(req *request.RegisterRequest) (string, *respond
 
 func (u *UserInfoDao) checkIsAdmin(user *model.UserInfo) int8 {
 	return user.IsAdmin
+}
+
+func (u *UserInfoDao) GetUserInfoList(req *request.GetUserInfoListRequest) (string, []*respond.GetUserListRespond, int) {
+	users := make([]*model.UserInfo, 0)
+	err := u.gormDB.Unscoped().Where("uuid !=?", req.OwnerId).Find(&users).Error
+	if err != nil {
+		zlog.Error(err.Error())
+		return constants.SYSTEM_ERROR, nil, -1
+	}
+	ress := make([]*respond.GetUserListRespond, 0)
+	for _, user := range users {
+		res := &respond.GetUserListRespond{
+			Uuid:      user.Uuid,
+			Telephone: user.Telephone,
+			Nickname:  user.Nickname,
+			Status:    user.Status,
+			IsAdmin:   user.IsAdmin,
+		}
+		if user.DeletedAt.Valid {
+			res.IsDeleted = true
+		} else {
+			res.IsDeleted = false
+		}
+		ress = append(ress, res)
+
+	}
+	return "获取用户列表成功", ress, 0
+}
+
+func (u *UserInfoDao) AbleUsers(uuidList []string) (string, int) {
+	users := make([]*model.UserInfo, 0)
+	err := u.gormDB.Model(&model.UserInfo{}).Where("uuid in (?)", uuidList).Find(&users).Error
+	if err != nil {
+		zlog.Error(err.Error())
+		return constants.SYSTEM_ERROR, -1
+	}
+	for _, user := range users {
+		user.Status = user_status_enum.NORMAL
+		err := u.gormDB.Save(user).Error
+		if err != nil {
+			zlog.Error(err.Error())
+			return constants.SYSTEM_ERROR, -1
+		}
+	}
+	//todo:redis删除用户相关的key
+
+	// 删除所有"contact_user_list"开头的key
+	//if err := myredis.DelKeysWithPrefix("contact_user_list"); err != nil {
+	//	zlog.Error(err.Error())
+	//}
+	return "启用用户成功", 0
+
 }

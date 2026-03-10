@@ -2,12 +2,13 @@ package gorm
 
 import (
 	"fmt"
-	"github.com/gin-gonic/gin"
 	"kama-chat-server/internal/dao"
 	"kama-chat-server/internal/dto/request"
 	"kama-chat-server/internal/dto/respond"
 	"kama-chat-server/pkg/constants"
 	"kama-chat-server/pkg/zlog"
+
+	"github.com/gin-gonic/gin"
 )
 
 //go:generate mockgen -source=user_info_service.go -destination=../mock/user_info_service_mock.go -package=mock
@@ -17,6 +18,8 @@ type UserInfoServiceInterface interface {
 	SendSmsCode(telephone string) (string, int)
 	UpdateUserInfo(req *request.UpdateUserInfoRequest) (string, int)
 	GetUserInfo(uuid string) (string, *respond.GetUserInfoRespond, int)
+	GetUserInfoList(req *request.GetUserInfoListRequest) (string, []*respond.GetUserListRespond, int)
+	VerificationCode(telephone string) (string, int)
 }
 
 type UserInfoService struct {
@@ -80,4 +83,12 @@ func (u *UserInfoService) UpdateUserInfo(req *request.UpdateUserInfoRequest) (st
 }
 func (u *UserInfoService) GetUserInfo(uuid string) (string, *respond.GetUserInfoRespond, int) {
 	return u.userInfoDao.GetUserInfoByUuid(uuid)
+}
+
+func (u *UserInfoService) GetUserInfoList(req *request.GetUserInfoListRequest) (string, []*respond.GetUserListRespond, int) {
+	return u.userInfoDao.GetUserInfoList(req)
+}
+
+func (u *UserInfoService) AbleUsers(req *request.AbleUsersRequest) (string, int) {
+
 }
