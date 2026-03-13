@@ -15,14 +15,24 @@ type App struct {
 	userInfoContoller   v1.UserInfoControllerInterface
 	groupInfoController v1.GroupInfoControllerInterface
 	messageController   v1.MessageControllerInterface
+	sessionController   v1.SessionControllerInterface
+	contactController   v1.ContactControllerInterface
 }
 
-func NewApp(msg v1.MessageControllerInterface, userInfoContoller v1.UserInfoControllerInterface, groupInfoController v1.GroupInfoControllerInterface) *App {
+func NewApp(
+	msg v1.MessageControllerInterface,
+	userInfoContoller v1.UserInfoControllerInterface,
+	groupInfoController v1.GroupInfoControllerInterface,
+	sessionController v1.SessionControllerInterface,
+	contactController v1.ContactControllerInterface,
+) *App {
 	return &App{
 		router:              gin.Default(),
 		userInfoContoller:   userInfoContoller,
 		groupInfoController: groupInfoController,
 		messageController:   msg,
+		sessionController:   sessionController,
+		contactController:   contactController,
 	}
 }
 
@@ -56,4 +66,23 @@ func (a *App) registerRoutes() {
 	a.router.POST("/group/updateGroupInfo", a.groupInfoController.UpdateGroupInfo)
 	a.router.POST("/group/getGroupMemberList", a.groupInfoController.GetGroupMemberList)
 	a.router.POST("/group/removeGroupMembers", a.groupInfoController.RemoveGroupMembers)
+
+	a.router.POST("/session/createSession", a.sessionController.CreateSession)
+	a.router.POST("/session/openSession", a.sessionController.OpenSession)
+	a.router.POST("/session/getUserSessionList", a.sessionController.GetUserSessionList)
+	a.router.POST("/session/getGroupSessionList", a.sessionController.GetGroupSessionList)
+	a.router.POST("/session/deleteSession", a.sessionController.DeleteSession)
+	a.router.POST("/session/checkOpenSessionAllowed", a.sessionController.CheckOpenSessionAllowed)
+
+	a.router.POST("/contact/getUserList", a.contactController.GetUserList)
+	a.router.POST("/contact/loadMyJoinedGroup", a.contactController.LoadMyJoinedGroup)
+	a.router.POST("/contact/deleteContact", a.contactController.DeleteContact)
+	a.router.POST("/contact/applyContact", a.contactController.ApplyContact)
+	a.router.POST("/contact/getNewContactList", a.contactController.GetNewContactList)
+	a.router.POST("/contact/passContactApply", a.contactController.PassContactApply)
+	a.router.POST("/contact/blackContact", a.contactController.BlackContact)
+	a.router.POST("/contact/cancelBlackContact", a.contactController.CancelBlackContact)
+	a.router.POST("/contact/getAddGroupList", a.contactController.GetAddGroupList)
+	a.router.POST("/contact/refuseContactApply", a.contactController.RefuseContactApply)
+	a.router.POST("/contact/blackApply", a.contactController.BlackApply)
 }
