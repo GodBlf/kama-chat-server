@@ -25,6 +25,62 @@ func (_m *UserInfoDaoInterface) EXPECT() *UserInfoDaoInterface_Expecter {
 	return &UserInfoDaoInterface_Expecter{mock: &_m.Mock}
 }
 
+// AbleUsers provides a mock function with given fields: uuidList
+func (_m *UserInfoDaoInterface) AbleUsers(uuidList []string) (string, int) {
+	ret := _m.Called(uuidList)
+
+	if len(ret) == 0 {
+		panic("no return value specified for AbleUsers")
+	}
+
+	var r0 string
+	var r1 int
+	if rf, ok := ret.Get(0).(func([]string) (string, int)); ok {
+		return rf(uuidList)
+	}
+	if rf, ok := ret.Get(0).(func([]string) string); ok {
+		r0 = rf(uuidList)
+	} else {
+		r0 = ret.Get(0).(string)
+	}
+
+	if rf, ok := ret.Get(1).(func([]string) int); ok {
+		r1 = rf(uuidList)
+	} else {
+		r1 = ret.Get(1).(int)
+	}
+
+	return r0, r1
+}
+
+// UserInfoDaoInterface_AbleUsers_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'AbleUsers'
+type UserInfoDaoInterface_AbleUsers_Call struct {
+	*mock.Call
+}
+
+// AbleUsers is a helper method to define mock.On call
+//   - uuidList []string
+func (_e *UserInfoDaoInterface_Expecter) AbleUsers(uuidList interface{}) *UserInfoDaoInterface_AbleUsers_Call {
+	return &UserInfoDaoInterface_AbleUsers_Call{Call: _e.mock.On("AbleUsers", uuidList)}
+}
+
+func (_c *UserInfoDaoInterface_AbleUsers_Call) Run(run func(uuidList []string)) *UserInfoDaoInterface_AbleUsers_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].([]string))
+	})
+	return _c
+}
+
+func (_c *UserInfoDaoInterface_AbleUsers_Call) Return(_a0 string, _a1 int) *UserInfoDaoInterface_AbleUsers_Call {
+	_c.Call.Return(_a0, _a1)
+	return _c
+}
+
+func (_c *UserInfoDaoInterface_AbleUsers_Call) RunAndReturn(run func([]string) (string, int)) *UserInfoDaoInterface_AbleUsers_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // CheckTelephoneExist provides a mock function with given fields: telephone
 func (_m *UserInfoDaoInterface) CheckTelephoneExist(telephone string) (string, int) {
 	ret := _m.Called(telephone)
@@ -329,6 +385,71 @@ func (_c *UserInfoDaoInterface_GetUserInfoByUuid_Call) Return(_a0 string, _a1 *r
 }
 
 func (_c *UserInfoDaoInterface_GetUserInfoByUuid_Call) RunAndReturn(run func(string) (string, *respond.GetUserInfoRespond, int)) *UserInfoDaoInterface_GetUserInfoByUuid_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetUserInfoList provides a mock function with given fields: req
+func (_m *UserInfoDaoInterface) GetUserInfoList(req *request.GetUserInfoListRequest) (string, []*respond.GetUserListRespond, int) {
+	ret := _m.Called(req)
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetUserInfoList")
+	}
+
+	var r0 string
+	var r1 []*respond.GetUserListRespond
+	var r2 int
+	if rf, ok := ret.Get(0).(func(*request.GetUserInfoListRequest) (string, []*respond.GetUserListRespond, int)); ok {
+		return rf(req)
+	}
+	if rf, ok := ret.Get(0).(func(*request.GetUserInfoListRequest) string); ok {
+		r0 = rf(req)
+	} else {
+		r0 = ret.Get(0).(string)
+	}
+
+	if rf, ok := ret.Get(1).(func(*request.GetUserInfoListRequest) []*respond.GetUserListRespond); ok {
+		r1 = rf(req)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).([]*respond.GetUserListRespond)
+		}
+	}
+
+	if rf, ok := ret.Get(2).(func(*request.GetUserInfoListRequest) int); ok {
+		r2 = rf(req)
+	} else {
+		r2 = ret.Get(2).(int)
+	}
+
+	return r0, r1, r2
+}
+
+// UserInfoDaoInterface_GetUserInfoList_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetUserInfoList'
+type UserInfoDaoInterface_GetUserInfoList_Call struct {
+	*mock.Call
+}
+
+// GetUserInfoList is a helper method to define mock.On call
+//   - req *request.GetUserInfoListRequest
+func (_e *UserInfoDaoInterface_Expecter) GetUserInfoList(req interface{}) *UserInfoDaoInterface_GetUserInfoList_Call {
+	return &UserInfoDaoInterface_GetUserInfoList_Call{Call: _e.mock.On("GetUserInfoList", req)}
+}
+
+func (_c *UserInfoDaoInterface_GetUserInfoList_Call) Run(run func(req *request.GetUserInfoListRequest)) *UserInfoDaoInterface_GetUserInfoList_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*request.GetUserInfoListRequest))
+	})
+	return _c
+}
+
+func (_c *UserInfoDaoInterface_GetUserInfoList_Call) Return(_a0 string, _a1 []*respond.GetUserListRespond, _a2 int) *UserInfoDaoInterface_GetUserInfoList_Call {
+	_c.Call.Return(_a0, _a1, _a2)
+	return _c
+}
+
+func (_c *UserInfoDaoInterface_GetUserInfoList_Call) RunAndReturn(run func(*request.GetUserInfoListRequest) (string, []*respond.GetUserListRespond, int)) *UserInfoDaoInterface_GetUserInfoList_Call {
 	_c.Call.Return(run)
 	return _c
 }

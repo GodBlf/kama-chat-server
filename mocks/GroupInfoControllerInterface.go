@@ -185,6 +185,39 @@ func (_c *GroupInfoControllerInterface_GetGroupInfo_Call) RunAndReturn(run func(
 	return _c
 }
 
+// GetGroupMemberList provides a mock function with given fields: c
+func (_m *GroupInfoControllerInterface) GetGroupMemberList(c *gin.Context) {
+	_m.Called(c)
+}
+
+// GroupInfoControllerInterface_GetGroupMemberList_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetGroupMemberList'
+type GroupInfoControllerInterface_GetGroupMemberList_Call struct {
+	*mock.Call
+}
+
+// GetGroupMemberList is a helper method to define mock.On call
+//   - c *gin.Context
+func (_e *GroupInfoControllerInterface_Expecter) GetGroupMemberList(c interface{}) *GroupInfoControllerInterface_GetGroupMemberList_Call {
+	return &GroupInfoControllerInterface_GetGroupMemberList_Call{Call: _e.mock.On("GetGroupMemberList", c)}
+}
+
+func (_c *GroupInfoControllerInterface_GetGroupMemberList_Call) Run(run func(c *gin.Context)) *GroupInfoControllerInterface_GetGroupMemberList_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*gin.Context))
+	})
+	return _c
+}
+
+func (_c *GroupInfoControllerInterface_GetGroupMemberList_Call) Return() *GroupInfoControllerInterface_GetGroupMemberList_Call {
+	_c.Call.Return()
+	return _c
+}
+
+func (_c *GroupInfoControllerInterface_GetGroupMemberList_Call) RunAndReturn(run func(*gin.Context)) *GroupInfoControllerInterface_GetGroupMemberList_Call {
+	_c.Run(run)
+	return _c
+}
+
 // LeaveGroup provides a mock function with given fields: c
 func (_m *GroupInfoControllerInterface) LeaveGroup(c *gin.Context) {
 	_m.Called(c)
@@ -247,6 +280,39 @@ func (_c *GroupInfoControllerInterface_LoadMyGroup_Call) Return() *GroupInfoCont
 }
 
 func (_c *GroupInfoControllerInterface_LoadMyGroup_Call) RunAndReturn(run func(*gin.Context)) *GroupInfoControllerInterface_LoadMyGroup_Call {
+	_c.Run(run)
+	return _c
+}
+
+// RemoveGroupMembers provides a mock function with given fields: c
+func (_m *GroupInfoControllerInterface) RemoveGroupMembers(c *gin.Context) {
+	_m.Called(c)
+}
+
+// GroupInfoControllerInterface_RemoveGroupMembers_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'RemoveGroupMembers'
+type GroupInfoControllerInterface_RemoveGroupMembers_Call struct {
+	*mock.Call
+}
+
+// RemoveGroupMembers is a helper method to define mock.On call
+//   - c *gin.Context
+func (_e *GroupInfoControllerInterface_Expecter) RemoveGroupMembers(c interface{}) *GroupInfoControllerInterface_RemoveGroupMembers_Call {
+	return &GroupInfoControllerInterface_RemoveGroupMembers_Call{Call: _e.mock.On("RemoveGroupMembers", c)}
+}
+
+func (_c *GroupInfoControllerInterface_RemoveGroupMembers_Call) Run(run func(c *gin.Context)) *GroupInfoControllerInterface_RemoveGroupMembers_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*gin.Context))
+	})
+	return _c
+}
+
+func (_c *GroupInfoControllerInterface_RemoveGroupMembers_Call) Return() *GroupInfoControllerInterface_RemoveGroupMembers_Call {
+	_c.Call.Return()
+	return _c
+}
+
+func (_c *GroupInfoControllerInterface_RemoveGroupMembers_Call) RunAndReturn(run func(*gin.Context)) *GroupInfoControllerInterface_RemoveGroupMembers_Call {
 	_c.Run(run)
 	return _c
 }

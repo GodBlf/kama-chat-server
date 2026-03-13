@@ -53,6 +53,39 @@ func (_c *UserInfoControllerInterface_GetUserInfo_Call) RunAndReturn(run func(*g
 	return _c
 }
 
+// GetUserInfoList provides a mock function with given fields: c
+func (_m *UserInfoControllerInterface) GetUserInfoList(c *gin.Context) {
+	_m.Called(c)
+}
+
+// UserInfoControllerInterface_GetUserInfoList_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetUserInfoList'
+type UserInfoControllerInterface_GetUserInfoList_Call struct {
+	*mock.Call
+}
+
+// GetUserInfoList is a helper method to define mock.On call
+//   - c *gin.Context
+func (_e *UserInfoControllerInterface_Expecter) GetUserInfoList(c interface{}) *UserInfoControllerInterface_GetUserInfoList_Call {
+	return &UserInfoControllerInterface_GetUserInfoList_Call{Call: _e.mock.On("GetUserInfoList", c)}
+}
+
+func (_c *UserInfoControllerInterface_GetUserInfoList_Call) Run(run func(c *gin.Context)) *UserInfoControllerInterface_GetUserInfoList_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*gin.Context))
+	})
+	return _c
+}
+
+func (_c *UserInfoControllerInterface_GetUserInfoList_Call) Return() *UserInfoControllerInterface_GetUserInfoList_Call {
+	_c.Call.Return()
+	return _c
+}
+
+func (_c *UserInfoControllerInterface_GetUserInfoList_Call) RunAndReturn(run func(*gin.Context)) *UserInfoControllerInterface_GetUserInfoList_Call {
+	_c.Run(run)
+	return _c
+}
+
 // Login provides a mock function with given fields: c
 func (_m *UserInfoControllerInterface) Login(c *gin.Context) {
 	_m.Called(c)

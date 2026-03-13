@@ -89,6 +89,71 @@ func (_c *UserInfoServiceInterface_GetUserInfo_Call) RunAndReturn(run func(strin
 	return _c
 }
 
+// GetUserInfoList provides a mock function with given fields: req
+func (_m *UserInfoServiceInterface) GetUserInfoList(req *request.GetUserInfoListRequest) (string, []*respond.GetUserListRespond, int) {
+	ret := _m.Called(req)
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetUserInfoList")
+	}
+
+	var r0 string
+	var r1 []*respond.GetUserListRespond
+	var r2 int
+	if rf, ok := ret.Get(0).(func(*request.GetUserInfoListRequest) (string, []*respond.GetUserListRespond, int)); ok {
+		return rf(req)
+	}
+	if rf, ok := ret.Get(0).(func(*request.GetUserInfoListRequest) string); ok {
+		r0 = rf(req)
+	} else {
+		r0 = ret.Get(0).(string)
+	}
+
+	if rf, ok := ret.Get(1).(func(*request.GetUserInfoListRequest) []*respond.GetUserListRespond); ok {
+		r1 = rf(req)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).([]*respond.GetUserListRespond)
+		}
+	}
+
+	if rf, ok := ret.Get(2).(func(*request.GetUserInfoListRequest) int); ok {
+		r2 = rf(req)
+	} else {
+		r2 = ret.Get(2).(int)
+	}
+
+	return r0, r1, r2
+}
+
+// UserInfoServiceInterface_GetUserInfoList_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetUserInfoList'
+type UserInfoServiceInterface_GetUserInfoList_Call struct {
+	*mock.Call
+}
+
+// GetUserInfoList is a helper method to define mock.On call
+//   - req *request.GetUserInfoListRequest
+func (_e *UserInfoServiceInterface_Expecter) GetUserInfoList(req interface{}) *UserInfoServiceInterface_GetUserInfoList_Call {
+	return &UserInfoServiceInterface_GetUserInfoList_Call{Call: _e.mock.On("GetUserInfoList", req)}
+}
+
+func (_c *UserInfoServiceInterface_GetUserInfoList_Call) Run(run func(req *request.GetUserInfoListRequest)) *UserInfoServiceInterface_GetUserInfoList_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*request.GetUserInfoListRequest))
+	})
+	return _c
+}
+
+func (_c *UserInfoServiceInterface_GetUserInfoList_Call) Return(_a0 string, _a1 []*respond.GetUserListRespond, _a2 int) *UserInfoServiceInterface_GetUserInfoList_Call {
+	_c.Call.Return(_a0, _a1, _a2)
+	return _c
+}
+
+func (_c *UserInfoServiceInterface_GetUserInfoList_Call) RunAndReturn(run func(*request.GetUserInfoListRequest) (string, []*respond.GetUserListRespond, int)) *UserInfoServiceInterface_GetUserInfoList_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // Login provides a mock function with given fields: loginReq
 func (_m *UserInfoServiceInterface) Login(loginReq *request.LoginRequest) (string, *respond.LoginRespond, int) {
 	ret := _m.Called(loginReq)
@@ -328,6 +393,62 @@ func (_c *UserInfoServiceInterface_UpdateUserInfo_Call) Return(_a0 string, _a1 i
 }
 
 func (_c *UserInfoServiceInterface_UpdateUserInfo_Call) RunAndReturn(run func(*request.UpdateUserInfoRequest) (string, int)) *UserInfoServiceInterface_UpdateUserInfo_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// VerificationCode provides a mock function with given fields: telephone
+func (_m *UserInfoServiceInterface) VerificationCode(telephone string) (string, int) {
+	ret := _m.Called(telephone)
+
+	if len(ret) == 0 {
+		panic("no return value specified for VerificationCode")
+	}
+
+	var r0 string
+	var r1 int
+	if rf, ok := ret.Get(0).(func(string) (string, int)); ok {
+		return rf(telephone)
+	}
+	if rf, ok := ret.Get(0).(func(string) string); ok {
+		r0 = rf(telephone)
+	} else {
+		r0 = ret.Get(0).(string)
+	}
+
+	if rf, ok := ret.Get(1).(func(string) int); ok {
+		r1 = rf(telephone)
+	} else {
+		r1 = ret.Get(1).(int)
+	}
+
+	return r0, r1
+}
+
+// UserInfoServiceInterface_VerificationCode_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'VerificationCode'
+type UserInfoServiceInterface_VerificationCode_Call struct {
+	*mock.Call
+}
+
+// VerificationCode is a helper method to define mock.On call
+//   - telephone string
+func (_e *UserInfoServiceInterface_Expecter) VerificationCode(telephone interface{}) *UserInfoServiceInterface_VerificationCode_Call {
+	return &UserInfoServiceInterface_VerificationCode_Call{Call: _e.mock.On("VerificationCode", telephone)}
+}
+
+func (_c *UserInfoServiceInterface_VerificationCode_Call) Run(run func(telephone string)) *UserInfoServiceInterface_VerificationCode_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(string))
+	})
+	return _c
+}
+
+func (_c *UserInfoServiceInterface_VerificationCode_Call) Return(_a0 string, _a1 int) *UserInfoServiceInterface_VerificationCode_Call {
+	_c.Call.Return(_a0, _a1)
+	return _c
+}
+
+func (_c *UserInfoServiceInterface_VerificationCode_Call) RunAndReturn(run func(string) (string, int)) *UserInfoServiceInterface_VerificationCode_Call {
 	_c.Call.Return(run)
 	return _c
 }
