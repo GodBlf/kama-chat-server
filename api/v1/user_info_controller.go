@@ -136,3 +136,16 @@ func (u *UserInfoController) AbleUsers(c *gin.Context) {
 		return
 	}
 }
+func (u *UserInfoController) DisAbleUsers(c *gin.Context) {
+	req := &request.AbleUsersRequest{}
+	err := c.BindJSON(req)
+	if err != nil {
+		zlog.Error(err.Error())
+		c.JSON(http.StatusOK, gin.H{
+			"code":    500,
+			"message": constants.SYSTEM_ERROR,
+		})
+		return
+	}
+	panic("未实现")
+}

@@ -90,5 +90,5 @@ func (u *UserInfoService) GetUserInfoList(req *request.GetUserInfoListRequest) (
 }
 
 func (u *UserInfoService) AbleUsers(req *request.AbleUsersRequest) (string, int) {
-
+	return u.userInfoDao.AbleUsers(req.UuidList)
 }

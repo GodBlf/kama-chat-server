@@ -29,6 +29,7 @@ type UserInfoDaoInterface interface {
 	SetKeyEx(ctx *gin.Context, key string, value interface{}, expiration time.Duration) error
 	CreateUser(req *request.RegisterRequest) (string, *respond.RegisterRespond, int)
 	GetUserInfoList(req *request.GetUserInfoListRequest) (string, []*respond.GetUserListRespond, int)
+	AbleUsers(uuidList []string) (string, int)
 }
 
 type UserInfoDao struct {
@@ -43,8 +44,8 @@ func NewUserInfoDao(g *gorm.DB, r *redis.Client) *UserInfoDao {
 }
 
 // redis
-func (u *UserInfoDao) GetRedisKey(ctx *gin.Context, key string) (string, error) {
-	result, err := u.redisDB.Get(ctx, key).Result()
+func (c *UserInfoDao) GetRedisKey(ctx *gin.Context, key string) (string, error) {
+	result, err := c.redisDB.Get(ctx, key).Result()
 	if err != nil {
 		ok := errors.Is(err, redis.Nil)
 		if ok {
@@ -57,8 +58,8 @@ func (u *UserInfoDao) GetRedisKey(ctx *gin.Context, key string) (string, error) 
 	return result, nil
 }
 
-func (u *UserInfoDao) SetKeyEx(ctx *gin.Context, key string, value interface{}, expiration time.Duration) error {
-	err := u.redisDB.Set(ctx, key, value, expiration).Err()
+func (c *UserInfoDao) SetKeyEx(ctx *gin.Context, key string, value interface{}, expiration time.Duration) error {
+	err := c.redisDB.Set(ctx, key, value, expiration).Err()
 	if err != nil {
 		zlog.Error("设置redis key失败, err: %s", zap.Error(err))
 		return err
@@ -66,13 +67,13 @@ func (u *UserInfoDao) SetKeyEx(ctx *gin.Context, key string, value interface{}, 
 	return nil
 }
 
-func (u *UserInfoDao) name() {
+func (c *UserInfoDao) name() {
 
 }
 
-func (u *UserInfoDao) GetUserInfoByTelephone(req *request.LoginRequest) (string, *model.UserInfo, int) {
+func (c *UserInfoDao) GetUserInfoByTelephone(req *request.LoginRequest) (string, *model.UserInfo, int) {
 	user := &model.UserInfo{}
-	err := u.gormDB.First(user, "telephone = ?", req.Telephone).Error
+	err := c.gormDB.First(user, "telephone = ?", req.Telephone).Error
 	if err != nil {
 		ok := errors.Is(err, gorm.ErrRecordNotFound)
 		if ok {
@@ -85,9 +86,9 @@ func (u *UserInfoDao) GetUserInfoByTelephone(req *request.LoginRequest) (string,
 	return "", user, constants.JsonBackRetSuccess
 }
 
-func (u *UserInfoDao) CheckTelephoneExist(telephone string) (string, int) {
+func (c *UserInfoDao) CheckTelephoneExist(telephone string) (string, int) {
 	user := &model.UserInfo{}
-	err := u.gormDB.Where("telephone = ?", telephone).First(user).Error
+	err := c.gormDB.Where("telephone = ?", telephone).First(user).Error
 	if err != nil {
 		ok := errors.Is(err, gorm.ErrRecordNotFound)
 		if ok {
@@ -101,9 +102,9 @@ func (u *UserInfoDao) CheckTelephoneExist(telephone string) (string, int) {
 	return "该电话已存在,注册失败", -2
 }
 
-func (u *UserInfoDao) UpdateUserInfo(req *request.UpdateUserInfoRequest) (string, int) {
+func (c *UserInfoDao) UpdateUserInfo(req *request.UpdateUserInfoRequest) (string, int) {
 	user := &model.UserInfo{}
-	err := u.gormDB.First(user, "uuid = ?", req.Uuid).Error
+	err := c.gormDB.First(user, "uuid = ?", req.Uuid).Error
 	if err != nil {
 		zlog.Error(err.Error())
 		return constants.SYSTEM_ERROR, -1
@@ -123,7 +124,7 @@ func (u *UserInfoDao) UpdateUserInfo(req *request.UpdateUserInfoRequest) (string
 	if req.Avatar != "" {
 		user.Avatar = req.Avatar
 	}
-	err = u.gormDB.Save(user).Error
+	err = c.gormDB.Save(user).Error
 	if err != nil {
 		zlog.Error(err.Error())
 		return constants.SYSTEM_ERROR, -1
@@ -131,9 +132,9 @@ func (u *UserInfoDao) UpdateUserInfo(req *request.UpdateUserInfoRequest) (string
 	return "修改用户信息成功", 0
 }
 
-func (u *UserInfoDao) GetUserInfoByUuid(uuid string) (string, *respond.GetUserInfoRespond, int) {
+func (c *UserInfoDao) GetUserInfoByUuid(uuid string) (string, *respond.GetUserInfoRespond, int) {
 	user := &model.UserInfo{}
-	err := u.gormDB.Where("uuid = ?", uuid).First(user).Error
+	err := c.gormDB.Where("uuid = ?", uuid).First(user).Error
 	if err != nil {
 		zlog.Error(err.Error())
 		return constants.SYSTEM_ERROR, nil, -1
@@ -154,7 +155,7 @@ func (u *UserInfoDao) GetUserInfoByUuid(uuid string) (string, *respond.GetUserIn
 	return "获取用户信息成功", res, 0
 }
 
-func (u *UserInfoDao) CreateUser(req *request.RegisterRequest) (string, *respond.RegisterRespond, int) {
+func (c *UserInfoDao) CreateUser(req *request.RegisterRequest) (string, *respond.RegisterRespond, int) {
 	user := &model.UserInfo{}
 	user.Uuid = "U" + random.GetNowAndLenRandomString(11)
 	user.Telephone = req.Telephone
@@ -162,9 +163,9 @@ func (u *UserInfoDao) CreateUser(req *request.RegisterRequest) (string, *respond
 	user.Nickname = req.Nickname
 	user.Avatar = "https://kama-chat-server.oss-cn-beijing.aliyuncs.com/default_avatar.png"
 	user.CreatedAt = time.Now()
-	user.IsAdmin = u.checkIsAdmin(user)
+	user.IsAdmin = c.checkIsAdmin(user)
 	user.Status = user_status_enum.NORMAL
-	err := u.gormDB.Create(user).Error
+	err := c.gormDB.Create(user).Error
 	if err != nil {
 		zlog.Error(err.Error())
 		return constants.SYSTEM_ERROR, nil, -1
@@ -188,13 +189,13 @@ func (u *UserInfoDao) CreateUser(req *request.RegisterRequest) (string, *respond
 	return "注册成功", res, 0
 }
 
-func (u *UserInfoDao) checkIsAdmin(user *model.UserInfo) int8 {
+func (c *UserInfoDao) checkIsAdmin(user *model.UserInfo) int8 {
 	return user.IsAdmin
 }
 
-func (u *UserInfoDao) GetUserInfoList(req *request.GetUserInfoListRequest) (string, []*respond.GetUserListRespond, int) {
+func (c *UserInfoDao) GetUserInfoList(req *request.GetUserInfoListRequest) (string, []*respond.GetUserListRespond, int) {
 	users := make([]*model.UserInfo, 0)
-	err := u.gormDB.Unscoped().Where("uuid !=?", req.OwnerId).Find(&users).Error
+	err := c.gormDB.Unscoped().Where("uuid !=?", req.OwnerId).Find(&users).Error
 	if err != nil {
 		zlog.Error(err.Error())
 		return constants.SYSTEM_ERROR, nil, -1
@@ -219,16 +220,16 @@ func (u *UserInfoDao) GetUserInfoList(req *request.GetUserInfoListRequest) (stri
 	return "获取用户列表成功", ress, 0
 }
 
-func (u *UserInfoDao) AbleUsers(uuidList []string) (string, int) {
+func (c *UserInfoDao) AbleUsers(uuidList []string) (string, int) {
 	users := make([]*model.UserInfo, 0)
-	err := u.gormDB.Model(&model.UserInfo{}).Where("uuid in (?)", uuidList).Find(&users).Error
+	err := c.gormDB.Model(&model.UserInfo{}).Where("uuid in (?)", uuidList).Find(&users).Error
 	if err != nil {
 		zlog.Error(err.Error())
 		return constants.SYSTEM_ERROR, -1
 	}
 	for _, user := range users {
 		user.Status = user_status_enum.NORMAL
-		err := u.gormDB.Save(user).Error
+		err := c.gormDB.Save(user).Error
 		if err != nil {
 			zlog.Error(err.Error())
 			return constants.SYSTEM_ERROR, -1
@@ -242,4 +243,8 @@ func (u *UserInfoDao) AbleUsers(uuidList []string) (string, int) {
 	//}
 	return "启用用户成功", 0
 
+}
+
+func (c *UserInfoDao) DisableUsers(uuidlist []string) (string, int) {
+	panic("implement me")
 }
