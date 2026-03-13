@@ -18,7 +18,7 @@ import (
 	"gorm.io/gorm"
 )
 
-type SessionDaoInterfacce interface {
+type SessionDaoInterface interface {
 	CreateSession(req *request.CreateSessionRequest) (string, string, int)
 	OpenSession(req *request.OpenSessionRequest) (string, string, int)
 	GetUserSessionList(ownerId string) (string, []*respond.UserSessionListRespond, int)
@@ -31,6 +31,11 @@ type SessionDao struct {
 	gormDB *gorm.DB
 }
 
+func NewSessionDao(gormDB *gorm.DB) *SessionDao {
+	return &SessionDao{
+		gormDB: gormDB,
+	}
+}
 func (s *SessionDao) CreateSession(req *request.CreateSessionRequest) (string, string, int) {
 	var user model.UserInfo
 	if res := s.gormDB.Where("uuid = ?", req.SendId).First(&user); res.Error != nil {

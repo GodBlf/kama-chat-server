@@ -15,10 +15,10 @@ type SessionServiceInterface interface {
 	CheckOpenSessionAllowed(sendId string, receiveId string) (string, bool, int)
 }
 type SessionService struct {
-	sessionDao dao.SessionDaoInterfacce
+	sessionDao dao.SessionDaoInterface
 }
 
-func NewSessionService(sessionDao dao.SessionDaoInterfacce) *SessionService {
+func NewSessionService(sessionDao dao.SessionDaoInterface) *SessionService {
 	return &SessionService{
 		sessionDao: sessionDao,
 	}
