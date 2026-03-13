@@ -95,7 +95,7 @@ func (s *SessionDao) OpenSession(req *request.OpenSessionRequest) (string, strin
 				SendId:    req.SendId,
 				ReceiveId: req.ReceiveId,
 			})
-
+			return "会话不存在，创建新会话", session.Uuid, 0
 		}
 		return constants.SYSTEM_ERROR, "", -1
 	}

@@ -438,7 +438,7 @@ func (c *ContactDao) CancelBlackContact(ownerId, contactId string) (string, int)
 
 func (c *ContactDao) GetAddGroupList(groupId string) (string, []*respond.AddGroupListRespond, int) {
 	contacts := make([]*model.ContactApply, 0)
-	if err := c.gormDB.Where("contact_id = ? AND status = ?", groupId, contact_apply_status_enum.PENDING).Find(contacts).Error; err != nil {
+	if err := c.gormDB.Where("contact_id = ? AND status = ?", groupId, contact_apply_status_enum.PENDING).Find(&contacts).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			message := "目前没有新的群聊申请"
 			zlog.Info(message)
