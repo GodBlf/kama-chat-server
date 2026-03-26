@@ -115,3 +115,72 @@ func TestGroupInfoService_GetGroupMemberList_UsesRequest(t *testing.T) {
 	assert.Equal(t, expected, members)
 	assert.Equal(t, constants.JsonBackRetSuccess, ret)
 }
+
+func TestGroupInfoService_GetGroupInfoList_Success(t *testing.T) {
+	gidDao := mocks.NewGroupInfoDaoInterface(t)
+	service := gorm.NewGroupInfoService(gidDao)
+	expected := []respond.GetGroupListRespond{
+		{Uuid: "g-1", Name: "后端组", OwnerId: "u-1", Status: 0, IsDeleted: false},
+		{Uuid: "g-2", Name: "前端组", OwnerId: "u-2", Status: 1, IsDeleted: true},
+	}
+
+	gidDao.On("GetGroupInfoList").Return("获取成功", expected, constants.JsonBackRetSuccess).Once()
+
+	msg, groups, ret := service.GetGroupInfoList()
+	assert.Equal(t, "获取成功", msg)
+	assert.Equal(t, expected, groups)
+	assert.Equal(t, constants.JsonBackRetSuccess, ret)
+}
+
+func TestGroupInfoService_DeleteGroups_UsesUUIDListFromRequest(t *testing.T) {
+	gidDao := mocks.NewGroupInfoDaoInterface(t)
+	service := gorm.NewGroupInfoService(gidDao)
+	req := &request.DeleteGroupsRequest{
+		UuidList: []string{"g-1", "g-2"},
+	}
+
+	gidDao.On("DeleteGroups", req.UuidList).Return("删除成功", constants.JsonBackRetSuccess).Once()
+
+	msg, ret := service.DeleteGroups(req)
+	assert.Equal(t, "删除成功", msg)
+	assert.Equal(t, constants.JsonBackRetSuccess, ret)
+}
+
+func TestGroupInfoService_SetGroupsStatus_UsesRequest(t *testing.T) {
+	gidDao := mocks.NewGroupInfoDaoInterface(t)
+	service := gorm.NewGroupInfoService(gidDao)
+	req := &request.SetGroupsStatusRequest{
+		UuidList: []string{"g-1", "g-2"},
+		Status:   1,
+	}
+
+	gidDao.On("SetGroupsStatus", req.UuidList, req.Status).Return("设置成功", constants.JsonBackRetSuccess).Once()
+
+	msg, ret := service.SetGroupsStatus(req)
+	assert.Equal(t, "设置成功", msg)
+	assert.Equal(t, constants.JsonBackRetSuccess, ret)
+}
+
+func TestGroupInfoService_RemoveGroupMembers_UsesRequest(t *testing.T) {
+	gidDao := mocks.NewGroupInfoDaoInterface(t)
+	service := gorm.NewGroupInfoService(gidDao)
+	req := &request.RemoveGroupMembersRequest{
+		GroupId:  "g-1",
+		OwnerId:  "u-1",
+		UuidList: []string{"u-2", "u-3"},
+	}
+
+	gidDao.On(
+		"RemoveGroupMembers",
+		mock.MatchedBy(func(input *request.RemoveGroupMembersRequest) bool {
+			return input != nil &&
+				input.GroupId == req.GroupId &&
+				input.OwnerId == req.OwnerId &&
+				assert.ObjectsAreEqual(req.UuidList, input.UuidList)
+		}),
+	).Return("移除成功", constants.JsonBackRetSuccess).Once()
+
+	msg, ret := service.RemoveGroupMembers(req)
+	assert.Equal(t, "移除成功", msg)
+	assert.Equal(t, constants.JsonBackRetSuccess, ret)
+}

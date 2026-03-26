@@ -19,6 +19,9 @@ type GroupInfoControllerInterface interface {
 	DismissGroup(c *gin.Context)
 	GetGroupInfo(c *gin.Context)
 	UpdateGroupInfo(c *gin.Context)
+	GetGroupInfoList(c *gin.Context)
+	DeleteGroups(c *gin.Context)
+	SetGroupsStatus(c *gin.Context)
 	GetGroupMemberList(c *gin.Context)
 	RemoveGroupMembers(c *gin.Context)
 }
@@ -144,6 +147,41 @@ func (g *GroupInfoController) UpdateGroupInfo(c *gin.Context) {
 	msg, code := g.groupInfoService.UpdateGroupInfo(req)
 	JsonBack(c, msg, code, nil)
 
+}
+
+func (g *GroupInfoController) GetGroupInfoList(c *gin.Context) {
+	msg, groupList, code := g.groupInfoService.GetGroupInfoList()
+	JsonBack(c, msg, code, groupList)
+}
+
+func (g *GroupInfoController) DeleteGroups(c *gin.Context) {
+	req := &request.DeleteGroupsRequest{}
+	err := c.BindJSON(req)
+	if err != nil {
+		zlog.Error(err.Error())
+		c.JSON(http.StatusOK, gin.H{
+			"code":    500,
+			"message": constants.SYSTEM_ERROR,
+		})
+		return
+	}
+	msg, code := g.groupInfoService.DeleteGroups(req)
+	JsonBack(c, msg, code, nil)
+}
+
+func (g *GroupInfoController) SetGroupsStatus(c *gin.Context) {
+	req := &request.SetGroupsStatusRequest{}
+	err := c.BindJSON(req)
+	if err != nil {
+		zlog.Error(err.Error())
+		c.JSON(http.StatusOK, gin.H{
+			"code":    500,
+			"message": constants.SYSTEM_ERROR,
+		})
+		return
+	}
+	msg, code := g.groupInfoService.SetGroupsStatus(req)
+	JsonBack(c, msg, code, nil)
 }
 
 func (g *GroupInfoController) GetGroupMemberList(c *gin.Context) {

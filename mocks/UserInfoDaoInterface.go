@@ -202,6 +202,118 @@ func (_c *UserInfoDaoInterface_CreateUser_Call) RunAndReturn(run func(*request.R
 	return _c
 }
 
+// DeleteUsers provides a mock function with given fields: uuidList
+func (_m *UserInfoDaoInterface) DeleteUsers(uuidList []string) (string, int) {
+	ret := _m.Called(uuidList)
+
+	if len(ret) == 0 {
+		panic("no return value specified for DeleteUsers")
+	}
+
+	var r0 string
+	var r1 int
+	if rf, ok := ret.Get(0).(func([]string) (string, int)); ok {
+		return rf(uuidList)
+	}
+	if rf, ok := ret.Get(0).(func([]string) string); ok {
+		r0 = rf(uuidList)
+	} else {
+		r0 = ret.Get(0).(string)
+	}
+
+	if rf, ok := ret.Get(1).(func([]string) int); ok {
+		r1 = rf(uuidList)
+	} else {
+		r1 = ret.Get(1).(int)
+	}
+
+	return r0, r1
+}
+
+// UserInfoDaoInterface_DeleteUsers_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DeleteUsers'
+type UserInfoDaoInterface_DeleteUsers_Call struct {
+	*mock.Call
+}
+
+// DeleteUsers is a helper method to define mock.On call
+//   - uuidList []string
+func (_e *UserInfoDaoInterface_Expecter) DeleteUsers(uuidList interface{}) *UserInfoDaoInterface_DeleteUsers_Call {
+	return &UserInfoDaoInterface_DeleteUsers_Call{Call: _e.mock.On("DeleteUsers", uuidList)}
+}
+
+func (_c *UserInfoDaoInterface_DeleteUsers_Call) Run(run func(uuidList []string)) *UserInfoDaoInterface_DeleteUsers_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].([]string))
+	})
+	return _c
+}
+
+func (_c *UserInfoDaoInterface_DeleteUsers_Call) Return(_a0 string, _a1 int) *UserInfoDaoInterface_DeleteUsers_Call {
+	_c.Call.Return(_a0, _a1)
+	return _c
+}
+
+func (_c *UserInfoDaoInterface_DeleteUsers_Call) RunAndReturn(run func([]string) (string, int)) *UserInfoDaoInterface_DeleteUsers_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// DisableUsers provides a mock function with given fields: uuidList
+func (_m *UserInfoDaoInterface) DisableUsers(uuidList []string) (string, int) {
+	ret := _m.Called(uuidList)
+
+	if len(ret) == 0 {
+		panic("no return value specified for DisableUsers")
+	}
+
+	var r0 string
+	var r1 int
+	if rf, ok := ret.Get(0).(func([]string) (string, int)); ok {
+		return rf(uuidList)
+	}
+	if rf, ok := ret.Get(0).(func([]string) string); ok {
+		r0 = rf(uuidList)
+	} else {
+		r0 = ret.Get(0).(string)
+	}
+
+	if rf, ok := ret.Get(1).(func([]string) int); ok {
+		r1 = rf(uuidList)
+	} else {
+		r1 = ret.Get(1).(int)
+	}
+
+	return r0, r1
+}
+
+// UserInfoDaoInterface_DisableUsers_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DisableUsers'
+type UserInfoDaoInterface_DisableUsers_Call struct {
+	*mock.Call
+}
+
+// DisableUsers is a helper method to define mock.On call
+//   - uuidList []string
+func (_e *UserInfoDaoInterface_Expecter) DisableUsers(uuidList interface{}) *UserInfoDaoInterface_DisableUsers_Call {
+	return &UserInfoDaoInterface_DisableUsers_Call{Call: _e.mock.On("DisableUsers", uuidList)}
+}
+
+func (_c *UserInfoDaoInterface_DisableUsers_Call) Run(run func(uuidList []string)) *UserInfoDaoInterface_DisableUsers_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].([]string))
+	})
+	return _c
+}
+
+func (_c *UserInfoDaoInterface_DisableUsers_Call) Return(_a0 string, _a1 int) *UserInfoDaoInterface_DisableUsers_Call {
+	_c.Call.Return(_a0, _a1)
+	return _c
+}
+
+func (_c *UserInfoDaoInterface_DisableUsers_Call) RunAndReturn(run func([]string) (string, int)) *UserInfoDaoInterface_DisableUsers_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // GetRedisKey provides a mock function with given fields: ctx, key
 func (_m *UserInfoDaoInterface) GetRedisKey(ctx *gin.Context, key string) (string, error) {
 	ret := _m.Called(ctx, key)
@@ -450,6 +562,63 @@ func (_c *UserInfoDaoInterface_GetUserInfoList_Call) Return(_a0 string, _a1 []*r
 }
 
 func (_c *UserInfoDaoInterface_GetUserInfoList_Call) RunAndReturn(run func(*request.GetUserInfoListRequest) (string, []*respond.GetUserListRespond, int)) *UserInfoDaoInterface_GetUserInfoList_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SetAdmin provides a mock function with given fields: uuidList, isAdmin
+func (_m *UserInfoDaoInterface) SetAdmin(uuidList []string, isAdmin int8) (string, int) {
+	ret := _m.Called(uuidList, isAdmin)
+
+	if len(ret) == 0 {
+		panic("no return value specified for SetAdmin")
+	}
+
+	var r0 string
+	var r1 int
+	if rf, ok := ret.Get(0).(func([]string, int8) (string, int)); ok {
+		return rf(uuidList, isAdmin)
+	}
+	if rf, ok := ret.Get(0).(func([]string, int8) string); ok {
+		r0 = rf(uuidList, isAdmin)
+	} else {
+		r0 = ret.Get(0).(string)
+	}
+
+	if rf, ok := ret.Get(1).(func([]string, int8) int); ok {
+		r1 = rf(uuidList, isAdmin)
+	} else {
+		r1 = ret.Get(1).(int)
+	}
+
+	return r0, r1
+}
+
+// UserInfoDaoInterface_SetAdmin_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SetAdmin'
+type UserInfoDaoInterface_SetAdmin_Call struct {
+	*mock.Call
+}
+
+// SetAdmin is a helper method to define mock.On call
+//   - uuidList []string
+//   - isAdmin int8
+func (_e *UserInfoDaoInterface_Expecter) SetAdmin(uuidList interface{}, isAdmin interface{}) *UserInfoDaoInterface_SetAdmin_Call {
+	return &UserInfoDaoInterface_SetAdmin_Call{Call: _e.mock.On("SetAdmin", uuidList, isAdmin)}
+}
+
+func (_c *UserInfoDaoInterface_SetAdmin_Call) Run(run func(uuidList []string, isAdmin int8)) *UserInfoDaoInterface_SetAdmin_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].([]string), args[1].(int8))
+	})
+	return _c
+}
+
+func (_c *UserInfoDaoInterface_SetAdmin_Call) Return(_a0 string, _a1 int) *UserInfoDaoInterface_SetAdmin_Call {
+	_c.Call.Return(_a0, _a1)
+	return _c
+}
+
+func (_c *UserInfoDaoInterface_SetAdmin_Call) RunAndReturn(run func([]string, int8) (string, int)) *UserInfoDaoInterface_SetAdmin_Call {
 	_c.Call.Return(run)
 	return _c
 }

@@ -221,3 +221,60 @@ func TestUserInfoService_UpdateUserInfo_Failure(t *testing.T) {
 	assert.Equal(t, constants.SYSTEM_ERROR, msg)
 	assert.Equal(t, -1, ret)
 }
+
+func TestUserInfoService_AbleUsers_Success(t *testing.T) {
+	uiDao := mocks.NewUserInfoDaoInterface(t)
+	service := gorm.NewUserInfoService(uiDao)
+	req := &request.AbleUsersRequest{
+		UuidList: []string{"u-1", "u-2"},
+	}
+
+	uiDao.On("AbleUsers", req.UuidList).Return("启用用户成功", constants.JsonBackRetSuccess).Once()
+
+	msg, ret := service.AbleUsers(req)
+	assert.Equal(t, "启用用户成功", msg)
+	assert.Equal(t, constants.JsonBackRetSuccess, ret)
+}
+
+func TestUserInfoService_DisableUsers_Success(t *testing.T) {
+	uiDao := mocks.NewUserInfoDaoInterface(t)
+	service := gorm.NewUserInfoService(uiDao)
+	req := &request.AbleUsersRequest{
+		UuidList: []string{"u-1", "u-2"},
+	}
+
+	uiDao.On("DisableUsers", req.UuidList).Return("禁用用户成功", constants.JsonBackRetSuccess).Once()
+
+	msg, ret := service.DisableUsers(req)
+	assert.Equal(t, "禁用用户成功", msg)
+	assert.Equal(t, constants.JsonBackRetSuccess, ret)
+}
+
+func TestUserInfoService_DeleteUsers_Success(t *testing.T) {
+	uiDao := mocks.NewUserInfoDaoInterface(t)
+	service := gorm.NewUserInfoService(uiDao)
+	req := &request.AbleUsersRequest{
+		UuidList: []string{"u-1", "u-2"},
+	}
+
+	uiDao.On("DeleteUsers", req.UuidList).Return("删除用户成功", constants.JsonBackRetSuccess).Once()
+
+	msg, ret := service.DeleteUsers(req)
+	assert.Equal(t, "删除用户成功", msg)
+	assert.Equal(t, constants.JsonBackRetSuccess, ret)
+}
+
+func TestUserInfoService_SetAdmin_Success(t *testing.T) {
+	uiDao := mocks.NewUserInfoDaoInterface(t)
+	service := gorm.NewUserInfoService(uiDao)
+	req := &request.AbleUsersRequest{
+		UuidList: []string{"u-1", "u-2"},
+		IsAdmin:  1,
+	}
+
+	uiDao.On("SetAdmin", req.UuidList, req.IsAdmin).Return("设置管理员成功", constants.JsonBackRetSuccess).Once()
+
+	msg, ret := service.SetAdmin(req)
+	assert.Equal(t, "设置管理员成功", msg)
+	assert.Equal(t, constants.JsonBackRetSuccess, ret)
+}

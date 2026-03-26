@@ -29,7 +29,11 @@ type GroupInfoDaoInterface interface {
 	DismissGroup(req *request.DismissGroupRequest) (string, int)
 	GetGroupInfo(gid string) (string, *respond.GetGroupInfoRespond, int)
 	UpdateGroupInfo(req *request.UpdateGroupInfoRequest) (string, int)
+	GetGroupInfoList() (string, []respond.GetGroupListRespond, int)
+	DeleteGroups(uuidList []string) (string, int)
+	SetGroupsStatus(uuidList []string, status int8) (string, int)
 	GetGroupMemberList(req *request.GetGroupMemberListRequest) (string, []*respond.GetGroupMemberListRespond, int)
+	RemoveGroupMembers(req *request.RemoveGroupMembersRequest) (string, int)
 }
 
 type GroupInfoDao struct {
@@ -38,6 +42,25 @@ type GroupInfoDao struct {
 
 func NewGroupInfoDao(gormDB *gorm.DB) GroupInfoDaoInterface {
 	return &GroupInfoDao{gormDB: gormDB}
+}
+
+func newDeletedAt() gorm.DeletedAt {
+	return gorm.DeletedAt{
+		Time:  time.Now(),
+		Valid: true,
+	}
+}
+
+func (g *GroupInfoDao) softDeleteGroupSessions(tx *gorm.DB, groupID string, deletedAt gorm.DeletedAt) error {
+	return tx.Unscoped().Model(&model.Session{}).Where("receive_id = ?", groupID).Update("deleted_at", deletedAt).Error
+}
+
+func (g *GroupInfoDao) softDeleteGroupContacts(tx *gorm.DB, groupID string, deletedAt gorm.DeletedAt) error {
+	return tx.Unscoped().Model(&model.UserContact{}).Where("contact_id = ?", groupID).Update("deleted_at", deletedAt).Error
+}
+
+func (g *GroupInfoDao) softDeleteGroupApplies(tx *gorm.DB, groupID string, deletedAt gorm.DeletedAt) error {
+	return tx.Unscoped().Model(&model.ContactApply{}).Where("contact_id = ?", groupID).Update("deleted_at", deletedAt).Error
 }
 
 func (g *GroupInfoDao) CreateGroup(req *request.CreateGroupRequest) (string, int) {
@@ -291,6 +314,77 @@ func (g *GroupInfoDao) UpdateGroupInfo(req *request.UpdateGroupInfoRequest) (str
 		}
 	}
 	return "更新成功", 0
+}
+
+func (g *GroupInfoDao) GetGroupInfoList() (string, []respond.GetGroupListRespond, int) {
+	groupList := make([]model.GroupInfo, 0)
+	if err := g.gormDB.Unscoped().Find(&groupList).Error; err != nil {
+		zlog.Error(err.Error())
+		return constants.SYSTEM_ERROR, nil, -1
+	}
+
+	respList := make([]respond.GetGroupListRespond, 0, len(groupList))
+	for _, group := range groupList {
+		respList = append(respList, respond.GetGroupListRespond{
+			Uuid:      group.Uuid,
+			Name:      group.Name,
+			OwnerId:   group.OwnerId,
+			Status:    group.Status,
+			IsDeleted: group.DeletedAt.Valid,
+		})
+	}
+
+	return "获取成功", respList, 0
+}
+
+func (g *GroupInfoDao) DeleteGroups(uuidList []string) (string, int) {
+	err := g.gormDB.Transaction(func(tx *gorm.DB) error {
+		for _, uuid := range uuidList {
+			deletedAt := newDeletedAt()
+			if err := tx.Unscoped().Model(&model.GroupInfo{}).Where("uuid = ?", uuid).Update("deleted_at", deletedAt).Error; err != nil {
+				return err
+			}
+			if err := g.softDeleteGroupSessions(tx, uuid, deletedAt); err != nil {
+				return err
+			}
+			if err := g.softDeleteGroupContacts(tx, uuid, deletedAt); err != nil {
+				return err
+			}
+			if err := g.softDeleteGroupApplies(tx, uuid, deletedAt); err != nil {
+				return err
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		zlog.Error(err.Error())
+		return constants.SYSTEM_ERROR, -1
+	}
+
+	return "解散/删除群聊成功", 0
+}
+
+func (g *GroupInfoDao) SetGroupsStatus(uuidList []string, status int8) (string, int) {
+	err := g.gormDB.Transaction(func(tx *gorm.DB) error {
+		for _, uuid := range uuidList {
+			if err := tx.Model(&model.GroupInfo{}).Where("uuid = ?", uuid).Update("status", status).Error; err != nil {
+				return err
+			}
+			if status == group_status_enum.DISABLE {
+				deletedAt := newDeletedAt()
+				if err := g.softDeleteGroupSessions(tx, uuid, deletedAt); err != nil {
+					return err
+				}
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		zlog.Error(err.Error())
+		return constants.SYSTEM_ERROR, -1
+	}
+
+	return "设置成功", 0
 }
 
 func (g *GroupInfoDao) GetGroupMemberList(req *request.GetGroupMemberListRequest) (string, []*respond.GetGroupMemberListRespond, int) {

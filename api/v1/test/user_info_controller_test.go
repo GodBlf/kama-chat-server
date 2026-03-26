@@ -86,6 +86,15 @@ func newUpdateUserInfoContext(body string) (*gin.Context, *httptest.ResponseReco
 	return ctx, recorder
 }
 
+func newUserInfoContext(path string, body string) (*gin.Context, *httptest.ResponseRecorder) {
+	recorder := httptest.NewRecorder()
+	ctx, _ := gin.CreateTestContext(recorder)
+	req := httptest.NewRequest(http.MethodPost, path, strings.NewReader(body))
+	req.Header.Set("Content-Type", "application/json")
+	ctx.Request = req
+	return ctx, recorder
+}
+
 func decodeBaseResp(t *testing.T, body []byte) *baseControllerResp {
 	t.Helper()
 	resp := &baseControllerResp{}
@@ -325,4 +334,90 @@ func TestUserInfoController_UpdateUserInfo_Failure(t *testing.T) {
 	resp := decodeBaseResp(t, recorder.Body.Bytes())
 	assert.Equal(t, 500, resp.Code)
 	assert.Equal(t, constants.SYSTEM_ERROR, resp.Message)
+}
+
+func TestUserInfoController_AbleUsers_Success(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	ui := mocks.NewUserInfoServiceInterface(t)
+	controller := v1.NewUserInfoController(ui)
+
+	ui.On(
+		"AbleUsers",
+		mock.MatchedBy(func(req *request.AbleUsersRequest) bool {
+			return req != nil && assert.ObjectsAreEqual([]string{"u-1", "u-2"}, req.UuidList)
+		}),
+	).Return("启用用户成功", constants.JsonBackRetSuccess).Once()
+
+	ctx, recorder := newUserInfoContext("/api/v1/user/ableUsers", `{"uuid_list":["u-1","u-2"]}`)
+	controller.AbleUsers(ctx)
+
+	assert.Equal(t, http.StatusOK, recorder.Code)
+	resp := decodeBaseResp(t, recorder.Body.Bytes())
+	assert.Equal(t, 200, resp.Code)
+	assert.Equal(t, "启用用户成功", resp.Message)
+}
+
+func TestUserInfoController_DisableUsers_Success(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	ui := mocks.NewUserInfoServiceInterface(t)
+	controller := v1.NewUserInfoController(ui)
+
+	ui.On(
+		"DisableUsers",
+		mock.MatchedBy(func(req *request.AbleUsersRequest) bool {
+			return req != nil && assert.ObjectsAreEqual([]string{"u-1", "u-2"}, req.UuidList)
+		}),
+	).Return("禁用用户成功", constants.JsonBackRetSuccess).Once()
+
+	ctx, recorder := newUserInfoContext("/api/v1/user/disableUsers", `{"uuid_list":["u-1","u-2"]}`)
+	controller.DisableUsers(ctx)
+
+	assert.Equal(t, http.StatusOK, recorder.Code)
+	resp := decodeBaseResp(t, recorder.Body.Bytes())
+	assert.Equal(t, 200, resp.Code)
+	assert.Equal(t, "禁用用户成功", resp.Message)
+}
+
+func TestUserInfoController_DeleteUsers_Success(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	ui := mocks.NewUserInfoServiceInterface(t)
+	controller := v1.NewUserInfoController(ui)
+
+	ui.On(
+		"DeleteUsers",
+		mock.MatchedBy(func(req *request.AbleUsersRequest) bool {
+			return req != nil && assert.ObjectsAreEqual([]string{"u-1", "u-2"}, req.UuidList)
+		}),
+	).Return("删除用户成功", constants.JsonBackRetSuccess).Once()
+
+	ctx, recorder := newUserInfoContext("/api/v1/user/deleteUsers", `{"uuid_list":["u-1","u-2"]}`)
+	controller.DeleteUsers(ctx)
+
+	assert.Equal(t, http.StatusOK, recorder.Code)
+	resp := decodeBaseResp(t, recorder.Body.Bytes())
+	assert.Equal(t, 200, resp.Code)
+	assert.Equal(t, "删除用户成功", resp.Message)
+}
+
+func TestUserInfoController_SetAdmin_Success(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	ui := mocks.NewUserInfoServiceInterface(t)
+	controller := v1.NewUserInfoController(ui)
+
+	ui.On(
+		"SetAdmin",
+		mock.MatchedBy(func(req *request.AbleUsersRequest) bool {
+			return req != nil &&
+				req.IsAdmin == 1 &&
+				assert.ObjectsAreEqual([]string{"u-1", "u-2"}, req.UuidList)
+		}),
+	).Return("设置管理员成功", constants.JsonBackRetSuccess).Once()
+
+	ctx, recorder := newUserInfoContext("/api/v1/user/setAdmin", `{"uuid_list":["u-1","u-2"],"is_admin":1}`)
+	controller.SetAdmin(ctx)
+
+	assert.Equal(t, http.StatusOK, recorder.Code)
+	resp := decodeBaseResp(t, recorder.Body.Bytes())
+	assert.Equal(t, 200, resp.Code)
+	assert.Equal(t, "设置管理员成功", resp.Message)
 }

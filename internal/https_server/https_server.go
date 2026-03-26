@@ -54,6 +54,11 @@ func (a *App) registerRoutes() {
 	a.router.POST("/sendSmsCode", a.userInfoContoller.SendSmsCode)
 	a.router.POST("/user/updateUserInfo", a.userInfoContoller.UpdateUserInfo)
 	a.router.POST("/user/getUserInfo", a.userInfoContoller.GetUserInfo)
+	a.router.POST("/user/getUserInfoList", a.userInfoContoller.GetUserInfoList)
+	a.router.POST("/user/ableUsers", a.userInfoContoller.AbleUsers)
+	a.router.POST("/user/disableUsers", a.userInfoContoller.DisableUsers)
+	a.router.POST("/user/deleteUsers", a.userInfoContoller.DeleteUsers)
+	a.router.POST("/user/setAdmin", a.userInfoContoller.SetAdmin)
 	a.router.POST("/user/sendSmsCode", a.userInfoContoller.SendSmsCode)
 
 	a.router.POST("/group/createGroup", a.groupInfoController.CreateGroup)
@@ -64,6 +69,9 @@ func (a *App) registerRoutes() {
 	a.router.POST("/group/dismissGroup", a.groupInfoController.DismissGroup)
 	a.router.POST("/group/getGroupInfo", a.groupInfoController.GetGroupInfo)
 	a.router.POST("/group/updateGroupInfo", a.groupInfoController.UpdateGroupInfo)
+	a.router.POST("/group/getGroupInfoList", a.groupInfoController.GetGroupInfoList)
+	a.router.POST("/group/deleteGroups", a.groupInfoController.DeleteGroups)
+	a.router.POST("/group/setGroupsStatus", a.groupInfoController.SetGroupsStatus)
 	a.router.POST("/group/getGroupMemberList", a.groupInfoController.GetGroupMemberList)
 	a.router.POST("/group/removeGroupMembers", a.groupInfoController.RemoveGroupMembers)
 

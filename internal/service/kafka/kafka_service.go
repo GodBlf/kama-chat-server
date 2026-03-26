@@ -8,10 +8,29 @@ import (
 	"github.com/segmentio/kafka-go"
 )
 
+type KafkaServiceInterface interface {
+	CreateTopic()
+	KafkaClose()
+	GetChatReader() *kafka.Reader
+	GetChatWriter() *kafka.Writer
+	GetKafkaConn() *kafka.Conn
+}
 type KafkaService struct {
 	ChatWriter *kafka.Writer
 	ChatReader *kafka.Reader
 	KafkaConn  *kafka.Conn
+}
+
+func (k *KafkaService) GetChatReader() *kafka.Reader {
+	return k.ChatReader
+}
+
+func (k *KafkaService) GetChatWriter() *kafka.Writer {
+	return k.ChatWriter
+}
+func (k *KafkaService) GetKafkaConn() *kafka.Conn {
+	return k.KafkaConn
+
 }
 
 func NewKafkaService() *KafkaService {

@@ -19,6 +19,10 @@ type UserInfoControllerInterface interface {
 	UpdateUserInfo(c *gin.Context)
 	GetUserInfo(c *gin.Context)
 	GetUserInfoList(c *gin.Context)
+	AbleUsers(c *gin.Context)
+	DisableUsers(c *gin.Context)
+	DeleteUsers(c *gin.Context)
+	SetAdmin(c *gin.Context)
 }
 type UserInfoController struct {
 	userInfoService gorm.UserInfoServiceInterface
@@ -125,18 +129,6 @@ func (u *UserInfoController) GetUserInfoList(c *gin.Context) {
 }
 
 func (u *UserInfoController) AbleUsers(c *gin.Context) {
-	r := &request.AbleUsersRequest{}
-	err := c.BindJSON(r)
-	if err != nil {
-		zlog.Error(err.Error())
-		c.JSON(http.StatusOK, gin.H{
-			"code":    500,
-			"message": constants.SYSTEM_ERROR,
-		})
-		return
-	}
-}
-func (u *UserInfoController) DisAbleUsers(c *gin.Context) {
 	req := &request.AbleUsersRequest{}
 	err := c.BindJSON(req)
 	if err != nil {
@@ -147,5 +139,51 @@ func (u *UserInfoController) DisAbleUsers(c *gin.Context) {
 		})
 		return
 	}
-	panic("未实现")
+	info, code := u.userInfoService.AbleUsers(req)
+	JsonBack(c, info, code, nil)
+}
+
+func (u *UserInfoController) DisableUsers(c *gin.Context) {
+	req := &request.AbleUsersRequest{}
+	err := c.BindJSON(req)
+	if err != nil {
+		zlog.Error(err.Error())
+		c.JSON(http.StatusOK, gin.H{
+			"code":    500,
+			"message": constants.SYSTEM_ERROR,
+		})
+		return
+	}
+	info, code := u.userInfoService.DisableUsers(req)
+	JsonBack(c, info, code, nil)
+}
+
+func (u *UserInfoController) DeleteUsers(c *gin.Context) {
+	req := &request.AbleUsersRequest{}
+	err := c.BindJSON(req)
+	if err != nil {
+		zlog.Error(err.Error())
+		c.JSON(http.StatusOK, gin.H{
+			"code":    500,
+			"message": constants.SYSTEM_ERROR,
+		})
+		return
+	}
+	info, code := u.userInfoService.DeleteUsers(req)
+	JsonBack(c, info, code, nil)
+}
+
+func (u *UserInfoController) SetAdmin(c *gin.Context) {
+	req := &request.AbleUsersRequest{}
+	err := c.BindJSON(req)
+	if err != nil {
+		zlog.Error(err.Error())
+		c.JSON(http.StatusOK, gin.H{
+			"code":    500,
+			"message": constants.SYSTEM_ERROR,
+		})
+		return
+	}
+	info, code := u.userInfoService.SetAdmin(req)
+	JsonBack(c, info, code, nil)
 }

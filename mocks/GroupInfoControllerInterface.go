@@ -86,6 +86,39 @@ func (_c *GroupInfoControllerInterface_CreateGroup_Call) RunAndReturn(run func(*
 	return _c
 }
 
+// DeleteGroups provides a mock function with given fields: c
+func (_m *GroupInfoControllerInterface) DeleteGroups(c *gin.Context) {
+	_m.Called(c)
+}
+
+// GroupInfoControllerInterface_DeleteGroups_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DeleteGroups'
+type GroupInfoControllerInterface_DeleteGroups_Call struct {
+	*mock.Call
+}
+
+// DeleteGroups is a helper method to define mock.On call
+//   - c *gin.Context
+func (_e *GroupInfoControllerInterface_Expecter) DeleteGroups(c interface{}) *GroupInfoControllerInterface_DeleteGroups_Call {
+	return &GroupInfoControllerInterface_DeleteGroups_Call{Call: _e.mock.On("DeleteGroups", c)}
+}
+
+func (_c *GroupInfoControllerInterface_DeleteGroups_Call) Run(run func(c *gin.Context)) *GroupInfoControllerInterface_DeleteGroups_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*gin.Context))
+	})
+	return _c
+}
+
+func (_c *GroupInfoControllerInterface_DeleteGroups_Call) Return() *GroupInfoControllerInterface_DeleteGroups_Call {
+	_c.Call.Return()
+	return _c
+}
+
+func (_c *GroupInfoControllerInterface_DeleteGroups_Call) RunAndReturn(run func(*gin.Context)) *GroupInfoControllerInterface_DeleteGroups_Call {
+	_c.Run(run)
+	return _c
+}
+
 // DismissGroup provides a mock function with given fields: c
 func (_m *GroupInfoControllerInterface) DismissGroup(c *gin.Context) {
 	_m.Called(c)
@@ -181,6 +214,39 @@ func (_c *GroupInfoControllerInterface_GetGroupInfo_Call) Return() *GroupInfoCon
 }
 
 func (_c *GroupInfoControllerInterface_GetGroupInfo_Call) RunAndReturn(run func(*gin.Context)) *GroupInfoControllerInterface_GetGroupInfo_Call {
+	_c.Run(run)
+	return _c
+}
+
+// GetGroupInfoList provides a mock function with given fields: c
+func (_m *GroupInfoControllerInterface) GetGroupInfoList(c *gin.Context) {
+	_m.Called(c)
+}
+
+// GroupInfoControllerInterface_GetGroupInfoList_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetGroupInfoList'
+type GroupInfoControllerInterface_GetGroupInfoList_Call struct {
+	*mock.Call
+}
+
+// GetGroupInfoList is a helper method to define mock.On call
+//   - c *gin.Context
+func (_e *GroupInfoControllerInterface_Expecter) GetGroupInfoList(c interface{}) *GroupInfoControllerInterface_GetGroupInfoList_Call {
+	return &GroupInfoControllerInterface_GetGroupInfoList_Call{Call: _e.mock.On("GetGroupInfoList", c)}
+}
+
+func (_c *GroupInfoControllerInterface_GetGroupInfoList_Call) Run(run func(c *gin.Context)) *GroupInfoControllerInterface_GetGroupInfoList_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*gin.Context))
+	})
+	return _c
+}
+
+func (_c *GroupInfoControllerInterface_GetGroupInfoList_Call) Return() *GroupInfoControllerInterface_GetGroupInfoList_Call {
+	_c.Call.Return()
+	return _c
+}
+
+func (_c *GroupInfoControllerInterface_GetGroupInfoList_Call) RunAndReturn(run func(*gin.Context)) *GroupInfoControllerInterface_GetGroupInfoList_Call {
 	_c.Run(run)
 	return _c
 }
@@ -313,6 +379,39 @@ func (_c *GroupInfoControllerInterface_RemoveGroupMembers_Call) Return() *GroupI
 }
 
 func (_c *GroupInfoControllerInterface_RemoveGroupMembers_Call) RunAndReturn(run func(*gin.Context)) *GroupInfoControllerInterface_RemoveGroupMembers_Call {
+	_c.Run(run)
+	return _c
+}
+
+// SetGroupsStatus provides a mock function with given fields: c
+func (_m *GroupInfoControllerInterface) SetGroupsStatus(c *gin.Context) {
+	_m.Called(c)
+}
+
+// GroupInfoControllerInterface_SetGroupsStatus_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SetGroupsStatus'
+type GroupInfoControllerInterface_SetGroupsStatus_Call struct {
+	*mock.Call
+}
+
+// SetGroupsStatus is a helper method to define mock.On call
+//   - c *gin.Context
+func (_e *GroupInfoControllerInterface_Expecter) SetGroupsStatus(c interface{}) *GroupInfoControllerInterface_SetGroupsStatus_Call {
+	return &GroupInfoControllerInterface_SetGroupsStatus_Call{Call: _e.mock.On("SetGroupsStatus", c)}
+}
+
+func (_c *GroupInfoControllerInterface_SetGroupsStatus_Call) Run(run func(c *gin.Context)) *GroupInfoControllerInterface_SetGroupsStatus_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*gin.Context))
+	})
+	return _c
+}
+
+func (_c *GroupInfoControllerInterface_SetGroupsStatus_Call) Return() *GroupInfoControllerInterface_SetGroupsStatus_Call {
+	_c.Call.Return()
+	return _c
+}
+
+func (_c *GroupInfoControllerInterface_SetGroupsStatus_Call) RunAndReturn(run func(*gin.Context)) *GroupInfoControllerInterface_SetGroupsStatus_Call {
 	_c.Run(run)
 	return _c
 }

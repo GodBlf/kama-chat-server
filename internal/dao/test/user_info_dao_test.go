@@ -27,6 +27,15 @@ func newUserInfoDaoWithSQLite(t *testing.T) (*dao.UserInfoDao, *gorm.DB) {
 	err = db.AutoMigrate(&model.UserInfo{})
 	require.NoError(t, err)
 
+	err = db.AutoMigrate(&model.Session{})
+	require.NoError(t, err)
+
+	err = db.AutoMigrate(&model.UserContact{})
+	require.NoError(t, err)
+
+	err = db.AutoMigrate(&model.ContactApply{})
+	require.NoError(t, err)
+
 	return dao.NewUserInfoDao(db, nil), db
 }
 

@@ -20,6 +20,10 @@ type UserInfoServiceInterface interface {
 	GetUserInfo(uuid string) (string, *respond.GetUserInfoRespond, int)
 	GetUserInfoList(req *request.GetUserInfoListRequest) (string, []*respond.GetUserListRespond, int)
 	VerificationCode(telephone string) (string, int)
+	AbleUsers(req *request.AbleUsersRequest) (string, int)
+	DisableUsers(req *request.AbleUsersRequest) (string, int)
+	DeleteUsers(req *request.AbleUsersRequest) (string, int)
+	SetAdmin(req *request.AbleUsersRequest) (string, int)
 }
 
 type UserInfoService struct {
@@ -91,4 +95,16 @@ func (u *UserInfoService) GetUserInfoList(req *request.GetUserInfoListRequest) (
 
 func (u *UserInfoService) AbleUsers(req *request.AbleUsersRequest) (string, int) {
 	return u.userInfoDao.AbleUsers(req.UuidList)
+}
+
+func (u *UserInfoService) DisableUsers(req *request.AbleUsersRequest) (string, int) {
+	return u.userInfoDao.DisableUsers(req.UuidList)
+}
+
+func (u *UserInfoService) DeleteUsers(req *request.AbleUsersRequest) (string, int) {
+	return u.userInfoDao.DeleteUsers(req.UuidList)
+}
+
+func (u *UserInfoService) SetAdmin(req *request.AbleUsersRequest) (string, int) {
+	return u.userInfoDao.SetAdmin(req.UuidList, req.IsAdmin)
 }

@@ -8,6 +8,11 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
+func TestNewRedisDao(t *testing.T) {
+	redisDao := dao.NewRedisDao()
+	assert.NotNil(t, redisDao)
+}
+
 func TestRedis(t *testing.T) {
 	client := dao.NewRedisClient()
 	ctx := context.Background()

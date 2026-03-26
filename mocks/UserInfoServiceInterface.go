@@ -24,6 +24,174 @@ func (_m *UserInfoServiceInterface) EXPECT() *UserInfoServiceInterface_Expecter 
 	return &UserInfoServiceInterface_Expecter{mock: &_m.Mock}
 }
 
+// AbleUsers provides a mock function with given fields: req
+func (_m *UserInfoServiceInterface) AbleUsers(req *request.AbleUsersRequest) (string, int) {
+	ret := _m.Called(req)
+
+	if len(ret) == 0 {
+		panic("no return value specified for AbleUsers")
+	}
+
+	var r0 string
+	var r1 int
+	if rf, ok := ret.Get(0).(func(*request.AbleUsersRequest) (string, int)); ok {
+		return rf(req)
+	}
+	if rf, ok := ret.Get(0).(func(*request.AbleUsersRequest) string); ok {
+		r0 = rf(req)
+	} else {
+		r0 = ret.Get(0).(string)
+	}
+
+	if rf, ok := ret.Get(1).(func(*request.AbleUsersRequest) int); ok {
+		r1 = rf(req)
+	} else {
+		r1 = ret.Get(1).(int)
+	}
+
+	return r0, r1
+}
+
+// UserInfoServiceInterface_AbleUsers_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'AbleUsers'
+type UserInfoServiceInterface_AbleUsers_Call struct {
+	*mock.Call
+}
+
+// AbleUsers is a helper method to define mock.On call
+//   - req *request.AbleUsersRequest
+func (_e *UserInfoServiceInterface_Expecter) AbleUsers(req interface{}) *UserInfoServiceInterface_AbleUsers_Call {
+	return &UserInfoServiceInterface_AbleUsers_Call{Call: _e.mock.On("AbleUsers", req)}
+}
+
+func (_c *UserInfoServiceInterface_AbleUsers_Call) Run(run func(req *request.AbleUsersRequest)) *UserInfoServiceInterface_AbleUsers_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*request.AbleUsersRequest))
+	})
+	return _c
+}
+
+func (_c *UserInfoServiceInterface_AbleUsers_Call) Return(_a0 string, _a1 int) *UserInfoServiceInterface_AbleUsers_Call {
+	_c.Call.Return(_a0, _a1)
+	return _c
+}
+
+func (_c *UserInfoServiceInterface_AbleUsers_Call) RunAndReturn(run func(*request.AbleUsersRequest) (string, int)) *UserInfoServiceInterface_AbleUsers_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// DeleteUsers provides a mock function with given fields: req
+func (_m *UserInfoServiceInterface) DeleteUsers(req *request.AbleUsersRequest) (string, int) {
+	ret := _m.Called(req)
+
+	if len(ret) == 0 {
+		panic("no return value specified for DeleteUsers")
+	}
+
+	var r0 string
+	var r1 int
+	if rf, ok := ret.Get(0).(func(*request.AbleUsersRequest) (string, int)); ok {
+		return rf(req)
+	}
+	if rf, ok := ret.Get(0).(func(*request.AbleUsersRequest) string); ok {
+		r0 = rf(req)
+	} else {
+		r0 = ret.Get(0).(string)
+	}
+
+	if rf, ok := ret.Get(1).(func(*request.AbleUsersRequest) int); ok {
+		r1 = rf(req)
+	} else {
+		r1 = ret.Get(1).(int)
+	}
+
+	return r0, r1
+}
+
+// UserInfoServiceInterface_DeleteUsers_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DeleteUsers'
+type UserInfoServiceInterface_DeleteUsers_Call struct {
+	*mock.Call
+}
+
+// DeleteUsers is a helper method to define mock.On call
+//   - req *request.AbleUsersRequest
+func (_e *UserInfoServiceInterface_Expecter) DeleteUsers(req interface{}) *UserInfoServiceInterface_DeleteUsers_Call {
+	return &UserInfoServiceInterface_DeleteUsers_Call{Call: _e.mock.On("DeleteUsers", req)}
+}
+
+func (_c *UserInfoServiceInterface_DeleteUsers_Call) Run(run func(req *request.AbleUsersRequest)) *UserInfoServiceInterface_DeleteUsers_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*request.AbleUsersRequest))
+	})
+	return _c
+}
+
+func (_c *UserInfoServiceInterface_DeleteUsers_Call) Return(_a0 string, _a1 int) *UserInfoServiceInterface_DeleteUsers_Call {
+	_c.Call.Return(_a0, _a1)
+	return _c
+}
+
+func (_c *UserInfoServiceInterface_DeleteUsers_Call) RunAndReturn(run func(*request.AbleUsersRequest) (string, int)) *UserInfoServiceInterface_DeleteUsers_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// DisableUsers provides a mock function with given fields: req
+func (_m *UserInfoServiceInterface) DisableUsers(req *request.AbleUsersRequest) (string, int) {
+	ret := _m.Called(req)
+
+	if len(ret) == 0 {
+		panic("no return value specified for DisableUsers")
+	}
+
+	var r0 string
+	var r1 int
+	if rf, ok := ret.Get(0).(func(*request.AbleUsersRequest) (string, int)); ok {
+		return rf(req)
+	}
+	if rf, ok := ret.Get(0).(func(*request.AbleUsersRequest) string); ok {
+		r0 = rf(req)
+	} else {
+		r0 = ret.Get(0).(string)
+	}
+
+	if rf, ok := ret.Get(1).(func(*request.AbleUsersRequest) int); ok {
+		r1 = rf(req)
+	} else {
+		r1 = ret.Get(1).(int)
+	}
+
+	return r0, r1
+}
+
+// UserInfoServiceInterface_DisableUsers_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DisableUsers'
+type UserInfoServiceInterface_DisableUsers_Call struct {
+	*mock.Call
+}
+
+// DisableUsers is a helper method to define mock.On call
+//   - req *request.AbleUsersRequest
+func (_e *UserInfoServiceInterface_Expecter) DisableUsers(req interface{}) *UserInfoServiceInterface_DisableUsers_Call {
+	return &UserInfoServiceInterface_DisableUsers_Call{Call: _e.mock.On("DisableUsers", req)}
+}
+
+func (_c *UserInfoServiceInterface_DisableUsers_Call) Run(run func(req *request.AbleUsersRequest)) *UserInfoServiceInterface_DisableUsers_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*request.AbleUsersRequest))
+	})
+	return _c
+}
+
+func (_c *UserInfoServiceInterface_DisableUsers_Call) Return(_a0 string, _a1 int) *UserInfoServiceInterface_DisableUsers_Call {
+	_c.Call.Return(_a0, _a1)
+	return _c
+}
+
+func (_c *UserInfoServiceInterface_DisableUsers_Call) RunAndReturn(run func(*request.AbleUsersRequest) (string, int)) *UserInfoServiceInterface_DisableUsers_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // GetUserInfo provides a mock function with given fields: uuid
 func (_m *UserInfoServiceInterface) GetUserInfo(uuid string) (string, *respond.GetUserInfoRespond, int) {
 	ret := _m.Called(uuid)
@@ -337,6 +505,62 @@ func (_c *UserInfoServiceInterface_SendSmsCode_Call) Return(_a0 string, _a1 int)
 }
 
 func (_c *UserInfoServiceInterface_SendSmsCode_Call) RunAndReturn(run func(string) (string, int)) *UserInfoServiceInterface_SendSmsCode_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SetAdmin provides a mock function with given fields: req
+func (_m *UserInfoServiceInterface) SetAdmin(req *request.AbleUsersRequest) (string, int) {
+	ret := _m.Called(req)
+
+	if len(ret) == 0 {
+		panic("no return value specified for SetAdmin")
+	}
+
+	var r0 string
+	var r1 int
+	if rf, ok := ret.Get(0).(func(*request.AbleUsersRequest) (string, int)); ok {
+		return rf(req)
+	}
+	if rf, ok := ret.Get(0).(func(*request.AbleUsersRequest) string); ok {
+		r0 = rf(req)
+	} else {
+		r0 = ret.Get(0).(string)
+	}
+
+	if rf, ok := ret.Get(1).(func(*request.AbleUsersRequest) int); ok {
+		r1 = rf(req)
+	} else {
+		r1 = ret.Get(1).(int)
+	}
+
+	return r0, r1
+}
+
+// UserInfoServiceInterface_SetAdmin_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SetAdmin'
+type UserInfoServiceInterface_SetAdmin_Call struct {
+	*mock.Call
+}
+
+// SetAdmin is a helper method to define mock.On call
+//   - req *request.AbleUsersRequest
+func (_e *UserInfoServiceInterface_Expecter) SetAdmin(req interface{}) *UserInfoServiceInterface_SetAdmin_Call {
+	return &UserInfoServiceInterface_SetAdmin_Call{Call: _e.mock.On("SetAdmin", req)}
+}
+
+func (_c *UserInfoServiceInterface_SetAdmin_Call) Run(run func(req *request.AbleUsersRequest)) *UserInfoServiceInterface_SetAdmin_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*request.AbleUsersRequest))
+	})
+	return _c
+}
+
+func (_c *UserInfoServiceInterface_SetAdmin_Call) Return(_a0 string, _a1 int) *UserInfoServiceInterface_SetAdmin_Call {
+	_c.Call.Return(_a0, _a1)
+	return _c
+}
+
+func (_c *UserInfoServiceInterface_SetAdmin_Call) RunAndReturn(run func(*request.AbleUsersRequest) (string, int)) *UserInfoServiceInterface_SetAdmin_Call {
 	_c.Call.Return(run)
 	return _c
 }

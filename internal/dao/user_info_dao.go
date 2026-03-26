@@ -30,6 +30,9 @@ type UserInfoDaoInterface interface {
 	CreateUser(req *request.RegisterRequest) (string, *respond.RegisterRespond, int)
 	GetUserInfoList(req *request.GetUserInfoListRequest) (string, []*respond.GetUserListRespond, int)
 	AbleUsers(uuidList []string) (string, int)
+	DisableUsers(uuidList []string) (string, int)
+	DeleteUsers(uuidList []string) (string, int)
+	SetAdmin(uuidList []string, isAdmin int8) (string, int)
 }
 
 type UserInfoDao struct {
@@ -245,6 +248,150 @@ func (c *UserInfoDao) AbleUsers(uuidList []string) (string, int) {
 
 }
 
-func (c *UserInfoDao) DisableUsers(uuidlist []string) (string, int) {
-	panic("implement me")
+func (c *UserInfoDao) DisableUsers(uuidList []string) (string, int) {
+	err := c.gormDB.Transaction(func(tx *gorm.DB) error {
+		users := make([]*model.UserInfo, 0)
+		if err := tx.Model(&model.UserInfo{}).Where("uuid IN ?", uuidList).Find(&users).Error; err != nil {
+			return err
+		}
+
+		for _, user := range users {
+			user.Status = user_status_enum.DISABLE
+			if err := tx.Save(user).Error; err != nil {
+				return err
+			}
+			sessions := make([]*model.Session, 0)
+			if err := tx.Where("send_id = ? OR receive_id = ?", user.Uuid, user.Uuid).Find(&sessions).Error; err != nil {
+				return err
+			}
+			for _, session := range sessions {
+				session.DeletedAt = gorm.DeletedAt{
+					Time:  time.Now(),
+					Valid: true,
+				}
+				if err := tx.Save(session).Error; err != nil {
+					return err
+				}
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		zlog.Error(err.Error())
+		return constants.SYSTEM_ERROR, -1
+	}
+
+	//todo:redis删除用户相关的key
+
+	// 删除所有"contact_user_list"开头的key
+	//if err := myredis.DelKeysWithPrefix("contact_user_list"); err != nil {
+	//	zlog.Error(err.Error())
+	//}
+	return "禁用用户成功", 0
+}
+
+func (c *UserInfoDao) DeleteUsers(uuidList []string) (string, int) {
+	err := c.gormDB.Transaction(func(tx *gorm.DB) error {
+		users := make([]*model.UserInfo, 0)
+		if err := tx.Model(&model.UserInfo{}).Where("uuid IN ?", uuidList).Find(&users).Error; err != nil {
+			return err
+		}
+		for _, user := range users {
+			user.DeletedAt = gorm.DeletedAt{
+				Time:  time.Now(),
+				Valid: true,
+			}
+			if err := tx.Save(user).Error; err != nil {
+				return err
+			}
+
+			sessions := make([]*model.Session, 0)
+			if err := tx.Where("send_id = ? OR receive_id = ?", user.Uuid, user.Uuid).Find(&sessions).Error; err != nil {
+				return err
+			}
+			for _, session := range sessions {
+				session.DeletedAt = gorm.DeletedAt{
+					Time:  time.Now(),
+					Valid: true,
+				}
+				if err := tx.Save(session).Error; err != nil {
+					return err
+				}
+			}
+
+			contacts := make([]*model.UserContact, 0)
+			if err := tx.Where("user_id = ? OR contact_id = ?", user.Uuid, user.Uuid).Find(&contacts).Error; err != nil {
+				return err
+			}
+			for _, contact := range contacts {
+				contact.DeletedAt = gorm.DeletedAt{
+					Time:  time.Now(),
+					Valid: true,
+				}
+				if err := tx.Save(contact).Error; err != nil {
+					return err
+				}
+			}
+
+			applies := make([]*model.ContactApply, 0)
+			if err := tx.Where("user_id = ? OR contact_id = ?", user.Uuid, user.Uuid).Find(&applies).Error; err != nil {
+				return err
+			}
+			for _, apply := range applies {
+				apply.DeletedAt = gorm.DeletedAt{
+					Time:  time.Now(),
+					Valid: true,
+				}
+				if err := tx.Save(apply).Error; err != nil {
+					return err
+				}
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		zlog.Error(err.Error())
+		return constants.SYSTEM_ERROR, -1
+	}
+	return "删除用户成功", 0
+}
+
+func (u *UserInfoDao) GetUserInfo(uuid string) (string, *respond.GetUserInfoRespond, int) {
+	user := &model.UserInfo{}
+	err := u.gormDB.Where("uuid = ?", uuid).First(user).Error
+	if err != nil {
+		zlog.Error(err.Error())
+		return constants.SYSTEM_ERROR, nil, -1
+	}
+	res := &respond.GetUserInfoRespond{
+		Uuid:      user.Uuid,
+		Telephone: user.Telephone,
+		Nickname:  user.Nickname,
+		Avatar:    user.Avatar,
+		Birthday:  user.Birthday,
+		Email:     user.Email,
+		Gender:    user.Gender,
+		Signature: user.Signature,
+		CreatedAt: user.CreatedAt.Format("2006-01-02 15:04:05"),
+		IsAdmin:   user.IsAdmin,
+		Status:    user.Status,
+	}
+	return "获取用户信息成功", res, 0
+}
+
+func (u *UserInfoDao) SetAdmin(uuidList []string, isAdmin int8) (string, int) {
+	users := make([]*model.UserInfo, 0)
+	err := u.gormDB.Where("uuid IN ?", uuidList).Find(&users).Error
+	if err != nil {
+		zlog.Error(err.Error())
+		return constants.SYSTEM_ERROR, -1
+	}
+	for _, user := range users {
+		user.IsAdmin = isAdmin
+		if err := u.gormDB.Save(user).Error; err != nil {
+			zlog.Error(err.Error())
+			return constants.SYSTEM_ERROR, -1
+		}
+	}
+	return "设置管理员成功", 0
 }

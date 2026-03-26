@@ -20,6 +20,105 @@ func (_m *UserInfoControllerInterface) EXPECT() *UserInfoControllerInterface_Exp
 	return &UserInfoControllerInterface_Expecter{mock: &_m.Mock}
 }
 
+// AbleUsers provides a mock function with given fields: c
+func (_m *UserInfoControllerInterface) AbleUsers(c *gin.Context) {
+	_m.Called(c)
+}
+
+// UserInfoControllerInterface_AbleUsers_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'AbleUsers'
+type UserInfoControllerInterface_AbleUsers_Call struct {
+	*mock.Call
+}
+
+// AbleUsers is a helper method to define mock.On call
+//   - c *gin.Context
+func (_e *UserInfoControllerInterface_Expecter) AbleUsers(c interface{}) *UserInfoControllerInterface_AbleUsers_Call {
+	return &UserInfoControllerInterface_AbleUsers_Call{Call: _e.mock.On("AbleUsers", c)}
+}
+
+func (_c *UserInfoControllerInterface_AbleUsers_Call) Run(run func(c *gin.Context)) *UserInfoControllerInterface_AbleUsers_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*gin.Context))
+	})
+	return _c
+}
+
+func (_c *UserInfoControllerInterface_AbleUsers_Call) Return() *UserInfoControllerInterface_AbleUsers_Call {
+	_c.Call.Return()
+	return _c
+}
+
+func (_c *UserInfoControllerInterface_AbleUsers_Call) RunAndReturn(run func(*gin.Context)) *UserInfoControllerInterface_AbleUsers_Call {
+	_c.Run(run)
+	return _c
+}
+
+// DeleteUsers provides a mock function with given fields: c
+func (_m *UserInfoControllerInterface) DeleteUsers(c *gin.Context) {
+	_m.Called(c)
+}
+
+// UserInfoControllerInterface_DeleteUsers_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DeleteUsers'
+type UserInfoControllerInterface_DeleteUsers_Call struct {
+	*mock.Call
+}
+
+// DeleteUsers is a helper method to define mock.On call
+//   - c *gin.Context
+func (_e *UserInfoControllerInterface_Expecter) DeleteUsers(c interface{}) *UserInfoControllerInterface_DeleteUsers_Call {
+	return &UserInfoControllerInterface_DeleteUsers_Call{Call: _e.mock.On("DeleteUsers", c)}
+}
+
+func (_c *UserInfoControllerInterface_DeleteUsers_Call) Run(run func(c *gin.Context)) *UserInfoControllerInterface_DeleteUsers_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*gin.Context))
+	})
+	return _c
+}
+
+func (_c *UserInfoControllerInterface_DeleteUsers_Call) Return() *UserInfoControllerInterface_DeleteUsers_Call {
+	_c.Call.Return()
+	return _c
+}
+
+func (_c *UserInfoControllerInterface_DeleteUsers_Call) RunAndReturn(run func(*gin.Context)) *UserInfoControllerInterface_DeleteUsers_Call {
+	_c.Run(run)
+	return _c
+}
+
+// DisableUsers provides a mock function with given fields: c
+func (_m *UserInfoControllerInterface) DisableUsers(c *gin.Context) {
+	_m.Called(c)
+}
+
+// UserInfoControllerInterface_DisableUsers_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DisableUsers'
+type UserInfoControllerInterface_DisableUsers_Call struct {
+	*mock.Call
+}
+
+// DisableUsers is a helper method to define mock.On call
+//   - c *gin.Context
+func (_e *UserInfoControllerInterface_Expecter) DisableUsers(c interface{}) *UserInfoControllerInterface_DisableUsers_Call {
+	return &UserInfoControllerInterface_DisableUsers_Call{Call: _e.mock.On("DisableUsers", c)}
+}
+
+func (_c *UserInfoControllerInterface_DisableUsers_Call) Run(run func(c *gin.Context)) *UserInfoControllerInterface_DisableUsers_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*gin.Context))
+	})
+	return _c
+}
+
+func (_c *UserInfoControllerInterface_DisableUsers_Call) Return() *UserInfoControllerInterface_DisableUsers_Call {
+	_c.Call.Return()
+	return _c
+}
+
+func (_c *UserInfoControllerInterface_DisableUsers_Call) RunAndReturn(run func(*gin.Context)) *UserInfoControllerInterface_DisableUsers_Call {
+	_c.Run(run)
+	return _c
+}
+
 // GetUserInfo provides a mock function with given fields: c
 func (_m *UserInfoControllerInterface) GetUserInfo(c *gin.Context) {
 	_m.Called(c)
@@ -181,6 +280,39 @@ func (_c *UserInfoControllerInterface_SendSmsCode_Call) Return() *UserInfoContro
 }
 
 func (_c *UserInfoControllerInterface_SendSmsCode_Call) RunAndReturn(run func(*gin.Context)) *UserInfoControllerInterface_SendSmsCode_Call {
+	_c.Run(run)
+	return _c
+}
+
+// SetAdmin provides a mock function with given fields: c
+func (_m *UserInfoControllerInterface) SetAdmin(c *gin.Context) {
+	_m.Called(c)
+}
+
+// UserInfoControllerInterface_SetAdmin_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SetAdmin'
+type UserInfoControllerInterface_SetAdmin_Call struct {
+	*mock.Call
+}
+
+// SetAdmin is a helper method to define mock.On call
+//   - c *gin.Context
+func (_e *UserInfoControllerInterface_Expecter) SetAdmin(c interface{}) *UserInfoControllerInterface_SetAdmin_Call {
+	return &UserInfoControllerInterface_SetAdmin_Call{Call: _e.mock.On("SetAdmin", c)}
+}
+
+func (_c *UserInfoControllerInterface_SetAdmin_Call) Run(run func(c *gin.Context)) *UserInfoControllerInterface_SetAdmin_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*gin.Context))
+	})
+	return _c
+}
+
+func (_c *UserInfoControllerInterface_SetAdmin_Call) Return() *UserInfoControllerInterface_SetAdmin_Call {
+	_c.Call.Return()
+	return _c
+}
+
+func (_c *UserInfoControllerInterface_SetAdmin_Call) RunAndReturn(run func(*gin.Context)) *UserInfoControllerInterface_SetAdmin_Call {
 	_c.Run(run)
 	return _c
 }

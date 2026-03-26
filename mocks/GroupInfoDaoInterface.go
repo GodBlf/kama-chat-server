@@ -141,6 +141,62 @@ func (_c *GroupInfoDaoInterface_CreateGroup_Call) RunAndReturn(run func(*request
 	return _c
 }
 
+// DeleteGroups provides a mock function with given fields: uuidList
+func (_m *GroupInfoDaoInterface) DeleteGroups(uuidList []string) (string, int) {
+	ret := _m.Called(uuidList)
+
+	if len(ret) == 0 {
+		panic("no return value specified for DeleteGroups")
+	}
+
+	var r0 string
+	var r1 int
+	if rf, ok := ret.Get(0).(func([]string) (string, int)); ok {
+		return rf(uuidList)
+	}
+	if rf, ok := ret.Get(0).(func([]string) string); ok {
+		r0 = rf(uuidList)
+	} else {
+		r0 = ret.Get(0).(string)
+	}
+
+	if rf, ok := ret.Get(1).(func([]string) int); ok {
+		r1 = rf(uuidList)
+	} else {
+		r1 = ret.Get(1).(int)
+	}
+
+	return r0, r1
+}
+
+// GroupInfoDaoInterface_DeleteGroups_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DeleteGroups'
+type GroupInfoDaoInterface_DeleteGroups_Call struct {
+	*mock.Call
+}
+
+// DeleteGroups is a helper method to define mock.On call
+//   - uuidList []string
+func (_e *GroupInfoDaoInterface_Expecter) DeleteGroups(uuidList interface{}) *GroupInfoDaoInterface_DeleteGroups_Call {
+	return &GroupInfoDaoInterface_DeleteGroups_Call{Call: _e.mock.On("DeleteGroups", uuidList)}
+}
+
+func (_c *GroupInfoDaoInterface_DeleteGroups_Call) Run(run func(uuidList []string)) *GroupInfoDaoInterface_DeleteGroups_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].([]string))
+	})
+	return _c
+}
+
+func (_c *GroupInfoDaoInterface_DeleteGroups_Call) Return(_a0 string, _a1 int) *GroupInfoDaoInterface_DeleteGroups_Call {
+	_c.Call.Return(_a0, _a1)
+	return _c
+}
+
+func (_c *GroupInfoDaoInterface_DeleteGroups_Call) RunAndReturn(run func([]string) (string, int)) *GroupInfoDaoInterface_DeleteGroups_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // DismissGroup provides a mock function with given fields: req
 func (_m *GroupInfoDaoInterface) DismissGroup(req *request.DismissGroupRequest) (string, int) {
 	ret := _m.Called(req)
@@ -314,6 +370,70 @@ func (_c *GroupInfoDaoInterface_GetGroupInfo_Call) Return(_a0 string, _a1 *respo
 }
 
 func (_c *GroupInfoDaoInterface_GetGroupInfo_Call) RunAndReturn(run func(string) (string, *respond.GetGroupInfoRespond, int)) *GroupInfoDaoInterface_GetGroupInfo_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetGroupInfoList provides a mock function with no fields
+func (_m *GroupInfoDaoInterface) GetGroupInfoList() (string, []respond.GetGroupListRespond, int) {
+	ret := _m.Called()
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetGroupInfoList")
+	}
+
+	var r0 string
+	var r1 []respond.GetGroupListRespond
+	var r2 int
+	if rf, ok := ret.Get(0).(func() (string, []respond.GetGroupListRespond, int)); ok {
+		return rf()
+	}
+	if rf, ok := ret.Get(0).(func() string); ok {
+		r0 = rf()
+	} else {
+		r0 = ret.Get(0).(string)
+	}
+
+	if rf, ok := ret.Get(1).(func() []respond.GetGroupListRespond); ok {
+		r1 = rf()
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).([]respond.GetGroupListRespond)
+		}
+	}
+
+	if rf, ok := ret.Get(2).(func() int); ok {
+		r2 = rf()
+	} else {
+		r2 = ret.Get(2).(int)
+	}
+
+	return r0, r1, r2
+}
+
+// GroupInfoDaoInterface_GetGroupInfoList_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetGroupInfoList'
+type GroupInfoDaoInterface_GetGroupInfoList_Call struct {
+	*mock.Call
+}
+
+// GetGroupInfoList is a helper method to define mock.On call
+func (_e *GroupInfoDaoInterface_Expecter) GetGroupInfoList() *GroupInfoDaoInterface_GetGroupInfoList_Call {
+	return &GroupInfoDaoInterface_GetGroupInfoList_Call{Call: _e.mock.On("GetGroupInfoList")}
+}
+
+func (_c *GroupInfoDaoInterface_GetGroupInfoList_Call) Run(run func()) *GroupInfoDaoInterface_GetGroupInfoList_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run()
+	})
+	return _c
+}
+
+func (_c *GroupInfoDaoInterface_GetGroupInfoList_Call) Return(_a0 string, _a1 []respond.GetGroupListRespond, _a2 int) *GroupInfoDaoInterface_GetGroupInfoList_Call {
+	_c.Call.Return(_a0, _a1, _a2)
+	return _c
+}
+
+func (_c *GroupInfoDaoInterface_GetGroupInfoList_Call) RunAndReturn(run func() (string, []respond.GetGroupListRespond, int)) *GroupInfoDaoInterface_GetGroupInfoList_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -500,6 +620,119 @@ func (_c *GroupInfoDaoInterface_LoadMyGroup_Call) Return(_a0 string, _a1 []respo
 }
 
 func (_c *GroupInfoDaoInterface_LoadMyGroup_Call) RunAndReturn(run func(string) (string, []respond.LoadMyGroupRespond, int)) *GroupInfoDaoInterface_LoadMyGroup_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// RemoveGroupMembers provides a mock function with given fields: req
+func (_m *GroupInfoDaoInterface) RemoveGroupMembers(req *request.RemoveGroupMembersRequest) (string, int) {
+	ret := _m.Called(req)
+
+	if len(ret) == 0 {
+		panic("no return value specified for RemoveGroupMembers")
+	}
+
+	var r0 string
+	var r1 int
+	if rf, ok := ret.Get(0).(func(*request.RemoveGroupMembersRequest) (string, int)); ok {
+		return rf(req)
+	}
+	if rf, ok := ret.Get(0).(func(*request.RemoveGroupMembersRequest) string); ok {
+		r0 = rf(req)
+	} else {
+		r0 = ret.Get(0).(string)
+	}
+
+	if rf, ok := ret.Get(1).(func(*request.RemoveGroupMembersRequest) int); ok {
+		r1 = rf(req)
+	} else {
+		r1 = ret.Get(1).(int)
+	}
+
+	return r0, r1
+}
+
+// GroupInfoDaoInterface_RemoveGroupMembers_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'RemoveGroupMembers'
+type GroupInfoDaoInterface_RemoveGroupMembers_Call struct {
+	*mock.Call
+}
+
+// RemoveGroupMembers is a helper method to define mock.On call
+//   - req *request.RemoveGroupMembersRequest
+func (_e *GroupInfoDaoInterface_Expecter) RemoveGroupMembers(req interface{}) *GroupInfoDaoInterface_RemoveGroupMembers_Call {
+	return &GroupInfoDaoInterface_RemoveGroupMembers_Call{Call: _e.mock.On("RemoveGroupMembers", req)}
+}
+
+func (_c *GroupInfoDaoInterface_RemoveGroupMembers_Call) Run(run func(req *request.RemoveGroupMembersRequest)) *GroupInfoDaoInterface_RemoveGroupMembers_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(*request.RemoveGroupMembersRequest))
+	})
+	return _c
+}
+
+func (_c *GroupInfoDaoInterface_RemoveGroupMembers_Call) Return(_a0 string, _a1 int) *GroupInfoDaoInterface_RemoveGroupMembers_Call {
+	_c.Call.Return(_a0, _a1)
+	return _c
+}
+
+func (_c *GroupInfoDaoInterface_RemoveGroupMembers_Call) RunAndReturn(run func(*request.RemoveGroupMembersRequest) (string, int)) *GroupInfoDaoInterface_RemoveGroupMembers_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SetGroupsStatus provides a mock function with given fields: uuidList, status
+func (_m *GroupInfoDaoInterface) SetGroupsStatus(uuidList []string, status int8) (string, int) {
+	ret := _m.Called(uuidList, status)
+
+	if len(ret) == 0 {
+		panic("no return value specified for SetGroupsStatus")
+	}
+
+	var r0 string
+	var r1 int
+	if rf, ok := ret.Get(0).(func([]string, int8) (string, int)); ok {
+		return rf(uuidList, status)
+	}
+	if rf, ok := ret.Get(0).(func([]string, int8) string); ok {
+		r0 = rf(uuidList, status)
+	} else {
+		r0 = ret.Get(0).(string)
+	}
+
+	if rf, ok := ret.Get(1).(func([]string, int8) int); ok {
+		r1 = rf(uuidList, status)
+	} else {
+		r1 = ret.Get(1).(int)
+	}
+
+	return r0, r1
+}
+
+// GroupInfoDaoInterface_SetGroupsStatus_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SetGroupsStatus'
+type GroupInfoDaoInterface_SetGroupsStatus_Call struct {
+	*mock.Call
+}
+
+// SetGroupsStatus is a helper method to define mock.On call
+//   - uuidList []string
+//   - status int8
+func (_e *GroupInfoDaoInterface_Expecter) SetGroupsStatus(uuidList interface{}, status interface{}) *GroupInfoDaoInterface_SetGroupsStatus_Call {
+	return &GroupInfoDaoInterface_SetGroupsStatus_Call{Call: _e.mock.On("SetGroupsStatus", uuidList, status)}
+}
+
+func (_c *GroupInfoDaoInterface_SetGroupsStatus_Call) Run(run func(uuidList []string, status int8)) *GroupInfoDaoInterface_SetGroupsStatus_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].([]string), args[1].(int8))
+	})
+	return _c
+}
+
+func (_c *GroupInfoDaoInterface_SetGroupsStatus_Call) Return(_a0 string, _a1 int) *GroupInfoDaoInterface_SetGroupsStatus_Call {
+	_c.Call.Return(_a0, _a1)
+	return _c
+}
+
+func (_c *GroupInfoDaoInterface_SetGroupsStatus_Call) RunAndReturn(run func([]string, int8) (string, int)) *GroupInfoDaoInterface_SetGroupsStatus_Call {
 	_c.Call.Return(run)
 	return _c
 }
